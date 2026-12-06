@@ -13,3 +13,7 @@ export { default as RatingForm } from './RatingForm';
 export { default as RatingList } from './RatingList';
 export { default as RatingsPanel } from './RatingsPanel';
 export { default as RatingsSection } from './RatingsSection';
+
+export { default as Reveal } from './Reveal';
+export { default as PageHero } from './PageHero';
+export { default as ProductView } from './ProductView';

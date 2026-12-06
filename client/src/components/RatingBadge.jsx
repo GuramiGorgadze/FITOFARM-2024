@@ -64,6 +64,7 @@ function RatingBadge({ summary, to, href, variant = 'hero', emptyLabel }) {
   return (
     <div
       className={className}
+      role="img"
       aria-label={ariaLabel}
     >
       {content}

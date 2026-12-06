@@ -1,28 +1,20 @@
-@use 'abstracts/reset';
-@use 'abstracts/variables';
-@use 'abstracts/mixins';
+// ---------------------------------------------------------------------------
+// FITOFARM-2024 — "mountain herbarium"
+// A calm botanical apothecary: warm paper, forest greens, bottle-glass amber,
+// serif headings and line drawings of the herbs we actually use.
+// ---------------------------------------------------------------------------
 
-@use 'components/info';
-@use 'components/scrollToTopButton';
-@use 'components/disclaimer';
-@use 'components/loadingScreen';
-@use 'components/productCard';
-@use 'components/productAnnotation';
-@use 'components/ratings';
+// foundation
+@use 'base/tokens';
+@use 'base/reset';
+@use 'base/base';
+@use 'base/utilities';
 
-@use 'layouts/navbar';
-@use 'layouts/footer';
+// shared pieces
+@use 'components';
 
-@use 'routes/home';
-@use 'routes/about';
-@use 'routes/contact';
-@use 'routes/legal';
-@use 'routes/products';
-@use 'routes/productSingle';
-@use 'routes/notFound';
-@use 'routes/productDashboard';
-@use 'routes/login';
-@use 'routes/ratingsPage';
+// header & footer
+@use 'layouts';
 
-
-
+// pages
+@use 'routes';

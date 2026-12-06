@@ -1,0 +1,104 @@
+@use '../abstracts' as *;
+
+html {
+  // everything is sized in rem, so the whole UI grows on very large screens
+  // (see useAppScale)
+  font-size: calc(16px * var(--app-scale));
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-sage-300) var(--c-paper);
+  -webkit-text-size-adjust: 100%;
+
+  @include reduced-motion {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  min-height: 100vh;
+  padding-top: env(safe-area-inset-top);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--c-ink);
+  background-color: var(--c-paper);
+  background-image: var(--paper-grain);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+// in-page anchors land just below the sticky header (see Navbar.jsx)
+[id] {
+  scroll-margin-top: calc(var(--nav-offset, 4.75rem) + 1.25rem);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.18;
+  color: var(--c-ink);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+strong,
+b {
+  font-weight: 700;
+}
+
+::selection {
+  background: var(--c-sage-200);
+  color: var(--c-ink);
+}
+
+:focus-visible {
+  @include focus-ring;
+}
+
+html::-webkit-scrollbar {
+  width: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--c-paper);
+}
+
+html::-webkit-scrollbar-thumb {
+  background: var(--c-sage-300);
+  border: 2px solid var(--c-paper);
+  border-radius: 10px;
+
+  &:hover {
+    background: var(--c-leaf-500);
+  }
+}
+
+// react-hot-toast
+.custom-toast {
+  font-family: var(--font-body) !important;
+  font-size: 0.92rem !important;
+  color: var(--c-ink) !important;
+  background: var(--c-surface) !important;
+  border: 1px solid var(--c-line-strong) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-md) !important;
+}

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLoader } from '../context/LoaderContext';
+import { PageHero } from '../components';
 
 const SECTIONS = [
   { key: 'whatWeCollect', domId: 'what-we-collect' },
@@ -27,6 +28,13 @@ function PrivacyPolicy() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setActive(entry.target.id);
+          } else if (
+            entry.target.id === SECTIONS[0].domId &&
+            entry.rootBounds &&
+            entry.boundingClientRect.top >= entry.rootBounds.bottom
+          ) {
+            // scrolled back above the first section
+            setActive(entry.target.id);
           }
         });
       },
@@ -50,17 +58,18 @@ function PrivacyPolicy() {
 
   return (
     <div className="legal-page">
-      <div className="legal-hero">
-        <span className="eyebrow">{t('privacy.eyebrow')}</span>
-        <h1>{t('privacy.title')}</h1>
-        <p className="updated">{t('privacy.lastUpdated')}</p>
-        <div className="legal-divider" />
-      </div>
+      <PageHero
+        eyebrow={t('privacy.eyebrow')}
+        title={t('privacy.title')}
+        plants={['nettle', 'valerian']}
+      >
+        <p className="legal-updated">{t('privacy.lastUpdated')}</p>
+      </PageHero>
 
-      <div className="legal-body">
+      <div className="legal-body container">
         <nav
           className="legal-toc"
-          aria-label="Privacy Policy sections"
+          aria-label={t('privacy.toc.label')}
         >
           <span className="toc-label">{t('privacy.toc.label')}</span>
           {SECTIONS.map(({ key, domId }) => (

@@ -13,8 +13,11 @@ function StarRating({ value = 0, size = 'md', label }) {
     >
       {[1, 2, 3, 4, 5].map((n) => {
         let icon = 'bi-star';
-        if (rounded >= n) icon = 'bi-star-fill';
-        else if (rounded >= n - 0.5) icon = 'bi-star-half';
+        if (rounded >= n) {
+          icon = 'bi-star-fill';
+        } else if (rounded >= n - 0.5) {
+          icon = 'bi-star-half';
+        }
 
         return (
           <i

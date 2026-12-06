@@ -7,7 +7,11 @@
     "contact": "Kontakt",
     "fitosed": "Fitosed",
     "diabetol-1": "Diabetol-1",
-    "call": "Anrufen"
+    "call": "Anrufen",
+    "menu": "Hauptmenü",
+    "language": "Sprache",
+    "backToTop": "Nach oben",
+    "breadcrumb": "Sie sind hier"
   },
   "home": {
     "slogan": "Der natürliche Weg zur Ruhe",
@@ -15,7 +19,23 @@
     "text1": "FITOFARM-2024 ist ein in Georgien gegründetes Pharmaunternehmen, das biologisch aktive Nahrungsergänzungsmittel herstellt.",
     "text2": "Die vom Unternehmen hergestellten Produkte bestehen aus natürlichen pflanzlichen Rohstoffen, die sichere und wirksame Heilmittel ergeben.",
     "button": "Unsere Produkte ansehen",
-    "fitoAlt": "Phyto-Produktfoto"
+    "fitoAlt": "Phyto-Produktfoto",
+    "eyebrow": "Pflanzliche Nahrungsergänzung aus Georgien",
+    "seal": "Hergestellt in Georgien",
+    "herbsEyebrow": "Inhaltsstoffe",
+    "herbsTitle": "Die Pflanzen, mit denen wir arbeiten",
+    "originEyebrow": "Tkibuli, Georgien",
+    "originTitle": "Hergestellt in den Bergen von Tkibuli",
+    "herbs": {
+      "valerian": "Baldrian",
+      "motherwort": "Herzgespann",
+      "hawthorn": "Weißdorn",
+      "mint": "Minze",
+      "cinnamon": "Zimt",
+      "bay": "Lorbeerblatt",
+      "nettle": "Brennnessel",
+      "blueberry": "Heidelbeere"
+    }
   },
   "about": {
     "title": "Über uns",
@@ -31,7 +51,7 @@
     "reason2Text": "Alle Inhaltsstoffe des Produkts sind auf dem Etikett angegeben. Wir verbergen die Zusammensetzung nicht - unsere Kunden sind immer darüber informiert, was sie ihrem Körper zuführen.",
     "reason3Title": "Ein registriertes und zertifiziertes Unternehmen.",
     "reason3Text": "FITOFARM-2024 verfügt über alle von den zuständigen georgischen Behörden ausgestellten Genehmigungen. Unsere Produkte entsprechen allen geltenden Normen und Standards. Die Fitosedi-Tropfen sind seit 30 Jahren auf dem internationalen Markt gefragt.",
-    "mountainAlt": "Bergblick",
+    "mountainAlt": "Braunglasflaschen auf einer Produktionslinie",
     "farmAlt": "Karte mit der Lage unseres Bauernhofs",
     "viewOnMaps": "Auf Google Maps ansehen"
   },
@@ -43,7 +63,9 @@
     "phone1": "+995 599 14 21 18",
     "phone2": "+995 598 16 47 45",
     "email": "info@fitofarm2024.ge",
-    "logoAlt": "FITOFARM-2024-Logo"
+    "logoAlt": "FITOFARM-2024-Logo",
+    "officeLabel": "Büro",
+    "productionLabel": "Produktion"
   },
   "disclaimer": "Warnhinweis: Diese Produkte sind Nahrungsergänzungsmittel und dienen nicht der Diagnose, Behandlung, Heilung oder Vorbeugung von Krankheiten. Konsultieren Sie vor der Anwendung einen Arzt.",
   "contact": {
@@ -239,7 +261,9 @@
     "shortDesc": "Kurzbeschreibung",
     "fullAnnotation": "Vollständige Annotation",
     "buyHere": "Hier kaufen:",
-    "opensInNewTab": "(öffnet in neuem Tab)"
+    "opensInNewTab": "(öffnet in neuem Tab)",
+    "buyAt": "Erhältlich bei:",
+    "viewOnMap": "Auf der Karte ansehen"
   },
   "productAnnotation": "Vollständige Annotation",
   "footer": {
@@ -293,7 +317,7 @@
   },
   "notFound": {
     "eyebrow": "FEHLER 404",
-    "title": "SEITE NICHT GEFUNDEN",
+    "title": "Seite nicht gefunden",
     "text": "Diese Seite existiert nicht mehr oder hat nie existiert. Überprüfe die Adresse oder kehre einfach zur Startseite zurück.",
     "button": "Zur Startseite"
   },

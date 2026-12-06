@@ -1,46 +1,51 @@
 @use '../abstracts' as *;
 
-.scroll-btn {
+.scroll-top {
   position: fixed;
-  bottom: calc(50px * var(--app-scale));
-  right: calc(30px * var(--app-scale));
-  height: calc(55px * var(--app-scale));
-  width: calc(55px * var(--app-scale));
-  font-size: calc(17px * var(--app-scale));
-  border-radius: 50%;
-  border: none;
-  background-color: #2f8a4f;
-  color: white;
-  cursor: pointer;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
   z-index: 40;
-
-  box-shadow: 0 calc(4px * var(--app-scale)) calc(12px * var(--app-scale)) rgba(0, 0, 0, 0.2);
-
-  * {
-    transition: color 0.5s ease;
-  }
-
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.15rem;
+  color: var(--c-forest-700);
+  background: var(--c-surface);
+  border: 1px solid var(--c-line-strong);
+  border-radius: 50%;
+  box-shadow: var(--shadow-md);
   opacity: 0;
-  transform: translateY(calc(12px * var(--app-scale)));
+  visibility: hidden;
+  transform: translateY(0.75rem);
   transition:
-    opacity 0.25s ease,
-    transform 0.25s ease,
-    background-color 0.5s ease,
-    color 0.5s ease;
-  pointer-events: none;
+    opacity 0.35s var(--ease),
+    transform 0.35s var(--ease),
+    visibility 0s linear 0.35s,
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease);
 
-  &--visible {
+  &.is-visible {
     opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.35s var(--ease),
+      transform 0.35s var(--ease),
+      background-color 0.2s var(--ease),
+      color 0.2s var(--ease);
   }
 
   &:hover {
-    background-color: #188038;
-    transform: scale(1.08);
+    color: var(--c-cream);
+    background: var(--c-forest-700);
+  }
 
-    * {
-      color: white;
-    }
+  .bi {
+    transition: transform 0.3s var(--ease);
+  }
+
+  &:hover .bi {
+    transform: translateY(-2px);
   }
 }

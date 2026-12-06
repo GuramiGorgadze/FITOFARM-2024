@@ -1,10 +1,30 @@
-$green-deep: #123f14;
-$green-main: #1a5e1e;
-$green-secondary: #2f7d33;
-$gold: #d9a441;
-$cream: #f7f4ec;
-$color-white: #ffffff;
-$color-ink: #17241a;
+// ---------------------------------------------------------------------------
+// Compile-time constants. Colours, spacing and radii live in CSS custom
+// properties (see base/_tokens.scss) so they can be themed per section.
+// ---------------------------------------------------------------------------
 
-$font-regular: 'TBCContractica-Regular', Arial, sans-serif;
-$font-bold: 'TBCContracticaCAPS-Black', Arial, sans-serif;
+// Viewport breakpoints
+$bp-sm: 560px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+
+// Type: a calm serif for headings (Lora for Latin + Cyrillic, Noto Serif
+// Georgian for Georgian) and a clear sans for reading (Manrope + Noto Sans
+// Georgian). The browser picks per glyph, so every language gets a real face.
+$font-display: 'Lora Variable', 'Noto Serif Georgian Variable', Georgia, 'Times New Roman', serif;
+$font-body:
+  'Manrope Variable',
+  'Noto Sans Georgian Variable',
+  system-ui,
+  -apple-system,
+  'Segoe UI',
+  Roboto,
+  sans-serif;
+
+// Kept for older partials that still refer to the previous names.
+$font-regular: $font-body;
+$font-bold: $font-display;
+
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+$ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);

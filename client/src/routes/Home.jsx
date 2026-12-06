@@ -1,11 +1,25 @@
-import React, { useLayoutEffect, useRef } from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import HomePic from '../assets/home.webp';
-import { Info, RatingBadge, RatingsSection } from '../components';
+import { Info, ProductCard, RatingBadge, RatingsSection, Reveal } from '../components';
+import { Botanical, Mountains, Seal } from '../components/art';
 import { useLoader } from '../context/LoaderContext';
 import { useRatings } from '../context/RatingsContext';
-import { useEffect } from 'react';
+import { STATIC_PRODUCTS } from '../data/products';
+import useProductRatingSummaries from '../hooks/useProductRatingSummaries';
+
+// The herbs drawn on the page and the product each one goes into.
+const HERBS = [
+  { plant: 'valerian', product: 'nav.fitosed' },
+  { plant: 'mint', product: 'nav.fitosed' },
+  { plant: 'hawthorn', product: 'nav.fitosed' },
+  { plant: 'bay', product: 'nav.diabetol-1' },
+  { plant: 'blueberry', product: 'nav.diabetol-1' },
+  { plant: 'nettle', product: 'nav.diabetol-1' },
+];
+
+const REASONS = [1, 2, 3];
 
 function Home() {
   const { t } = useTranslation();
@@ -14,94 +28,168 @@ function Home() {
   useEffect(() => useFakeLoader(), []);
 
   const { siteSummary } = useRatings();
-
-  const titleRef = useRef(null);
-  const titleText = t('home.title');
-  const titleSuffix = '-2024';
-
-  useLayoutEffect(() => {
-    const titleEl = titleRef.current;
-    if (!titleEl) return;
-
-    const BASELINE = 100;
-
-    const fit = () => {
-      const spans = titleEl.querySelectorAll('.title__text');
-
-      const availableWidth = titleEl.clientWidth;
-
-      spans.forEach((el) => (el.style.fontSize = `${BASELINE}px`));
-      const naturalWidth = titleEl.scrollWidth;
-
-      if (naturalWidth === 0) return;
-
-      const newSize = (BASELINE * availableWidth) / naturalWidth;
-      spans.forEach((el) => (el.style.fontSize = `${newSize}px`));
-    };
-
-    fit();
-
-    if (document.fonts?.ready) {
-      document.fonts.ready.then(fit);
-    }
-
-    window.addEventListener('resize', fit);
-    return () => window.removeEventListener('resize', fit);
-  }, [titleText, titleSuffix]);
+  const productRatings = useProductRatingSummaries();
 
   return (
     <>
-      <div className="home">
-        <div className="left">
-          <div className="subtext">
-            <div className="line"></div> <p>{t('home.slogan')}</p>
+      {/* ---- hero ---------------------------------------------------------- */}
+      <section className="home-hero">
+        <div className="home-hero__inner container">
+          <div className="home-hero__text">
+            <p className="eyebrow">{t('home.eyebrow')}</p>
+            <h1 className="home-hero__title">{t('home.slogan')}</h1>
+            <p className="home-hero__lead lead">{t('home.text1')}</p>
+
+            <div className="home-hero__actions">
+              <Link
+                to="/products"
+                className="btn btn--primary"
+              >
+                {t('home.button')}
+                <i
+                  className="bi bi-arrow-right"
+                  aria-hidden="true"
+                />
+              </Link>
+              <Link
+                to="/about"
+                className="btn btn--ghost"
+              >
+                {t('nav.about')}
+              </Link>
+            </div>
+
+            <RatingBadge
+              summary={siteSummary}
+              to="/ratings"
+              variant="hero"
+            />
           </div>
 
-          <p className="text1 text"> </p>
-
-          <RatingBadge
-            summary={siteSummary}
-            to="/ratings"
-            variant="hero"
-          />
-
-          <div
-            className="title"
-            ref={titleRef}
-          >
-            <p className="title__text">{titleText}</p>
-            <p className="title__text green">{titleSuffix}</p>
+          <div className="home-hero__visual">
+            <Botanical
+              name="valerian"
+              className="home-hero__sprig home-hero__sprig--back"
+            />
+            <Botanical
+              name="mint"
+              className="home-hero__sprig home-hero__sprig--front"
+            />
+            <div className="home-hero__arch">
+              <img
+                src={HomePic}
+                alt={t('home.fitoAlt')}
+                width="528"
+                height="730"
+                fetchPriority="high"
+              />
+            </div>
+            <Seal
+              className="home-hero__seal"
+              text={`${t('nav.title')}-2024 • ${t('home.seal')} • `}
+            />
           </div>
-
-          <div className="divider"></div>
-
-          <p className="text2 text">{t('home.text1')}</p>
-
-          <p className="text3 text">{t('home.text2')}</p>
-
-          <Link
-            to="/products"
-            className="cta-wrapper"
-          >
-            <span className="cta-background"></span>
-
-            <span className="cta">
-              {t('home.button')}
-              <i className="bi bi-arrow-right"></i>
-            </span>
-          </Link>
         </div>
+      </section>
 
-        <div className="right">
-          <img
-            src={HomePic}
-            alt={t('home.fitoAlt')}
-            loading="lazy"
-          />
+      {/* ---- products ------------------------------------------------------- */}
+      <section className="section home-products">
+        <div className="container">
+          <Reveal className="section-head">
+            <p className="eyebrow">{t('nav.products')}</p>
+            <h2 className="title-lg">{t('about.productsTitle')}</h2>
+            <p className="lead">{t('home.text2')}</p>
+          </Reveal>
 
-          <div className="background"></div>
+          <div className="product-grid">
+            {STATIC_PRODUCTS.map((product, i) => (
+              <Reveal
+                key={product.handle}
+                delay={i * 120}
+              >
+                <ProductCard
+                  product={product}
+                  rating={productRatings[product.handle]}
+                  illustrated
+                />
+              </Reveal>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
+
+      {/* ---- herbs ---------------------------------------------------------- */}
+      <section className="home-herbs">
+        <div className="container">
+          <Reveal className="section-head section-head--center">
+            <p className="eyebrow">{t('home.herbsEyebrow')}</p>
+            <h2 className="title-lg">{t('home.herbsTitle')}</h2>
+          </Reveal>
+
+          <ul className="herb-plates">
+            {HERBS.map((herb, i) => (
+              <Reveal
+                as="li"
+                key={herb.plant}
+                className="herb-plate"
+                delay={(i % 3) * 90}
+              >
+                <Botanical
+                  name={herb.plant}
+                  className="herb-plate__drawing"
+                />
+                <p className="herb-plate__label">
+                  <span className="herb-plate__name">{t(`home.herbs.${herb.plant}`)}</span>
+                  <span className="herb-plate__product">{t(herb.product)}</span>
+                </p>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ---- origin --------------------------------------------------------- */}
+      <section className="section home-origin">
+        <div className="container">
+          <Reveal className="home-origin__panel">
+            <div className="home-origin__text">
+              <p className="eyebrow">{t('home.originEyebrow')}</p>
+              <h2 className="title-lg">{t('home.originTitle')}</h2>
+              <p>{t('about.productsText')}</p>
+              <Link
+                to="/about"
+                className="btn btn--light"
+              >
+                {t('nav.about')}
+                <i
+                  className="bi bi-arrow-right"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
+
+            <ol className="home-origin__reasons">
+              {REASONS.map((n) => (
+                <li key={n}>
+                  <span
+                    className="home-origin__num"
+                    aria-hidden="true"
+                  >
+                    {`0${n}`}
+                  </span>
+                  <p>{t(`about.reason${n}Title`)}</p>
+                </li>
+              ))}
+            </ol>
+
+            <Botanical
+              name="nettle"
+              className="home-origin__plant"
+            />
+            <Mountains className="home-origin__mountains" />
+          </Reveal>
+        </div>
+      </section>
 
       <RatingsSection />
 

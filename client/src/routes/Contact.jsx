@@ -1,8 +1,12 @@
-import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import toast from 'react-hot-toast';
 import * as api from '../api/api';
 import { useLoader } from '../context/LoaderContext';
+import { Info, PageHero, Reveal } from '../components';
+import { telHref } from '../data/contact';
+
+const EMPTY_FORM = { name: '', email: '', subject: '', message: '' };
 
 function Contact() {
   const { t } = useTranslation();
@@ -10,50 +14,11 @@ function Contact() {
   const { useFakeLoader } = useLoader();
   useEffect(() => useFakeLoader(), []);
 
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-  });
+  const [formData, setFormData] = useState(EMPTY_FORM);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const title1Ref = useRef(null);
-  const title2Ref = useRef(null);
-  const title1Text = t('contact.title1');
-  const title2Text = t('contact.title2');
-
-  const phone1 = t('info.phone1');
-  const phone2 = t('info.phone2');
-
-  useLayoutEffect(() => {
-    const titleEls = [title1Ref.current, title2Ref.current].filter(Boolean);
-    if (!titleEls.length) return;
-
-    const BASELINE = 46;
-
-    const fit = () => {
-      titleEls.forEach((titleEl) => {
-        const availableWidth = titleEl.parentElement?.clientWidth;
-        if (!availableWidth) return;
-
-        titleEl.style.fontSize = `${BASELINE}px`;
-        const naturalWidth = titleEl.scrollWidth;
-        if (!naturalWidth) return;
-
-        titleEl.style.fontSize = `${(BASELINE * availableWidth) / naturalWidth}px`;
-      });
-    };
-
-    fit();
-
-    if (document.fonts?.ready) {
-      document.fonts.ready.then(fit);
-    }
-
-    window.addEventListener('resize', fit);
-    return () => window.removeEventListener('resize', fit);
-  }, [title1Text, title2Text]);
+  const phones = [t('info.phone1'), t('info.phone2')];
+  const email = t('info.email');
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -61,15 +26,15 @@ function Contact() {
   };
 
   const validate = () => {
-    const { name, email, subject, message } = formData;
+    const { name, email: address, subject, message } = formData;
 
-    if (!name.trim() || !email.trim() || !subject.trim() || !message.trim()) {
+    if (!name.trim() || !address.trim() || !subject.trim() || !message.trim()) {
       toast.error(t('contact.toast.validationError'));
       return false;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email.trim())) {
+    if (!emailRegex.test(address.trim())) {
       toast.error(t('contact.toast.emailError'));
       return false;
     }
@@ -79,8 +44,9 @@ function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (isSubmitting) return;
-    if (!validate()) return;
+    if (isSubmitting || !validate()) {
+      return;
+    }
 
     setIsSubmitting(true);
     const toastId = toast.loading(t('contact.toast.loading'), { duration: 5000 });
@@ -88,7 +54,7 @@ function Contact() {
     try {
       await api.contact(formData);
       toast.success(t('contact.toast.success'), { id: toastId });
-      setFormData({ name: '', email: '', subject: '', message: '' });
+      setFormData(EMPTY_FORM);
     } catch (err) {
       toast.error(err.message || t('contact.toast.error'), { id: toastId });
     } finally {
@@ -97,147 +63,138 @@ function Contact() {
   };
 
   return (
-    <div className="contact">
-      <div className="contact__intro">
-        <div className="contact__subtext">
-          <span className="line"></span>
-          <p>{t('nav.contact')}</p>
+    <>
+      <PageHero
+        eyebrow={t('nav.contact')}
+        title={t('contact.title1')}
+        lead={t('contact.text1')}
+        plants={['mint', 'nettle']}
+      />
+
+      <section className="section contact-page">
+        <div className="contact-page__grid container">
+          <Reveal
+            as="aside"
+            className="contact-page__aside"
+          >
+            <div className="call-card">
+              <h2 className="title-md">{t('contact.title2')}</h2>
+              <p>{t('contact.text2')}</p>
+              <ul className="call-card__phones">
+                {phones.map((phone) => (
+                  <li key={phone}>
+                    <a href={telHref(phone)}>
+                      <span
+                        className="call-card__icon"
+                        aria-hidden="true"
+                      >
+                        <i className="bi bi-telephone" />
+                      </span>
+                      {phone}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <a
+                className="call-card__email"
+                href={`mailto:${email}`}
+              >
+                <i
+                  className="bi bi-envelope"
+                  aria-hidden="true"
+                />
+                {email}
+              </a>
+            </div>
+
+            <Info compact />
+          </Reveal>
+
+          <Reveal
+            className="contact-form-card"
+            delay={120}
+          >
+            <form
+              className="contact-form"
+              onSubmit={handleSubmit}
+              noValidate
+            >
+              <div className="contact-form__row">
+                <div className="contact-form__field">
+                  <label htmlFor="contact-name">{t('contact.name')}</label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    required
+                    placeholder={t('contact.name')}
+                    value={formData.name}
+                    onChange={handleChange}
+                  />
+                </div>
+
+                <div className="contact-form__field">
+                  <label htmlFor="contact-email">{t('contact.email')}</label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    required
+                    placeholder="name@example.com"
+                    value={formData.email}
+                    onChange={handleChange}
+                  />
+                </div>
+              </div>
+
+              <div className="contact-form__field">
+                <label htmlFor="contact-subject">{t('contact.topic')}</label>
+                <input
+                  id="contact-subject"
+                  name="subject"
+                  type="text"
+                  required
+                  placeholder={t('contact.topic')}
+                  value={formData.subject}
+                  onChange={handleChange}
+                />
+              </div>
+
+              <div className="contact-form__field">
+                <label htmlFor="contact-message">{t('contact.message')}</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  required
+                  placeholder={t('contact.message')}
+                  value={formData.message}
+                  onChange={handleChange}
+                />
+              </div>
+
+              <button
+                className="btn btn--primary contact-form__submit"
+                type="submit"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? t('contact.sending') : t('contact.button')}
+                {!isSubmitting && (
+                  <i
+                    className="bi bi-send"
+                    aria-hidden="true"
+                  />
+                )}
+              </button>
+
+              <p className="contact-form__notice">{t('contact.warning')}</p>
+            </form>
+          </Reveal>
         </div>
-
-        <h2
-          className="contact__title"
-          ref={title2Ref}
-        >
-          {title2Text}
-        </h2>
-        <p className="contact__text">{t('contact.text2')}</p>
-
-        <div className="contact__phones">
-          <a
-            className="contact__phone"
-            href={`tel:${phone1.replace(/\s+/g, '')}`}
-          >
-            <i
-              className="contact__phone-icon bi bi-telephone"
-              aria-hidden="true"
-            />
-            <span>{phone1}</span>
-          </a>
-
-          <a
-            className="contact__phone"
-            href={`tel:${phone2.replace(/\s+/g, '')}`}
-          >
-            <i
-              className="contact__phone-icon bi bi-telephone"
-              aria-hidden="true"
-            />
-            <span>{phone2}</span>
-          </a>
-        </div>
-
-        <h2
-          className="contact__title"
-          ref={title1Ref}
-        >
-          {title1Text}
-        </h2>
-        <p className="contact__text">{t('contact.text1')}</p>
-      </div>
-
-      <div className="contact__card">
-        <form
-          className="contact__form"
-          onSubmit={handleSubmit}
-        >
-          <div className="contact__field">
-            <label
-              className="contact__label"
-              htmlFor="name"
-            >
-              {t('contact.name')}
-            </label>
-            <input
-              className="contact__input"
-              id="name"
-              name="name"
-              type="text"
-              placeholder={t('contact.name')}
-              value={formData.name}
-              onChange={handleChange}
-            />
-          </div>
-
-          <div className="contact__field">
-            <label
-              className="contact__label"
-              htmlFor="email"
-            >
-              {t('contact.email')}
-            </label>
-            <input
-              className="contact__input"
-              id="email"
-              name="email"
-              type="text"
-              placeholder={t('contact.email')}
-              value={formData.email}
-              onChange={handleChange}
-            />
-          </div>
-
-          <div className="contact__field">
-            <label
-              className="contact__label"
-              htmlFor="subject"
-            >
-              {t('contact.topic')}
-            </label>
-            <input
-              className="contact__input"
-              id="subject"
-              name="subject"
-              type="text"
-              placeholder={t('contact.topic')}
-              value={formData.subject}
-              onChange={handleChange}
-            />
-          </div>
-
-          <div className="contact__field">
-            <label
-              className="contact__label"
-              htmlFor="message"
-            >
-              {t('contact.message')}
-            </label>
-            <textarea
-              className="contact__textarea"
-              id="message"
-              name="message"
-              placeholder={t('contact.message')}
-              value={formData.message}
-              onChange={handleChange}
-            />
-          </div>
-
-          <button
-            className="contact__button"
-            type="submit"
-            disabled={isSubmitting}
-          >
-            {isSubmitting ? t('contact.sending') : t('contact.button')}
-          </button>
-
-          <p className="contact__warning">{t('contact.warning')}</p>
-        </form>
-
-        <div
-          className="contact__card-bg"
-          aria-hidden="true"
-        ></div>
-      </div>
-    </div>
+      </section>
+    </>
   );
 }
 

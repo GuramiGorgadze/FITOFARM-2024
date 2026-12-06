@@ -1,17 +1,20 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-function disclaimer() {
+function Disclaimer() {
   const { t } = useTranslation();
-  return (
-    <div className="disclaimer-wrapper">
-      <div className="disclaimer">
-        <i class="bi bi-exclamation-circle-fill"></i>
 
-        <p className="text">{t('disclaimer')}</p>
-      </div>
-    </div>
+  return (
+    <aside className="disclaimer container">
+      <p className="disclaimer__box">
+        <i
+          className="bi bi-info-circle disclaimer__icon"
+          aria-hidden="true"
+        />
+        <span>{t('disclaimer')}</span>
+      </p>
+    </aside>
   );
 }
 
-export default disclaimer;
+export default Disclaimer;

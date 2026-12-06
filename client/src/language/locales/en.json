@@ -7,7 +7,11 @@
     "contact": "Contact Us",
     "fitosed": "Fitosed",
     "diabetol-1": "Diabetol-1",
-    "call": "Call"
+    "call": "Call",
+    "menu": "Main menu",
+    "language": "Language",
+    "backToTop": "Back to top",
+    "breadcrumb": "You are here"
   },
   "home": {
     "slogan": "A Natural Path to Peacefulness",
@@ -15,7 +19,23 @@
     "text1": "FITOFARM-2024 is a pharmaceutical company founded in Georgia, producing biologically active dietary supplements (BAS).",
     "text2": "The products manufactured by the company are made from natural plant-based materials, creating safe and effective remedies.",
     "button": "See Our Products",
-    "fitoAlt": "Fito Product Picture"
+    "fitoAlt": "Fito Product Picture",
+    "eyebrow": "Herbal supplements from Georgia",
+    "seal": "Made in Georgia",
+    "herbsEyebrow": "Ingredients",
+    "herbsTitle": "The plants we work with",
+    "originEyebrow": "Tkibuli, Georgia",
+    "originTitle": "Made in the mountains of Tkibuli",
+    "herbs": {
+      "valerian": "Valerian",
+      "motherwort": "Motherwort",
+      "hawthorn": "Hawthorn",
+      "mint": "Mint",
+      "cinnamon": "Cinnamon",
+      "bay": "Bay leaf",
+      "nettle": "Nettle",
+      "blueberry": "Blueberry"
+    }
   },
   "about": {
     "title": "About Us",
@@ -31,7 +51,7 @@
     "reason2Text": "Every ingredient in the product is listed on the label. We do not hide the composition - our customers are always informed about what they are giving their body.",
     "reason3Title": "Registered and certified company.",
     "reason3Text": "FITOFARM-2024 holds all permits issued by the relevant authorities of Georgia. Our products meet all applicable norms and standards. Fitosedi drops have been in demand on the international market for 30 years.",
-    "mountainAlt": "Mountain view",
+    "mountainAlt": "Amber glass bottles on a production line",
     "farmAlt": "Map showing our farm location",
     "viewOnMaps": "View On Google Maps"
   },
@@ -43,7 +63,9 @@
     "phone1": "+995 599 14 21 18",
     "phone2": "+995 598 16 47 45",
     "email": "info@fitofarm2024.ge",
-    "logoAlt": "FITOFARM-2024 logo"
+    "logoAlt": "FITOFARM-2024 logo",
+    "officeLabel": "Office",
+    "productionLabel": "Production"
   },
   "disclaimer": "Warning: These products are dietary supplements and are not intended to diagnose, treat, cure, or prevent disease. Consult a physician before use.",
   "contact": {
@@ -236,7 +258,9 @@
     "shortDesc": "Short Description",
     "fullAnnotation": "Full Annotation",
     "buyHere": "Buy here:",
-    "opensInNewTab": "(opens in a new tab)"
+    "opensInNewTab": "(opens in a new tab)",
+    "buyAt": "Buy at:",
+    "viewOnMap": "View on map"
   },
   "productAnnotation": "Full Annotation",
   "footer": {
@@ -290,7 +314,7 @@
   },
   "notFound": {
     "eyebrow": "ERROR 404",
-    "title": "PAGE NOT FOUND",
+    "title": "Page not found",
     "text": "That page doesn't exist anymore, or it never did. Double check the address, or just head back home.",
     "button": "Back to homepage"
   },

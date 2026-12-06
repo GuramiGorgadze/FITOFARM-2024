@@ -3,211 +3,173 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import Logo from '../assets/logo.webp';
 import { RatingBadge } from '../components';
+import { Mountains } from '../components/art';
 import { useRatings } from '../context/RatingsContext';
+import { OFFICES, telHref } from '../data/contact';
+
+const SOCIALS = [
+  { label: 'Facebook', icon: 'bi-facebook', href: 'https://www.facebook.com/' },
+  { label: 'Instagram', icon: 'bi-instagram', href: 'https://www.instagram.com/' },
+  { label: 'LinkedIn', icon: 'bi-linkedin', href: 'https://www.linkedin.com/' },
+];
 
 function Footer() {
   const { t } = useTranslation();
   const year = new Date().getFullYear();
-  const phone1 = t('info.phone1');
-  const phone2 = t('info.phone2');
+  const phones = [t('info.phone1'), t('info.phone2')];
   const email = t('info.email');
   const { siteSummary } = useRatings();
 
   return (
-    <footer className="footer">
-      <div className="top">
-        <div className="column">
-          <h2>{t('footer.legalTitle')}</h2>
-          <div className="links">
-            <Link
-              className="link"
-              to="/privacy-policy"
-            >
-              {t('footer.privacyPolicy')}
-            </Link>
-            <Link
-              className="link"
-              to="/terms"
-            >
-              {t('footer.terms')}
-            </Link>
-          </div>
-        </div>
+    <footer className="site-footer">
+      <Mountains className="site-footer__ridge" />
 
-        <div className="column">
-          <h2>{t('footer.followTitle')}</h2>
-          <div className="links">
-            <a
-              className="link"
-              href="https://www.facebook.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i
-                className="bi bi-facebook"
-                aria-hidden="true"
-              />
-              Facebook
-            </a>
-            <a
-              className="link"
-              href="https://www.linkedin.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i
-                className="bi bi-linkedin"
-                aria-hidden="true"
-              />
-              LinkedIn
-            </a>
-            <a
-              className="link"
-              href="https://www.instagram.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <i
-                className="bi bi-instagram"
-                aria-hidden="true"
-              />
-              Instagram
-            </a>
-          </div>
-        </div>
-
-        <div className="column">
-          <h2>{t('footer.contactTitle')}</h2>
-          <div className="links">
+      <div className="site-footer__body">
+        <div className="site-footer__grid container">
+          <div className="site-footer__brand">
             <Link
-              className="link"
-              to="/contact"
+              to="/"
+              className="site-footer__wordmark"
             >
-              {t('footer.contact')}
+              <img
+                src={Logo}
+                alt={t('info.logoAlt')}
+                width="52"
+                height="52"
+                loading="lazy"
+              />
+              <span>
+                {t('nav.title')}
+                <span className="site-footer__year">-2024</span>
+              </span>
             </Link>
 
-            <a href={`tel:${phone1.replace(/\s+/g, '')}`}>
-              {' '}
-              <div className="link">
-                <i
-                  className="bi bi-telephone"
-                  aria-hidden="true"
-                />
-                {t('info.phone1')}
-              </div>
-            </a>
-            <a href={`tel:${phone2.replace(/\s+/g, '')}`}>
-              {' '}
-              <div className="link">
-                <i
-                  className="bi bi-telephone"
-                  aria-hidden="true"
-                />
-                {t('info.phone2')}
-              </div>
-            </a>
-          </div>
-        </div>
+            <p className="site-footer__slogan">{t('footer.slogan')}</p>
 
-        <div className="column">
-          <h2>{t('footer.infoTitle')}</h2>
-          <div className="links">
-            <a
-              target="blank"
-              href="https://maps.app.goo.gl/JRX2r2tAQVmSMSjY7"
-              rel="noopener noreferrer"
-            >
-              <div className="link ">{t('info.office1Address')}</div>
-            </a>
-            <a
-              target="blank"
-              href="https://maps.app.goo.gl/RyFjZqjN9iscru2S6"
-              rel="noopener noreferrer"
-            >
-              <div className="link ">{t('info.office2Address')}</div>
-            </a>
-            <a href={`tel:${phone1.replace(/\s+/g, '')}`}>
-              {' '}
-              <div className="link">
-                <i
-                  className="bi bi-telephone"
-                  aria-hidden="true"
-                />
-                {t('info.phone1')}
-              </div>
-            </a>
-            <a href={`tel:${phone2.replace(/\s+/g, '')}`}>
-              {' '}
-              <div className="link">
-                <i
-                  className="bi bi-telephone"
-                  aria-hidden="true"
-                />
-                {t('info.phone2')}
-              </div>
-            </a>
-            <a
-              className="contact-link"
-              href={`mailto:${email}`}
-              target="blank"
-            >
-              <div className="link">
-                <i
-                  className="bi bi-envelope"
-                  aria-hidden="true"
-                />
-                info@fitofarm2024.ge
-              </div>
-            </a>
-          </div>
-        </div>
-
-        <div className="column brand">
-          <Link
-            to="/"
-            className="title"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          >
-            <img
-              className="logo"
-              src={Logo}
-              alt={t('info.logoAlt')}
-              loading="lazy"
+            <RatingBadge
+              summary={siteSummary}
+              to="/ratings"
+              variant="footer"
             />
-            <p className="wordmark">
-              {t('home.title')}
-              <span className="wordmark__year">-2024</span>
-            </p>
-          </Link>
-          <RatingBadge
-            summary={siteSummary}
-            to="/ratings"
-            variant="footer"
-          />
-          <p className="slogan">{t('footer.slogan')}</p>
-        </div>
-      </div>
 
-      <div className="divider-footer" />
+            <ul
+              className="site-footer__socials"
+              aria-label={t('footer.followTitle')}
+            >
+              {SOCIALS.map((social) => (
+                <li key={social.label}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    title={social.label}
+                  >
+                    <i
+                      className={`bi ${social.icon}`}
+                      aria-hidden="true"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-      <div className="bottom">
-        <p>{t('footer.copyright', { year })}</p>
-        <p className="credit">
-          <i
-            className="bi bi-code-slash"
-            aria-hidden="true"
-          />
-          {t('footer.createdBy')}{' '}
-          <a
-            className="link"
-            href="https://linktr.ee/gurami.gorgadze"
-            target="_blank"
-            rel="noopener noreferrer"
+          <nav
+            className="site-footer__col"
+            aria-labelledby="footer-products"
           >
-            {t('footer.name')}
-          </a>{' '}
-          {t('footer.tail')}
-        </p>
+            <h2 id="footer-products">{t('nav.products')}</h2>
+            <ul>
+              <li>
+                <Link to="/products/fitosed-25ml">{t('nav.fitosed')}</Link>
+              </li>
+              <li>
+                <Link to="/products/diabetol-1">{t('nav.diabetol-1')}</Link>
+              </li>
+              <li>
+                <Link to="/ratings">{t('ratings.title')}</Link>
+              </li>
+              <li>
+                <Link to="/about">{t('nav.about')}</Link>
+              </li>
+            </ul>
+          </nav>
+
+          <div className="site-footer__col site-footer__col--contact">
+            <h2>{t('footer.infoTitle')}</h2>
+            <ul>
+              {OFFICES.map((office) => (
+                <li key={office.titleKey}>
+                  <a
+                    href={office.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i
+                      className="bi bi-geo-alt"
+                      aria-hidden="true"
+                    />
+                    <span>{t(office.addressKey)}</span>
+                  </a>
+                </li>
+              ))}
+              {phones.map((phone) => (
+                <li key={phone}>
+                  <a href={telHref(phone)}>
+                    <i
+                      className="bi bi-telephone"
+                      aria-hidden="true"
+                    />
+                    <span>{phone}</span>
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a href={`mailto:${email}`}>
+                  <i
+                    className="bi bi-envelope"
+                    aria-hidden="true"
+                  />
+                  <span>{email}</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <nav
+            className="site-footer__col"
+            aria-labelledby="footer-legal"
+          >
+            <h2 id="footer-legal">{t('footer.legalTitle')}</h2>
+            <ul>
+              <li>
+                <Link to="/contact">{t('footer.contact')}</Link>
+              </li>
+              <li>
+                <Link to="/privacy-policy">{t('footer.privacyPolicy')}</Link>
+              </li>
+              <li>
+                <Link to="/terms">{t('footer.terms')}</Link>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <div className="site-footer__bottom container">
+          <p>{t('footer.copyright', { year })}</p>
+          <p className="site-footer__credit">
+            {t('footer.createdBy')}{' '}
+            <a
+              href="https://linktr.ee/gurami.gorgadze"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t('footer.name')}
+            </a>
+            {t('footer.tail') ? ` ${t('footer.tail')}` : ''}
+          </p>
+        </div>
       </div>
     </footer>
   );

@@ -1,86 +1,82 @@
 @use '../abstracts' as *;
 
-$color-gold: #fbbc05;
-$color-green: #2f8a4f;
-
-.loadingScreen {
+// Page curtain (see LoadingScreen.jsx): shows instantly, lifts with a fade.
+.loader-screen {
   position: fixed;
-  width: 100%;
-  height: 100%;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
+  inset: 0;
   z-index: 100;
-  background-color: #ffffff;
+  display: grid;
+  place-items: center;
+  background-color: var(--c-paper);
+  background-image: var(--paper-grain);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.45s var(--ease),
+    visibility 0s linear 0.45s;
 
-  &.fade-in {
+  &.is-visible {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
+    transition: none;
   }
 
-  &.fade-out {
-    opacity: 0;
-    visibility: hidden;
-  }
-
-  .loader {
-    width: calc(88px * var(--app-scale));
-    height: calc(88px * var(--app-scale));
-    border-radius: 50%;
-    display: inline-block;
+  &__mark {
     position: relative;
-    border: calc(3px * var(--app-scale)) solid;
-    border-color: $color-green $color-green transparent transparent;
-    box-sizing: border-box;
-    animation: rotation 1s linear infinite;
+    display: grid;
+    place-items: center;
+    width: 6.5rem;
+    height: 6.5rem;
+
+    img {
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 0.9rem;
+      box-shadow: 0 10px 24px -12px rgba(16, 41, 29, 0.6);
+
+      @include motion {
+        animation: loader-breathe 1.6s var(--ease) infinite alternate;
+      }
+    }
   }
 
-  .loader::after,
-  .loader::before {
-    content: '';
-    box-sizing: border-box;
+  &__ring {
     position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    margin: auto;
-    border: calc(3px * var(--app-scale)) solid;
-    border-color: transparent transparent $color-gold $color-gold;
-    width: calc(80px * var(--app-scale));
-    height: calc(80px * var(--app-scale));
-    border-radius: 50%;
-    box-sizing: border-box;
-    animation: rotationBack 0.5s linear infinite;
-    transform-origin: center center;
-  }
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
 
-  .loader::before {
-    width: calc(62px * var(--app-scale));
-    height: calc(62px * var(--app-scale));
-    border-color: $color-green $color-green transparent transparent;
-    animation: rotation 1.5s linear infinite;
-  }
-
-  @keyframes rotation {
-    0% {
-      transform: rotate(0deg);
-    }
-    100% {
-      transform: rotate(360deg);
+    @include motion {
+      animation: loader-turn 1.4s linear infinite;
     }
   }
 
-  @keyframes rotationBack {
-    0% {
-      transform: rotate(0deg);
-    }
-    100% {
-      transform: rotate(-360deg);
-    }
+  &__track {
+    stroke: var(--c-sage-200);
+  }
+
+  &__arc {
+    stroke: var(--c-amber-500);
+    stroke-dasharray: 22 78;
+  }
+}
+
+@keyframes loader-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loader-breathe {
+  from {
+    transform: scale(0.94);
+  }
+  to {
+    transform: scale(1.04);
   }
 }

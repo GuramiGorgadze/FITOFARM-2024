@@ -1,530 +1,652 @@
 @use '../abstracts' as *;
 
-$color-page-bg: #eff8f1;
-$color-grid-line: #e2ebe4;
-$color-ink: #131418;
-$color-ink-dim: rgba(19, 20, 24, 0.64);
-$color-gold: #fbbc05;
-$color-green: #2f8a4f;
-$color-green-dark: #188038;
-$color-hairline: rgba(19, 20, 24, 0.1);
-$color-shadow: rgba(19, 20, 24, 0.16);
-$color-card-bg: #2d2f32;
+// ---------------------------------------------------------------------------
+// Product page (components/ProductView.jsx)
+// ---------------------------------------------------------------------------
+.product-page {
+  --tint: var(--c-sage-100);
+  --tint-deep: var(--c-sage-200);
 
-$radius-sm: 8px;
-$radius-lg: 25px;
-$ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
+  &--honey {
+    --tint: var(--c-honey-100);
+    --tint-deep: #ead6a8;
+  }
+}
 
-.product-single {
-  box-sizing: border-box;
+// ---- breadcrumb ------------------------------------------------------------------
+.breadcrumb {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: clamp(calc(32px * var(--app-scale)), 5vw, calc(80px * var(--app-scale)));
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  color: var(--c-ink-3);
 
-  background-color: $color-page-bg;
-  background-image:
-    linear-gradient(to right, $color-grid-line calc(1px * var(--app-scale)), transparent calc(1px * var(--app-scale))),
-    linear-gradient(to bottom, $color-grid-line calc(1px * var(--app-scale)), transparent calc(1px * var(--app-scale)));
-  background-size: calc(47px * var(--app-scale)) calc(47px * var(--app-scale));
+  a {
+    font-weight: 600;
+    color: var(--c-forest-600);
+    text-decoration: none;
 
-  padding: calc(60px * var(--app-scale)) clamp(calc(24px * var(--app-scale)), 8vw, calc(200px * var(--app-scale)));
-
-  @media (max-width: 960px) {
-    flex-direction: column;
-    gap: calc(40px * var(--app-scale));
-    padding: calc(48px * var(--app-scale)) clamp(calc(20px * var(--app-scale)), 6vw, calc(60px * var(--app-scale)));
-    text-align: center;
-  }
-
-  // ---- gallery: plain packshot frame, no hover motif ----
-  &__gallery {
-    flex: 1 1 calc(380px * var(--app-scale));
-    max-width: calc(420px * var(--app-scale));
-    min-width: calc(240px * var(--app-scale));
-    align-self: flex-start;
-
-    @media (max-width: 960px) {
-      flex: 0 0 auto;
-      align-self: center;
-      width: 100%;
-      max-width: calc(320px * var(--app-scale));
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
     }
   }
 
-  &__image {
-    display: block;
-    width: 100%;
+  .bi {
+    font-size: 0.7rem;
+  }
+}
+
+// ---- hero ---------------------------------------------------------------------------
+.product-hero {
+  position: relative;
+  overflow-x: clip;
+  padding-top: clamp(2rem, 5vw, 4rem);
+  background: linear-gradient(180deg, rgba(245, 240, 230, 0) 0%, var(--tint) 100%);
+
+  &__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+
+    @include down($bp-lg) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__media {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 25rem);
+    margin-inline: 2rem;
+
+    @include down($bp-lg) {
+      order: 2;
+      width: min(80%, 21rem);
+    }
+  }
+
+  &__arch {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: end center;
+    aspect-ratio: 4 / 5;
+    padding: 12% 10% 8%;
+    background: var(--tint-deep);
+    border-radius: 50% 50% var(--radius-lg) var(--radius-lg) / 40% 40% var(--radius-lg)
+      var(--radius-lg);
+
+    &--photo {
+      padding: 0;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+
+  &__bottle {
+    width: 66%;
     height: auto;
-    border-radius: calc(#{$radius-sm} * var(--app-scale));
+    filter: drop-shadow(0 18px 24px rgba(58, 27, 5, 0.25));
   }
 
-  // ---- info column ----
-  &__info {
-    flex: 1 1 calc(480px * var(--app-scale));
-    max-width: calc(640px * var(--app-scale));
-    min-width: calc(280px * var(--app-scale));
+  &__plants {
+    position: absolute;
+    inset: -3rem -4.5rem -1rem;
+    pointer-events: none;
+  }
 
-    @media (max-width: 960px) {
-      max-width: 100%;
+  &__plant {
+    --bot-leaf: var(--c-surface);
+    position: absolute;
+    width: 9rem;
+    height: auto;
+
+    &:nth-child(1) {
+      top: 0;
+      right: 0;
+      transform: rotate(14deg);
     }
+
+    &:nth-child(2) {
+      bottom: 0;
+      left: 0;
+      z-index: 2;
+      width: 7.5rem;
+      transform: rotate(-12deg);
+    }
+
+    &:nth-child(3) {
+      bottom: 1rem;
+      right: 0.5rem;
+      z-index: 2;
+      width: 6.5rem;
+      transform: rotate(8deg) scaleX(-1);
+    }
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.1rem;
+    padding-bottom: 1rem;
   }
 
   &__title {
-    position: relative;
-    margin: 0 0 calc(22px * var(--app-scale));
-    padding-bottom: calc(18px * var(--app-scale));
+    @include display(clamp(2.4rem, 5vw, 4rem));
+    line-height: 1.06;
 
-    font-family: $font-bold;
-    font-weight: 900;
-    font-size: clamp(calc(28px * var(--app-scale)), 3vw, calc(40px * var(--app-scale)));
-    line-height: 1.25;
-    color: $color-ink;
-
-    &::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: calc(64px * var(--app-scale));
-      height: calc(4px * var(--app-scale));
-      border-radius: calc(10px * var(--app-scale));
-      background: $color-gold;
-
-      @media (max-width: 960px) {
-        left: 50%;
-        transform: translateX(-50%);
-      }
+    &:lang(ka) {
+      line-height: 1.18;
     }
   }
 
-  // kicker style, matching the sitewide "line + label" eyebrow motif
-  &__section-title {
-    display: flex;
-    align-items: center;
-    gap: calc(10px * var(--app-scale));
-    margin: calc(36px * var(--app-scale)) 0 calc(16px * var(--app-scale));
-
-    font-family: $font-regular;
-    font-weight: 800;
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: $color-green;
-
-    &::before {
-      content: '';
-      flex-shrink: 0;
-      width: calc(26px * var(--app-scale));
-      height: calc(3px * var(--app-scale));
-      border-radius: calc(10px * var(--app-scale));
-      background: $color-green;
-    }
-
-    &:first-of-type {
-      margin-top: 0;
-    }
-
-    @media (max-width: 960px) {
-      justify-content: center;
-    }
-  }
-
-  // ---- specs table ----
-  &__specs {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-
-    background: #ffffff;
-    border: calc(1px * var(--app-scale)) solid $color-hairline;
-    border-radius: calc(#{$radius-sm} * var(--app-scale));
-    overflow: hidden;
-    box-shadow: 0 calc(8px * var(--app-scale)) calc(24px * var(--app-scale)) rgba(19, 20, 24, 0.05);
-  }
-
-  &__specs-row {
-    transition: background-color 0.2s ease;
-
-    &:not(:last-child) {
-      border-bottom: calc(1px * var(--app-scale)) solid $color-hairline;
-    }
-
-    &:nth-child(even) {
-      background: rgba(47, 138, 79, 0.04);
-    }
-
-    &:hover {
-      background: rgba(47, 138, 79, 0.08);
-    }
-
-    @media (max-width: 960px) {
-      display: flex;
-      flex-direction: column;
-      text-align: left;
-    }
-  }
-
-  &__specs-label {
-    width: 38%;
-    padding: calc(12px * var(--app-scale)) calc(16px * var(--app-scale));
-    vertical-align: top;
-    text-align: left;
-
-    font-family: $font-regular;
+  &__latin {
+    margin-top: -0.5rem;
+    font-size: 0.85rem;
     font-weight: 700;
-    font-size: 0.82rem;
-    letter-spacing: 0.02em;
-    color: $color-ink-dim;
-
-    border-right: calc(1px * var(--app-scale)) solid $color-hairline;
-
-    @media (max-width: 960px) {
-      width: 100%;
-      padding: calc(12px * var(--app-scale)) calc(16px * var(--app-scale)) calc(4px * var(--app-scale));
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      border-right: none;
-    }
+    letter-spacing: 0.16em;
+    color: var(--c-ink-3);
   }
 
-  &__specs-value {
-    padding: calc(12px * var(--app-scale)) calc(16px * var(--app-scale));
-    text-align: left;
-
-    font-family: $font-regular;
-    font-weight: 500;
-    font-size: 0.92rem;
-    line-height: 1.5;
-    color: $color-ink;
-
-    @media (max-width: 960px) {
-      width: 100%;
-      padding: 0 calc(16px * var(--app-scale)) calc(12px * var(--app-scale));
-    }
-  }
-
-  // status row: bold label and value, full-strength ink color
-  &__specs-row--status &__specs-label,
-  &__specs-row--status &__specs-value {
-    font-weight: 900;
-    color: #000;
-  }
-
-  // ---- short description ----
-  &__description {
-    margin: 0;
-
-    font-family: $font-regular;
-    font-weight: 500;
-    font-size: clamp(calc(14px * var(--app-scale)), 1.1vw, calc(16px * var(--app-scale)));
+  &__lead {
+    max-width: 38rem;
+    font-size: 1.06rem;
     line-height: 1.7;
-    color: $color-ink-dim;
-    text-align: justify;
-
-    @media (max-width: 960px) {
-      text-align: center;
-    }
+    color: var(--c-ink-2);
   }
 
-  // ---- where to buy: pharmacy cards ----
-  &__pharmacies {
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  &__mountains {
+    --ridge-far: var(--tint-deep);
+    --ridge-mid: var(--c-surface);
+    --ridge-near: var(--c-paper);
+    margin-top: clamp(1.5rem, 4vw, 3rem);
+  }
+}
+
+// ---- characteristics + where to buy --------------------------------------------------
+.product-details {
+  padding-block: clamp(1rem, 3vw, 2rem) clamp(1.5rem, 4vw, 3rem);
+
+  &__grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: calc(12px * var(--app-scale));
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    align-items: start;
+    gap: clamp(1.5rem, 4vw, 3rem);
 
-    @media (max-width: 560px) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    @include down($bp-lg) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.product-specs,
+.product-buy {
+  @include card;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+
+  h2 {
+    margin-bottom: 1.25rem;
+  }
+}
+
+.spec-list {
+  margin: 0;
+
+  &__row {
+    display: grid;
+    grid-template-columns: minmax(9rem, 0.8fr) minmax(0, 1.2fr);
+    gap: 0.4rem 1.5rem;
+    padding-block: 0.95rem;
+    border-top: 1px solid var(--c-line);
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    @include down($bp-sm) {
+      grid-template-columns: 1fr;
     }
   }
 
-  &__pharmacy-item {
-    display: flex;
-    margin: 0;
-    padding: 0;
+  dt {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--c-ink-3);
   }
 
-  &__pharmacy {
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: calc(10px * var(--app-scale));
-    width: 100%;
-    min-height: calc(112px * var(--app-scale));
-    padding: calc(16px * var(--app-scale)) calc(10px * var(--app-scale));
+  dd {
+    margin: 0;
+    line-height: 1.55;
+    color: var(--c-ink);
 
-    background: #ffffff;
-    border: calc(1px * var(--app-scale)) solid $color-hairline;
-    border-radius: calc(#{$radius-sm} * var(--app-scale));
-    box-shadow: 0 calc(8px * var(--app-scale)) calc(24px * var(--app-scale)) rgba(19, 20, 24, 0.05);
-
-    color: $color-ink;
-    text-decoration: none;
-    touch-action: manipulation;
-
-    transition:
-      transform 0.2s $ease-organic,
-      border-color 0.2s ease,
-      box-shadow 0.2s ease;
-
-    &:hover {
-      border-color: rgba(47, 138, 79, 0.45);
-      box-shadow: 0 calc(12px * var(--app-scale)) calc(28px * var(--app-scale)) $color-shadow;
+    &::first-letter {
+      text-transform: uppercase;
     }
 
-    &:focus-visible {
-      outline: calc(2px * var(--app-scale)) solid $color-green-dark;
-      outline-offset: calc(3px * var(--app-scale));
-    }
+    a {
+      font-weight: 600;
+      color: var(--c-forest-600);
+      text-underline-offset: 0.2em;
 
-    // motion only for people who haven't asked for less of it
-    @media (prefers-reduced-motion: no-preference) {
       &:hover {
-        transform: translateY(calc(-3px * var(--app-scale)));
-      }
-
-      &:active {
-        transform: translateY(0);
-      }
-
-      &:hover .product-single__pharmacy-name::after {
-        transform: translateX(calc(3px * var(--app-scale)));
+        color: var(--c-forest-700);
       }
     }
   }
+}
 
-  &__pharmacy-logo-wrap {
+.product-buy {
+  @include up($bp-lg) {
+    position: sticky;
+    top: calc(var(--nav-offset, 5rem) + 1.5rem);
+  }
+}
+
+.pharmacy-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+
+  @include down($bp-lg) {
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  }
+}
+
+.pharmacy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  height: 100%;
+  padding: 1rem;
+  color: var(--c-ink);
+  text-decoration: none;
+  background: var(--c-paper);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-md);
+  transition:
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    transform 0.3s var(--ease);
+
+  &:hover {
+    background: #fff;
+    border-color: var(--c-sage-400);
+    transform: translateY(-2px);
+  }
+
+  // the logos come on white, so they sit on a white tile
+  &__logo {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
-    height: calc(44px * var(--app-scale));
-  }
+    height: 4rem;
+    padding: 0.45rem;
+    background: #fff;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-sm);
 
-  &__pharmacy-logo {
-    display: block;
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-  }
-
-  &__pharmacy-name {
-    display: inline-flex;
-    align-items: center;
-    gap: calc(6px * var(--app-scale));
-
-    font-family: $font-regular;
-    font-weight: 800;
-    font-size: 0.82rem;
-    letter-spacing: 0.02em;
-    color: $color-ink;
-
-    &::after {
-      content: '→';
-      color: $color-green-dark;
-      transition: transform 0.2s $ease-organic;
+    img {
+      width: auto;
+      max-width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
+  }
+
+  &__name {
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  &__arrow {
+    position: absolute;
+    right: 0.9rem;
+    bottom: 0.95rem;
+    font-size: 0.85rem;
+    color: var(--c-amber-600);
+  }
+}
+
+.office-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--c-ink);
+  text-decoration: none;
+  background: var(--c-paper);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-md);
+  transition: border-color 0.2s var(--ease);
+
+  &:hover {
+    border-color: var(--c-sage-400);
   }
 
   &__map {
-    max-width: 100%;
-
-    @media (max-width: 960px) {
-      margin-inline: auto;
-    }
-  }
-
-  &__map-frame {
     position: relative;
+    display: grid;
+    place-items: center;
+    height: 8.5rem;
+    background-color: var(--c-sage-100);
+    // a quiet map grid
+    background-image:
+      linear-gradient(rgba(43, 100, 71, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(43, 100, 71, 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
   }
 
-  &__map-bg {
+  &__ridges {
+    --ridge-far: var(--c-sage-200);
+    --ridge-mid: var(--c-sage-300);
+    --ridge-near: var(--c-sage-400);
     position: absolute;
-    inset: calc(8px * var(--app-scale)) calc(-8px * var(--app-scale)) calc(-8px * var(--app-scale)) calc(8px * var(--app-scale));
-    z-index: 0;
-
-    background: $color-card-bg;
-    border-radius: calc(#{$radius-lg} * var(--app-scale)) calc(#{$radius-sm} * var(--app-scale))
-      calc(#{$radius-lg} * var(--app-scale)) calc(#{$radius-sm} * var(--app-scale));
-
-    transition:
-      background-color 0.25s $ease-organic,
-      border-radius 0.25s $ease-organic;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3.5rem;
+    opacity: 0.7;
   }
 
-  &__map-card {
+  &__pin {
     position: relative;
-    z-index: 1;
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    gap: calc(14px * var(--app-scale));
-    padding: calc(18px * var(--app-scale)) calc(20px * var(--app-scale));
-
-    background: #ffffff;
-    border: calc(1px * var(--app-scale)) solid $color-hairline;
-    border-radius: calc(#{$radius-lg} * var(--app-scale)) calc(#{$radius-sm} * var(--app-scale))
-      calc(#{$radius-lg} * var(--app-scale)) calc(#{$radius-sm} * var(--app-scale));
-    box-shadow:
-      0 calc(18px * var(--app-scale)) calc(40px * var(--app-scale)) $color-shadow,
-      0 calc(2px * var(--app-scale)) calc(8px * var(--app-scale)) rgba(19, 20, 24, 0.1);
-
-    color: $color-ink;
-    text-decoration: none;
-    touch-action: manipulation;
-
-    transition:
-      transform 0.25s $ease-organic,
-      border-radius 0.25s $ease-organic;
-
-    &:focus-visible {
-      outline: calc(2px * var(--app-scale)) solid $color-gold;
-      outline-offset: calc(3px * var(--app-scale));
-    }
-  }
-
-  &__map-frame:hover &__map-card,
-  &__map-frame:focus-within &__map-card {
-    transform: translate(calc(-3px * var(--app-scale)), calc(-3px * var(--app-scale)));
-    border-radius: calc(#{$radius-sm} * var(--app-scale)) calc(#{$radius-lg} * var(--app-scale))
-      calc(#{$radius-sm} * var(--app-scale)) calc(#{$radius-lg} * var(--app-scale));
-  }
-
-  &__map-frame:hover &__map-bg,
-  &__map-frame:focus-within &__map-bg {
-    background-color: $color-green;
-    border-radius: calc(#{$radius-sm} * var(--app-scale)) calc(#{$radius-lg} * var(--app-scale))
-      calc(#{$radius-sm} * var(--app-scale)) calc(#{$radius-lg} * var(--app-scale));
-  }
-
-  &__map-pin {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-
-    width: calc(38px * var(--app-scale));
-    height: calc(38px * var(--app-scale));
-
-    font-size: 1.05rem;
-    color: $color-green;
-    background: rgba(47, 138, 79, 0.1);
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    font-size: 1.35rem;
+    color: var(--c-cream);
+    background: var(--c-forest-700);
+    border: 4px solid var(--c-surface);
     border-radius: 50%;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.35s var(--ease);
   }
 
-  &__map-cta {
-    flex: 1;
-    text-align: left;
+  &:hover &__pin {
+    transform: translateY(-4px);
+  }
 
-    font-family: $font-regular;
-    font-weight: 900;
-    font-size: 0.85rem;
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.1rem 1.25rem 1.25rem;
+  }
+
+  &__label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    letter-spacing: 0.03em;
-  }
+    color: var(--c-amber-700);
 
-  &__map-arrow {
-    color: $color-green-dark;
-    transition: transform 0.2s $ease-organic;
-  }
-
-  &__map-frame:hover &__map-arrow {
-    transform: translate(calc(2px * var(--app-scale)), calc(-2px * var(--app-scale)));
-  }
-
-  &__map-address {
-    margin: calc(20px * var(--app-scale)) 0 0;
-
-    font-family: $font-regular;
-    font-weight: 500;
-    font-size: 0.92rem;
-    line-height: 1.5;
-    color: $color-ink-dim;
-    text-align: left;
-
-    @media (max-width: 960px) {
-      text-align: center;
+    &:lang(ka) {
+      letter-spacing: 0.05em;
     }
   }
 
-  // clickable address inside the specs table (status row)
-  &__specs-link {
-    color: $color-green-dark;
-    text-decoration: underline;
-    text-underline-offset: calc(3px * var(--app-scale));
-    transition: color 0.2s ease;
-
-    &:hover {
-      color: $color-green;
-    }
-
-    &:focus-visible {
-      outline: calc(2px * var(--app-scale)) solid $color-gold;
-      outline-offset: calc(2px * var(--app-scale));
-      border-radius: calc(2px * var(--app-scale));
-    }
+  &__address {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    line-height: 1.4;
   }
 
-  // screen-reader-only helper text ("opens in a new tab")
-  &__sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
-  // ---- full annotation link ----
-  &__link {
+  &__cta {
     display: inline-flex;
     align-items: center;
-    gap: calc(6px * var(--app-scale));
-    margin-top: calc(24px * var(--app-scale));
-    padding: calc(4px * var(--app-scale)) calc(2px * var(--app-scale));
+    gap: 0.4rem;
+    margin-top: 0.35rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--c-forest-600);
+  }
+}
 
-    font-family: $font-regular;
-    font-weight: 900;
-    font-size: 0.85rem;
-    color: $color-green-dark;
-    text-decoration: none;
-    border-bottom: calc(1px * var(--app-scale)) solid transparent;
+// ---- package leaflet -------------------------------------------------------------------
+.product-annotation {
+  padding-top: clamp(1rem, 3vw, 2rem);
 
-    transition:
-      gap 0.2s $ease-organic,
-      color 0.2s ease,
-      border-color 0.2s ease;
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
 
-    &::after {
-      content: '→';
-      transition: transform 0.2s $ease-organic;
+    @include down($bp-lg) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__toc {
+    position: sticky;
+    top: calc(var(--nav-offset, 5rem) + 1.5rem);
+    max-height: calc(100vh - var(--nav-offset, 5rem) - 3rem);
+    overflow-y: auto;
+    padding-right: 0.5rem;
+
+    @include down($bp-lg) {
+      display: none;
     }
 
-    &:hover {
-      gap: calc(10px * var(--app-scale));
-      color: $color-green;
-      border-color: currentColor;
+    ol {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-left: 1px solid var(--c-line-strong);
+      counter-reset: toc;
+    }
 
-      &::after {
-        transform: translateX(calc(3px * var(--app-scale)));
+    a {
+      display: grid;
+      grid-template-columns: 1.6rem minmax(0, 1fr);
+      margin-left: -1px;
+      padding: 0.4rem 0 0.4rem 1rem;
+      counter-increment: toc;
+      font-size: 0.88rem;
+      line-height: 1.4;
+      color: var(--c-ink-2);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      transition:
+        color 0.2s var(--ease),
+        border-color 0.2s var(--ease);
+
+      &::before {
+        content: counter(toc, decimal-leading-zero);
+        font-size: 0.72rem;
+        font-weight: 700;
+        line-height: 1.95;
+        color: var(--c-amber-700);
+      }
+
+      &:hover {
+        color: var(--c-forest-700);
+        border-left-color: var(--c-amber-500);
       }
     }
+  }
 
-    &:focus-visible {
-      outline: calc(2px * var(--app-scale)) solid $color-gold;
-      outline-offset: calc(3px * var(--app-scale));
-      border-radius: calc(2px * var(--app-scale));
+  &__toc-label {
+    @include eyebrow;
+    margin-bottom: 0.9rem;
+  }
+
+  // the sheet: a printed insert on paper
+  &__sheet {
+    position: relative;
+    padding: clamp(1.75rem, 5vw, 3.75rem);
+    background: var(--c-surface);
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+
+    // fold line along the top, like a folded leaflet
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: clamp(1.75rem, 5vw, 3.75rem);
+      right: clamp(1.75rem, 5vw, 3.75rem);
+      height: 4px;
+      background: repeating-linear-gradient(90deg, var(--c-sage-300) 0 10px, transparent 10px 16px);
+      border-radius: 0 0 2px 2px;
     }
   }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding-bottom: clamp(1.5rem, 3vw, 2.25rem);
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  &__title {
+    margin-bottom: 0.5rem;
+  }
+
+  &__category {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-amber-700);
+  }
+
+  &__name {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--c-forest-700);
+  }
+
+  &__form {
+    font-weight: 700;
+    color: var(--c-ink);
+  }
+
+  &__lead {
+    color: var(--c-ink-2);
+  }
+
+  &__section {
+    padding-block: clamp(1.5rem, 3vw, 2rem);
+    border-bottom: 1px solid var(--c-line);
+
+    &:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+  }
+
+  &__section-title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.85rem;
+    margin-bottom: 0.9rem;
+    font-size: clamp(1.25rem, 2vw, 1.45rem);
+  }
+
+  &__num {
+    flex-shrink: 0;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--c-amber-700);
+  }
+
+  &__section-text {
+    max-width: 46rem;
+    color: var(--c-ink-2);
+  }
+
+  &__section-list {
+    max-width: 46rem;
+    color: var(--c-ink-2);
+  }
+
+  &__section-text + &__section-list,
+  &__section-list + &__section-text {
+    margin-top: 0.9rem;
+  }
+
+  &__link {
+    font-weight: 600;
+    color: var(--c-forest-600);
+    text-underline-offset: 0.2em;
+  }
+
+  &__table-wrap {
+    margin-top: 1rem;
+    overflow-x: auto;
+  }
+
+  &__table {
+    width: 100%;
+    min-width: 28rem;
+    font-size: 0.92rem;
+    border: 1px solid var(--c-line);
+    border-radius: var(--radius-md);
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+
+    th,
+    td {
+      padding: 0.7rem 0.9rem;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--c-line);
+    }
+
+    th {
+      font-weight: 700;
+      color: var(--c-forest-700);
+      background: var(--c-sage-100);
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: rgba(236, 228, 212, 0.45);
+    }
+  }
+
+  &__table-footnotes {
+    margin-top: 0.75rem;
+    padding-left: 1.1rem;
+    font-size: 0.85rem;
+    color: var(--c-ink-3);
+  }
+}
+
+// ---- ratings ---------------------------------------------------------------------------
+.product-ratings {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
 }

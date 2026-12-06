@@ -1,43 +1,28 @@
 @use '../abstracts' as *;
 
-.disclaimer-wrapper {
-  display: flex;
-  justify-content: center;
+// Supplement notice under product content: calm, but clearly set apart.
+.disclaimer {
+  margin-block: clamp(1rem, 3vw, 2rem);
 
-  // same grid background as the rest of the site
-  background-color: #eff8f1;
-  background-image:
-    linear-gradient(to right, #e2ebe4 calc(1px * var(--app-scale)), transparent calc(1px * var(--app-scale))),
-    linear-gradient(to bottom, #e2ebe4 calc(1px * var(--app-scale)), transparent calc(1px * var(--app-scale)));
-  background-size: calc(47px * var(--app-scale)) calc(47px * var(--app-scale));
-
-  .disclaimer {
+  &__box {
     display: flex;
-    background-color: #fffce4;
-    border: calc(1px * var(--app-scale)) solid #ecdab2;
-    padding: calc(20px * var(--app-scale));
-    border-radius: calc(5px * var(--app-scale));
-    margin: calc(40px * var(--app-scale));
-    gap: calc(10px * var(--app-scale));
+    align-items: flex-start;
+    gap: 0.85rem;
+    max-width: 60rem;
+    margin-inline: auto;
+    padding: 1.1rem 1.35rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--c-ink-2);
+    background: var(--c-honey-100);
+    border: 1px solid rgba(156, 95, 22, 0.22);
+    border-radius: var(--radius-md);
+  }
 
-    * {
-      font-family: $font-regular;
-    }
-
-    i {
-      color: #c9922b;
-    }
-
-    .text {
-      color: #403c2e;
-    }
-
-    @media (max-width: 768px) {
-      margin: calc(20px * var(--app-scale));
-      text-align: justify;
-    }
+  &__icon {
+    flex-shrink: 0;
+    margin-top: 0.1em;
+    font-size: 1.15rem;
+    color: var(--c-amber-700);
   }
 }
-
-
-

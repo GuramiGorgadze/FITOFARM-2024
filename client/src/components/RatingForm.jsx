@@ -119,7 +119,7 @@ function RatingForm({ productHandle, onCreated }) {
       </div>
 
       <button
-        className="rating-form__button"
+        className="btn btn--primary btn--block rating-form__button"
         type="submit"
         disabled={isSubmitting}
       >

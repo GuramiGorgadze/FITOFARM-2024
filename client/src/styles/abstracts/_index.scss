@@ -1,4 +1,3 @@
-@forward 'fonts';
+// Abstracts emit no CSS: variables and mixins only.
 @forward 'variables';
 @forward 'mixins';
-@forward 'reset';

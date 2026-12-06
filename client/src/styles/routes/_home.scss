@@ -1,268 +1,333 @@
 @use '../abstracts' as *;
 
-$ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
-$color-bg: #ffffff;
-$color-ink: #16241a;
-$color-ink-dim: rgba(22, 36, 26, 0.64);
-$color-gold: #c9a15a;
-$color-gold-dark: #b78e4c;
-$color-sage: #6b8f71;
-$color-sage-text: #6b8f71;
-$color-hairline: rgba(22, 36, 26, 0.1);
-$color-shadow: rgba(22, 36, 26, 0.16);
+// ---- hero --------------------------------------------------------------------------
+.home-hero {
+  overflow-x: clip;
+  padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(2.5rem, 5vw, 4rem);
+  background: radial-gradient(
+    48rem 34rem at 80% 45%,
+    rgba(203, 217, 194, 0.55),
+    rgba(203, 217, 194, 0) 70%
+  );
 
-.home {
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: clamp(calc(32px * var(--app-scale)), 5vw, calc(80px * var(--app-scale)));
-  min-height: 100vh;
-  background-color: #eff8f1;
+  &__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: clamp(3rem, 7vw, 6.5rem);
 
-  padding: calc(60px * var(--app-scale))
-    clamp(calc(24px * var(--app-scale)), 8vw, calc(200px * var(--app-scale)));
-
-  background-image:
-    linear-gradient(
-      to right,
-      #e2ebe4 calc(1px * var(--app-scale)),
-      transparent calc(1px * var(--app-scale))
-    ),
-    linear-gradient(
-      to bottom,
-      #e2ebe4 calc(1px * var(--app-scale)),
-      transparent calc(1px * var(--app-scale))
-    );
-  background-size: calc(47px * var(--app-scale)) calc(47px * var(--app-scale));
-
-  @media (max-width: 960px) {
-    flex-direction: column;
-    justify-content: flex-start;
-    gap: calc(40px * var(--app-scale));
-    min-height: auto;
-    padding: calc(48px * var(--app-scale))
-      clamp(calc(20px * var(--app-scale)), 6vw, calc(60px * var(--app-scale)));
-    text-align: center;
+    @include down($bp-lg) {
+      grid-template-columns: 1fr;
+    }
   }
 
-  .left {
-    flex: 1 1 calc(420px * var(--app-scale));
-    max-width: calc(650px * var(--app-scale));
-    min-width: calc(280px * var(--app-scale));
+  &__text {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
 
-    @media (max-width: 960px) {
-      max-width: 100%;
-      align-items: center;
+  &__title {
+    @include display(clamp(2.8rem, 6.4vw, 5.6rem));
+    line-height: 1.03;
+    letter-spacing: -0.02em;
+
+    &::first-letter {
+      text-transform: uppercase;
     }
 
-    .subtext {
-      display: flex;
-      align-items: center;
-      gap: calc(10px * var(--app-scale));
-      margin-bottom: calc(20px * var(--app-scale));
-
-      .line {
-        height: calc(3px * var(--app-scale));
-        width: calc(30px * var(--app-scale));
-        background-color: #34a65b;
-        border-radius: calc(10px * var(--app-scale));
-        flex-shrink: 0;
-      }
-
-      p {
-        color: #2f8a4f;
-        font-family: $font-regular;
-        font-size: clamp(calc(12px * var(--app-scale)), 1vw, calc(13px * var(--app-scale)));
-        font-weight: 800;
-        white-space: nowrap;
-      }
-    }
-
-    .title {
-      display: flex;
-      flex-wrap: nowrap;
-      white-space: nowrap;
-      max-width: 100%;
-
-      &__text {
-        font-size: clamp(calc(22px * var(--app-scale)), 9vw, calc(70px * var(--app-scale)));
-        font-family: $font-bold;
-        font-weight: 900;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        color: #131418;
-        white-space: nowrap;
-        line-height: 1.1;
-
-        @media (max-width: 960px) {
-          font-size: clamp(22px, 9vw, 70px);
-        }
-      }
-
-      .green {
-        color: #2f8a4f;
-      }
-    }
-
-    .divider {
-      background-color: #fbbc05;
-      height: calc(5px * var(--app-scale));
-      width: 100%;
-      border-radius: calc(10px * var(--app-scale));
-    }
-
-    .text2 {
-      color: #188038;
-      font-weight: 900;
-      line-height: 1.45;
-      font-size: clamp(calc(18px * var(--app-scale)), 2vw, calc(25px * var(--app-scale)));
-      font-family: $font-regular;
-      margin-bottom: calc(30px * var(--app-scale));
-      margin-top: calc(10px * var(--app-scale));
-      text-align: justify;
-
-      @media (max-width: 960px) {
-        text-align: center;
-      }
-    }
-
-    .text3 {
-      font-family: $font-regular;
-      color: #44474d;
-      font-weight: 500;
-      line-height: 1.6;
-      font-size: clamp(calc(15px * var(--app-scale)), 1.3vw, calc(18px * var(--app-scale)));
-      text-align: justify;
-
-      @media (max-width: 960px) {
-        text-align: center;
-      }
-    }
-
-    .cta-wrapper {
-      position: relative;
-      display: inline-flex;
-      align-self: flex-start;
-      margin-top: calc(50px * var(--app-scale));
-      text-decoration: none;
-
-      @media (max-width: 960px) {
-        align-self: center;
-      }
-
-      .cta {
-        position: relative;
-        z-index: 1;
-
-        font-family: $font-regular;
-        font-weight: 900;
-        font-size: clamp(calc(14px * var(--app-scale)), 1.1vw, calc(16px * var(--app-scale)));
-        padding: clamp(calc(12px * var(--app-scale)), 1.6vw, calc(16px * var(--app-scale)))
-          clamp(calc(20px * var(--app-scale)), 3vw, calc(30px * var(--app-scale)));
-        text-transform: uppercase;
-        white-space: nowrap;
-
-        color: #ffffff;
-        background-color: #2f8a4f;
-
-        border-radius: 999px;
-        border: none;
-        cursor: pointer;
-
-        display: flex;
-        align-items: center;
-        gap: calc(10px * var(--app-scale));
-
-        transition:
-          transform 0.2s ease,
-          border-radius 0.2s ease;
-      }
-
-      .cta-background {
-        position: absolute;
-        inset: calc(5px * var(--app-scale)) calc(-5px * var(--app-scale))
-          calc(-5px * var(--app-scale)) calc(5px * var(--app-scale));
-
-        background: #2d2f32;
-        border-radius: 999px;
-        z-index: 0;
-
-        transition:
-          background-color 0.2s ease,
-          border-radius 0.2s ease;
-      }
-
-      &:hover {
-        .cta {
-          transform: translate(calc(-2px * var(--app-scale)), calc(-2px * var(--app-scale)));
-        }
-
-        .cta-background {
-          background-color: #24613a;
-        }
-      }
+    // Georgian letters are taller: a little smaller, a little more air
+    &:lang(ka) {
+      font-size: clamp(2.4rem, 5.2vw, 4.6rem);
+      line-height: 1.16;
+      letter-spacing: 0;
     }
   }
 
-  .right {
-    position: relative;
-    flex: 1 1 calc(340px * var(--app-scale));
-    max-width: calc(420px * var(--app-scale));
-    min-width: calc(220px * var(--app-scale));
+  &__lead {
+    max-width: 34rem;
+  }
 
-    @media (max-width: 960px) {
-      flex: 0 0 auto;
-      width: 100%;
-      max-width: calc(360px * var(--app-scale));
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+  }
+
+  // photo in an arch, a drawn outline behind it, herbs and the seal around it
+  &__visual {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 26rem);
+    aspect-ratio: 4 / 5;
+    margin: 1.5rem 2rem 1rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1.5px solid rgba(185, 115, 30, 0.45);
+      border-radius: 50% 50% var(--radius-lg) var(--radius-lg) / 40% 40% var(--radius-lg)
+        var(--radius-lg);
+      transform: translate(1.1rem, -1.1rem);
     }
+
+    @include down($bp-lg) {
+      width: min(78%, 22rem);
+      margin-top: 0.5rem;
+    }
+  }
+
+  &__arch {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--c-sage-200);
+    border-radius: 50% 50% var(--radius-lg) var(--radius-lg) / 40% 40% var(--radius-lg)
+      var(--radius-lg);
+    box-shadow: var(--shadow-lg);
 
     img {
-      z-index: 1;
-      display: block;
       width: 100%;
-      aspect-ratio: 4 / 5;
+      height: 100%;
       object-fit: cover;
-      border-radius: calc(25px * var(--app-scale)) calc(7px * var(--app-scale))
-        calc(25px * var(--app-scale)) calc(7px * var(--app-scale));
-      transition:
-        border-radius 0.25s $ease-organic,
-        transform 0.25s $ease-organic;
     }
+  }
 
-    .background {
-      position: absolute;
-      inset: calc(10px * var(--app-scale)) calc(-10px * var(--app-scale))
-        calc(-10px * var(--app-scale)) calc(10px * var(--app-scale));
+  &__sprig {
+    position: absolute;
+    height: auto;
+    pointer-events: none;
+
+    &--back {
       z-index: 0;
-      background: #2d2f32;
-      border-radius: calc(25px * var(--app-scale)) calc(7px * var(--app-scale))
-        calc(25px * var(--app-scale)) calc(7px * var(--app-scale));
-      transition:
-        border-radius 0.25s $ease-organic,
-        background-color 0.25s $ease-organic;
+      top: -3.5rem;
+      right: -4.25rem;
+      width: 9.5rem;
+      transform: rotate(12deg);
     }
 
-    &:hover {
-      img,
-      .background {
-        border-radius: calc(7px * var(--app-scale)) calc(25px * var(--app-scale))
-          calc(7px * var(--app-scale)) calc(25px * var(--app-scale));
-      }
+    &--front {
+      --bot-leaf: var(--c-sage-200);
+      z-index: 2;
+      right: -3rem;
+      bottom: -2.5rem;
+      width: 7.5rem;
+      transform: rotate(-6deg);
+    }
+  }
 
-      img {
-        transform: translate(calc(-3px * var(--app-scale)), calc(-3px * var(--app-scale)));
-      }
+  &__seal {
+    position: absolute;
+    z-index: 3;
+    left: -3.25rem;
+    bottom: 2.5rem;
+    width: 8.25rem;
+    filter: drop-shadow(0 14px 22px rgba(16, 41, 29, 0.18));
 
-      .background {
-        background-color: #2f8a4f;
-      }
+    @include down($bp-sm) {
+      left: -1.75rem;
+      bottom: 1.5rem;
+      width: 6.5rem;
+    }
+  }
+
+  .rating-badge {
+    margin-top: 0.5rem;
+  }
+}
+
+// ---- products ----------------------------------------------------------------------
+.home-products {
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+// ---- herbarium plates ------------------------------------------------------------------
+.home-herbs {
+  padding-block: var(--section-y);
+  background-color: var(--c-paper-deep);
+  background-image: var(--paper-grain);
+  border-block: 1px solid var(--c-line);
+}
+
+.herb-plates {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+
+  @include down($bp-xl) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include down($bp-sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.herb-plate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem 0.75rem 0;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.45s var(--ease),
+    box-shadow 0.45s var(--ease);
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+  }
+
+  &__drawing {
+    width: auto;
+    height: clamp(10rem, 16vw, 13rem);
+    transition: transform 0.8s var(--ease);
+    transform-origin: bottom center;
+  }
+
+  &:hover &__drawing {
+    transform: rotate(-3deg);
+  }
+
+  &__label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    width: 100%;
+    margin-top: 0.75rem;
+    padding: 0.85rem 0.25rem 1.1rem;
+    text-align: center;
+    border-top: 1px dashed var(--c-line-strong);
+  }
+
+  &__name {
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--c-ink);
+  }
+
+  &__product {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-amber-700);
+
+    &:lang(ka) {
+      letter-spacing: 0.04em;
     }
   }
 }
 
+// ---- made in the mountains ---------------------------------------------------------------
+.home-origin {
+  padding-bottom: 0;
 
+  &__panel {
+    --c-heading: var(--c-cream);
+    --c-eyebrow: var(--c-honey-400);
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    overflow: hidden;
+    padding: clamp(2.25rem, 5vw, 4.5rem) clamp(1.5rem, 5vw, 4.5rem) clamp(7rem, 13vw, 10rem);
+    color: var(--c-cream-2);
+    background:
+      radial-gradient(40rem 26rem at 85% 0%, rgba(143, 174, 138, 0.22), rgba(143, 174, 138, 0) 70%),
+      var(--c-forest-800);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
 
+    @include down($bp-lg) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__text {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+
+    p:not(.eyebrow) {
+      max-width: 38rem;
+      line-height: 1.75;
+    }
+
+    .btn {
+      margin-top: 0.5rem;
+    }
+  }
+
+  &__reasons {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+
+    li {
+      display: grid;
+      grid-template-columns: 3.25rem minmax(0, 1fr);
+      align-items: baseline;
+      padding-block: 1.2rem;
+      border-top: 1px solid rgba(243, 236, 221, 0.16);
+
+      &:last-child {
+        border-bottom: 1px solid rgba(243, 236, 221, 0.16);
+      }
+    }
+
+    p {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      line-height: 1.45;
+      color: var(--c-cream);
+    }
+  }
+
+  &__num {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--c-honey-400);
+  }
+
+  &__plant {
+    --bot-stroke: var(--c-sage-300);
+    --bot-leaf: rgba(169, 193, 162, 0.12);
+    position: absolute;
+    top: -3.5rem;
+    right: -3.5rem;
+    width: 12rem;
+    opacity: 0.3;
+    transform: rotate(-18deg);
+    pointer-events: none;
+  }
+
+  &__mountains {
+    --ridge-far: rgba(169, 193, 162, 0.14);
+    --ridge-mid: var(--c-forest-700);
+    --ridge-near: var(--c-forest-900);
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: clamp(4.5rem, 10vw, 8rem);
+    pointer-events: none;
+  }
+}

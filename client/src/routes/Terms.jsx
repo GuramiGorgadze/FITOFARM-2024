@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { useLoader } from '../context/LoaderContext';
+import { PageHero } from '../components';
 
 const SECTIONS = [
   { key: 'purpose', domId: 'purpose' },
@@ -26,6 +28,13 @@ function Terms() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          } else if (
+            entry.target.id === SECTIONS[0].domId &&
+            entry.rootBounds &&
+            entry.boundingClientRect.top >= entry.rootBounds.bottom
+          ) {
+            // scrolled back above the first section
             setActive(entry.target.id);
           }
         });
@@ -54,17 +63,18 @@ function Terms() {
 
   return (
     <div className="legal-page">
-      <div className="legal-hero">
-        <span className="eyebrow">{t('terms.eyebrow')}</span>
-        <h1>{t('terms.title')}</h1>
-        <p className="updated">{t('terms.lastUpdated')}</p>
-        <div className="legal-divider" />
-      </div>
+      <PageHero
+        eyebrow={t('terms.eyebrow')}
+        title={t('terms.title')}
+        plants={['bay', 'mint']}
+      >
+        <p className="legal-updated">{t('terms.lastUpdated')}</p>
+      </PageHero>
 
-      <div className="legal-body">
+      <div className="legal-body container">
         <nav
           className="legal-toc"
-          aria-label="Terms and Conditions sections"
+          aria-label={t('terms.toc.label')}
         >
           <span className="toc-label">{t('terms.toc.label')}</span>
           {SECTIONS.map(({ key, domId }) => (
@@ -95,7 +105,7 @@ function Terms() {
             <h2>{t('terms.sections.noAccounts.title')}</h2>
             <p>
               {noAccountsBefore}
-              <a href="/privacy-policy">{t('terms.sections.noAccounts.linkText')}</a>
+              <Link to="/privacy-policy">{t('terms.sections.noAccounts.linkText')}</Link>
               {noAccountsAfter}
             </p>
           </section>

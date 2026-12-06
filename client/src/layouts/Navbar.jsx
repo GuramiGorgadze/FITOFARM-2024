@@ -1,34 +1,41 @@
 import React, { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import clsx from 'clsx';
 import flagEN from '../assets/flags/flag-en.webp';
 import flagRU from '../assets/flags/flag-ru.webp';
 import flagDE from '../assets/flags/flag-de.webp';
 import flagKA from '../assets/flags/flag-ka.webp';
-import clsx from 'clsx';
 import Logo from '../assets/logo.webp';
 
 const languages = [
+  { code: 'ka', label: 'ქართული', flag: flagKA },
   { code: 'en', label: 'English', flag: flagEN },
   { code: 'ru', label: 'Русский', flag: flagRU },
   { code: 'de', label: 'Deutsch', flag: flagDE },
-  { code: 'ka', label: 'ქართული', flag: flagKA },
 ];
 
+const LANG_OPTIONS_ID = 'navbar-language-options';
 const CALL_OPTIONS_ID = 'navbar-call-options';
+const NAV_ID = 'site-nav';
+
+const NAV_LINKS = [
+  { to: '/about', key: 'nav.about' },
+  { to: '/products/fitosed-25ml', key: 'nav.fitosed' },
+  { to: '/products/diabetol-1', key: 'nav.diabetol-1' },
+  { to: '/contact', key: 'nav.contact' },
+];
 
 function Navbar() {
   const { t, i18n } = useTranslation();
 
   const [isLangOpen, setIsLangOpen] = useState(false);
   const [isCallOpen, setIsCallOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [currentLangCode, setCurrentLangCode] = useState(i18n.resolvedLanguage || i18n.language);
-  const langDropdownRef = useRef(null);
+  const langRef = useRef(null);
   const callRef = useRef(null);
-  const navRef = useRef(null);
-
-  const bigRef = useRef(null);
-  const smallRef = useRef(null);
+  const headerRef = useRef(null);
 
   const phones = [t('info.phone1'), t('info.phone2')];
 
@@ -38,15 +45,24 @@ function Navbar() {
     return () => i18n.off('languageChanged', handleLanguageChanged);
   }, [i18n]);
 
-  const currentLanguage = languages.find((lang) => lang.code === currentLangCode) || languages[0];
+  // keep <html lang> in sync so fonts, hyphenation and screen readers follow
+  useEffect(() => {
+    document.documentElement.lang = currentLangCode?.split('-')[0] || 'ka';
+  }, [currentLangCode]);
+
+  const currentLanguage =
+    languages.find((lang) => lang.code === currentLangCode?.split('-')[0]) || languages[0];
 
   useEffect(() => {
     const handleClickOutside = (event) => {
-      if (langDropdownRef.current && !langDropdownRef.current.contains(event.target)) {
+      if (langRef.current && !langRef.current.contains(event.target)) {
         setIsLangOpen(false);
       }
       if (callRef.current && !callRef.current.contains(event.target)) {
         setIsCallOpen(false);
+      }
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setIsMenuOpen(false);
       }
     };
 
@@ -54,6 +70,7 @@ function Navbar() {
       if (event.key === 'Escape') {
         setIsLangOpen(false);
         setIsCallOpen(false);
+        setIsMenuOpen(false);
       }
     };
 
@@ -71,219 +88,212 @@ function Navbar() {
     setIsLangOpen(false);
   };
 
+  // Publish the header's real height (it grows to two rows on small screens)
+  // so in-page anchors (#full-anotation, #ratings) can scroll to just below it.
   useLayoutEffect(() => {
-    const bigEl = bigRef.current;
-    const smallEl = smallRef.current;
-    if (!bigEl || !smallEl) return;
-
-    const BASELINE = 20;
-    const MIN_SIZE = 6;
-    const MAX_SIZE = 24;
-
-    const fit = () => {
-      const targetWidth = bigEl.getBoundingClientRect().width;
-      if (!targetWidth) return;
-
-      smallEl.style.fontSize = `${BASELINE}px`;
-      const naturalWidth = smallEl.scrollWidth;
-      if (!naturalWidth) return;
-
-      const raw = (BASELINE * targetWidth) / naturalWidth;
-      smallEl.style.fontSize = `${Math.min(MAX_SIZE, Math.max(MIN_SIZE, raw))}px`;
-    };
-
-    fit();
-
-    if (document.fonts?.ready) {
-      document.fonts.ready.then(fit);
-    }
-
-    const ro = new ResizeObserver(fit);
-    ro.observe(bigEl);
-
-    return () => ro.disconnect();
-  }, []);
-
-  // Publish the navbar's real height (it grows when it stacks on mobile) so
-  // in-page anchors (#full-anotation, #ratings) can scroll to just below it.
-  useLayoutEffect(() => {
-    const navEl = navRef.current;
-    if (!navEl) return;
+    const headerEl = headerRef.current;
+    if (!headerEl) return undefined;
 
     const publish = () => {
-      document.documentElement.style.setProperty('--nav-offset', `${navEl.offsetHeight}px`);
+      document.documentElement.style.setProperty('--nav-offset', `${headerEl.offsetHeight}px`);
     };
 
     publish();
 
     const ro = new ResizeObserver(publish);
-    ro.observe(navEl);
+    ro.observe(headerEl);
 
     return () => ro.disconnect();
   }, []);
 
+  const closeMenu = () => setIsMenuOpen(false);
+
   return (
-    <nav
-      className="navbar"
-      ref={navRef}
+    <header
+      className={clsx('site-header', { 'is-menu-open': isMenuOpen })}
+      ref={headerRef}
     >
-      <div className="left">
-        <Link to="/">
-          <div className="name">
-            <h2
-              className="big"
-              ref={bigRef}
-            >
-              {t('nav.title')}
-              <span className="year">-2024</span>
-            </h2>
-            <h2
-              className="small"
-              ref={smallRef}
-            >
-              {t('nav.slogan')}
-            </h2>
-          </div>
+      <div className="site-header__bar">
+        <Link
+          to="/"
+          className="brand"
+          onClick={closeMenu}
+        >
           <img
+            className="brand__logo"
             src={Logo}
-            alt="Fito Farm logo"
-            loading="lazy"
+            alt=""
+            width="44"
+            height="44"
           />
-        </Link>
-      </div>
-
-      <div className="center">
-        <NavLink to="/about">{t('nav.about')}</NavLink>
-        <NavLink to="/products/fitosed-25ml">{t('nav.fitosed')}</NavLink>
-        <NavLink to="/products/diabetol-1">{t('nav.diabetol-1')}</NavLink>
-        <NavLink to="/contact">{t('nav.contact')}</NavLink>
-      </div>
-
-      <div className="right">
-        <div
-          className="language-dropdown"
-          ref={langDropdownRef}
-        >
-          <button
-            className="dropdown-trigger"
-            onClick={() => {
-              setIsLangOpen((prev) => !prev);
-              setIsCallOpen(false);
-            }}
-            type="button"
-          >
-            <span className="dropdown-trigger__content">
-              <img
-                src={currentLanguage.flag}
-                alt={currentLanguage.label}
-                className="flag"
-                loading="lazy"
-              />
-              <span className="dropdown-trigger__label">{currentLanguage.label}</span>
-              <span className={clsx('arrow', { open: isLangOpen })}>
-                <i className="bi bi-chevron-down"></i>
-              </span>
+          <span className="brand__text">
+            <span className="brand__name">
+              {t('nav.title')}
+              <span className="brand__year">-2024</span>
             </span>
-
-            {/* invisible copy of the widest option: keeps the button exactly as wide as its dropdown in every language */}
-            <span
-              className="dropdown-trigger__sizer"
-              aria-hidden="true"
-            >
-              <span className="dropdown-trigger__flag-space"></span>
-              <span className="dropdown-trigger__names">
-                {languages.map((lang) => (
-                  <span key={lang.code}>{lang.label}</span>
-                ))}
-              </span>
-            </span>
-          </button>
-
-          {isLangOpen && (
-            <ul className="dropdown-options">
-              {languages.map((lang) => (
-                <li
-                  key={lang.code}
-                  className={clsx('dropdown-option', {
-                    active: currentLangCode === lang.code,
-                  })}
-                  onClick={() => handleLanguageChange(lang.code)}
-                >
-                  <img
-                    src={lang.flag}
-                    alt={lang.label}
-                    className="flag"
-                    loading="lazy"
-                  />
-                  <span>{lang.label}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </div>
-
-      <div
-        className="call-fab"
-        ref={callRef}
-      >
-        <button
-          className="call-trigger"
-          type="button"
-          aria-haspopup="true"
-          aria-expanded={isCallOpen}
-          aria-controls={CALL_OPTIONS_ID}
-          onClick={() => {
-            setIsCallOpen((prev) => !prev);
-            setIsLangOpen(false);
-          }}
-        >
-          <span className="call-trigger__content">
-            <i
-              className="bi bi-telephone-fill"
-              aria-hidden="true"
-            ></i>
-            <span>{t('nav.call')}</span>
+            <span className="brand__tagline">{t('nav.slogan')}</span>
           </span>
+        </Link>
 
-          {/* invisible copy of the dropdown rows: makes the button exactly as wide as its dropdown */}
-          <span
-            className="call-trigger__sizer"
+        <nav
+          id={NAV_ID}
+          className="site-nav"
+          aria-label={t('nav.menu')}
+        >
+          {NAV_LINKS.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              onClick={closeMenu}
+            >
+              <span>{t(link.key)}</span>
+              <i
+                className="bi bi-arrow-right site-nav__arrow"
+                aria-hidden="true"
+              />
+            </NavLink>
+          ))}
+          <p
+            className="site-nav__slogan"
             aria-hidden="true"
           >
-            <i className="bi bi-telephone"></i>
-            <span className="call-trigger__numbers">
-              {phones.map((phone) => (
-                <span key={phone}>{phone}</span>
-              ))}
-            </span>
-          </span>
-        </button>
+            {t('nav.slogan')}
+          </p>
+        </nav>
 
-        {isCallOpen && (
-          <ul
-            className="call-options"
-            id={CALL_OPTIONS_ID}
+        <div className="site-header__actions">
+          <div
+            className="menu"
+            ref={langRef}
           >
-            {phones.map((phone) => (
-              <li key={phone}>
-                <a
-                  className="call-option"
-                  href={`tel:${phone.replace(/[^\d+]/g, '')}`}
-                  onClick={() => setIsCallOpen(false)}
-                >
-                  <i
-                    className="bi bi-telephone"
-                    aria-hidden="true"
-                  ></i>
-                  <span>{phone}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
+            <button
+              className="menu__trigger menu__trigger--lang"
+              type="button"
+              aria-haspopup="true"
+              aria-expanded={isLangOpen}
+              aria-controls={LANG_OPTIONS_ID}
+              aria-label={`${t('nav.language')}: ${currentLanguage.label}`}
+              onClick={() => {
+                setIsLangOpen((prev) => !prev);
+                setIsCallOpen(false);
+                setIsMenuOpen(false);
+              }}
+            >
+              <img
+                src={currentLanguage.flag}
+                alt=""
+                className="menu__flag"
+              />
+              <span className="menu__label">{currentLanguage.label}</span>
+              <i
+                className={clsx('bi bi-chevron-down menu__chevron', { 'is-open': isLangOpen })}
+                aria-hidden="true"
+              />
+            </button>
+
+            {isLangOpen && (
+              <ul
+                className="menu__list"
+                id={LANG_OPTIONS_ID}
+              >
+                {languages.map((lang) => (
+                  <li key={lang.code}>
+                    <button
+                      type="button"
+                      lang={lang.code}
+                      className={clsx('menu__option', {
+                        'is-active': currentLanguage.code === lang.code,
+                      })}
+                      aria-current={currentLanguage.code === lang.code ? 'true' : undefined}
+                      onClick={() => handleLanguageChange(lang.code)}
+                    >
+                      <img
+                        src={lang.flag}
+                        alt=""
+                        className="menu__flag"
+                      />
+                      <span>{lang.label}</span>
+                      {currentLanguage.code === lang.code && (
+                        <i
+                          className="bi bi-check2 menu__check"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <div
+            className="menu"
+            ref={callRef}
+          >
+            <button
+              className="menu__trigger menu__trigger--call"
+              type="button"
+              aria-haspopup="true"
+              aria-expanded={isCallOpen}
+              aria-controls={CALL_OPTIONS_ID}
+              aria-label={t('nav.call')}
+              onClick={() => {
+                setIsCallOpen((prev) => !prev);
+                setIsLangOpen(false);
+                setIsMenuOpen(false);
+              }}
+            >
+              <i
+                className="bi bi-telephone"
+                aria-hidden="true"
+              />
+              <span className="menu__label">{t('nav.call')}</span>
+            </button>
+
+            {isCallOpen && (
+              <ul
+                className="menu__list"
+                id={CALL_OPTIONS_ID}
+              >
+                {phones.map((phone) => (
+                  <li key={phone}>
+                    <a
+                      className="menu__option"
+                      href={`tel:${phone.replace(/[^\d+]/g, '')}`}
+                      onClick={() => setIsCallOpen(false)}
+                    >
+                      <i
+                        className="bi bi-telephone"
+                        aria-hidden="true"
+                      />
+                      <span>{phone}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <button
+            className="menu-toggle"
+            type="button"
+            aria-expanded={isMenuOpen}
+            aria-controls={NAV_ID}
+            aria-label={t('nav.menu')}
+            onClick={() => {
+              setIsMenuOpen((prev) => !prev);
+              setIsLangOpen(false);
+              setIsCallOpen(false);
+            }}
+          >
+            <i
+              className={clsx('bi', isMenuOpen ? 'bi-x-lg' : 'bi-list')}
+              aria-hidden="true"
+            />
+          </button>
+        </div>
       </div>
-    </nav>
+    </header>
   );
 }
 

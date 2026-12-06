@@ -1,55 +1,71 @@
 import { useEffect, useState } from 'react';
-import { ProductCard, Disclaimer } from '../components';
 import { useTranslation } from 'react-i18next';
+import { ProductCard, Disclaimer, PageHero, Reveal } from '../components';
 import { useLoader } from '../context/LoaderContext';
-import { getProducts, getProductRatingSummaries } from '../api/api';
+import { getProducts } from '../api/api';
+import { STATIC_PRODUCTS } from '../data/products';
+import useProductRatingSummaries from '../hooks/useProductRatingSummaries';
+
+// Our own products come first; anything else published from the dashboard
+// follows. If the API is unreachable the static products are still listed.
+function mergeProducts(apiProducts = []) {
+  const known = new Set(STATIC_PRODUCTS.map((product) => product.handle));
+  return [...STATIC_PRODUCTS, ...apiProducts.filter((product) => !known.has(product.handle))];
+}
 
 const Products = () => {
   const { t } = useTranslation();
   const { useDataLoader } = useLoader();
 
-  const [products, setProducts] = useState([]);
-  const [ratings, setRatings] = useState({});
+  const [products, setProducts] = useState(STATIC_PRODUCTS);
+  const ratings = useProductRatingSummaries();
 
   useEffect(() => {
-    const fetchProductsData = async () => {
-      const data = await useDataLoader(getProducts);
+    let active = true;
 
-      if (data?.data) {
-        setProducts(data.data);
-      } else if (data.err) {
-        console.log(data.err);
-      }
+    useDataLoader(getProducts)
+      .then((res) => {
+        if (active && Array.isArray(res?.data)) {
+          setProducts(mergeProducts(res.data));
+        }
+      })
+      .catch(() => {
+        // API unavailable: the static catalogue is already shown
+      });
+
+    return () => {
+      active = false;
     };
-
-    fetchProductsData();
-
-    getProductRatingSummaries()
-      .then(({ data }) => setRatings(data || {}))
-      .catch(() => {});
   }, []);
 
   return (
     <>
-      {' '}
-      <section className="product-page">
-        <div className="hero">
-          <div className="hero__title">
-            <p className="hero__title-text">{t('products.title')}</p>
-          </div>
-          <div className="hero__divider"></div>
-        </div>
+      <PageHero
+        eyebrow={t('home.eyebrow')}
+        title={t('products.title')}
+        lead={t('home.text2')}
+        plants={['hawthorn', 'blueberry']}
+      />
 
-        <div className="product-page__grid">
-          {products.map((product) => (
-            <ProductCard
-              key={product._id}
-              product={product}
-              rating={ratings[product.handle]}
-            />
-          ))}
+      <section className="section products-page">
+        <div className="container">
+          <div className="product-grid">
+            {products.map((product, i) => (
+              <Reveal
+                key={product._id || product.handle}
+                delay={(i % 2) * 120}
+              >
+                <ProductCard
+                  product={product}
+                  rating={ratings[product.handle]}
+                  headingLevel={2}
+                />
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
+
       <Disclaimer />
     </>
   );

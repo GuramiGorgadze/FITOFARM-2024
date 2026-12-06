@@ -1,0 +1,140 @@
+@use 'variables' as *;
+
+// ---- media queries --------------------------------------------------------
+@mixin up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+@mixin down($bp) {
+  @media (max-width: ($bp - 0.02px)) {
+    @content;
+  }
+}
+
+@mixin motion {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+// ---- layout ---------------------------------------------------------------
+@mixin container($max: var(--container)) {
+  width: 100%;
+  max-width: $max;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+// ---- interaction ----------------------------------------------------------
+@mixin focus-ring($offset: 3px) {
+  outline: 2px solid var(--c-focus);
+  outline-offset: $offset;
+}
+
+@mixin visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// ---- type -----------------------------------------------------------------
+@mixin display($size) {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: $size;
+  line-height: 1.14;
+  letter-spacing: -0.005em;
+  color: var(--c-heading, var(--c-ink));
+  text-wrap: balance;
+  // never wider than the column: a word too long for one line breaks instead of overflowing
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+// small label above headings, prefixed by a leaf
+@mixin eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-eyebrow, var(--c-amber-700));
+
+  &:lang(ka) {
+    letter-spacing: 0.05em;
+  }
+
+  &::before {
+    content: '';
+    flex-shrink: 0;
+    width: 1.25em;
+    height: 1.25em;
+    background-color: currentColor;
+    mask: var(--leaf-mask) center / contain no-repeat;
+  }
+}
+
+// ---- surfaces ---------------------------------------------------------------
+@mixin card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+// ---- form fields ------------------------------------------------------------
+@mixin field {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font: inherit;
+  font-size: 0.98rem;
+  color: var(--c-ink);
+  background: var(--c-paper);
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--radius-md);
+  transition:
+    border-color 0.2s $ease-out,
+    background-color 0.2s $ease-out,
+    box-shadow 0.2s $ease-out;
+
+  &::placeholder {
+    color: var(--c-ink-3);
+    opacity: 0.85;
+  }
+
+  &:hover {
+    border-color: var(--c-sage-400);
+  }
+
+  &:focus {
+    outline: none;
+    background: var(--c-surface);
+    border-color: var(--c-forest-600);
+    box-shadow: 0 0 0 4px rgba(61, 125, 88, 0.16);
+  }
+}
+
+@mixin field-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--c-ink);
+}

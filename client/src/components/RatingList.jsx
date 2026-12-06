@@ -108,7 +108,7 @@ function RatingList({ productHandle, pageSize = 6, paginate = true, refreshKey =
 
       {paginate && hasMore && !loading && (
         <button
-          className="rating-list__more"
+          className="btn btn--ghost rating-list__more"
           type="button"
           onClick={() => load(page + 1, false)}
         >

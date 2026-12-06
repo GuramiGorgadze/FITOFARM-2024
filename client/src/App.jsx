@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Navbar, Footer, Main } from './layouts';
 import { Routes, Route } from 'react-router-dom';
 import {

@@ -40,19 +40,13 @@ function RatingsPanel({ productHandle, summary, onCreated }) {
         </div>
 
         <div className="ratings-panel__card">
-          <div className="ratings-panel__form">
-            <h3 className="ratings-panel__form-title">
-              {productHandle ? t('ratings.form.productTitle') : t('ratings.form.title')}
-            </h3>
-            <RatingForm
-              productHandle={productHandle}
-              onCreated={handleCreated}
-            />
-          </div>
-          <div
-            className="ratings-panel__card-bg"
-            aria-hidden="true"
-          ></div>
+          <h3 className="ratings-panel__form-title">
+            {productHandle ? t('ratings.form.productTitle') : t('ratings.form.title')}
+          </h3>
+          <RatingForm
+            productHandle={productHandle}
+            onCreated={handleCreated}
+          />
         </div>
       </div>
 
