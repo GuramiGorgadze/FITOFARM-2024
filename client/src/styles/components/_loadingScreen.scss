@@ -1,20 +1,20 @@
 @use '../abstracts' as *;
 
-// Page curtain (see LoadingScreen.jsx): shows instantly, lifts with a fade.
+// Brief white screen between pages (see LoadingScreen.jsx): it appears at once
+// and fades out quickly. The progress line is the site's only animation.
 .loader-screen {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 200;
   display: grid;
   place-items: center;
-  background-color: var(--c-paper);
-  background-image: var(--paper-grain);
+  background: var(--color-bg);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transition:
-    opacity 0.45s var(--ease),
-    visibility 0s linear 0.45s;
+    opacity var(--duration-fast) var(--ease-standard),
+    visibility 0s linear var(--duration-fast);
 
   &.is-visible {
     opacity: 1;
@@ -24,59 +24,47 @@
   }
 
   &__mark {
-    position: relative;
     display: grid;
-    place-items: center;
-    width: 6.5rem;
-    height: 6.5rem;
+    justify-items: center;
+    gap: var(--space-5);
 
     img {
       width: 3.5rem;
       height: 3.5rem;
-      border-radius: 0.9rem;
-      box-shadow: 0 10px 24px -12px rgba(16, 41, 29, 0.6);
-
-      @include motion {
-        animation: loader-breathe 1.6s var(--ease) infinite alternate;
-      }
     }
   }
 
-  &__ring {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    fill: none;
-    stroke-width: 2;
-    stroke-linecap: round;
+  &__bar {
+    position: relative;
+    width: 6rem;
+    height: 2px;
+    overflow: hidden;
+    background: var(--color-border-brand);
 
-    @include motion {
-      animation: loader-turn 1.4s linear infinite;
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 40%;
+      background: var(--color-primary);
+      animation: loader-progress 0.9s var(--ease-standard) infinite;
     }
   }
-
-  &__track {
-    stroke: var(--c-sage-200);
-  }
-
-  &__arc {
-    stroke: var(--c-amber-500);
-    stroke-dasharray: 22 78;
-  }
 }
 
-@keyframes loader-turn {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes loader-breathe {
+@keyframes loader-progress {
   from {
-    transform: scale(0.94);
+    transform: translateX(-100%);
   }
+
   to {
-    transform: scale(1.04);
+    transform: translateX(250%);
+  }
+}
+
+@include reduced-motion {
+  .loader-screen__bar::after {
+    width: 100%;
+    animation: none;
   }
 }

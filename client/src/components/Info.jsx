@@ -1,84 +1,70 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import clsx from 'clsx';
 import { OFFICES, telHref } from '../data/contact';
-import Reveal from './Reveal';
 
-// Where to find us: office, production site and direct lines.
-//   compact: addresses only, without section padding (used next to the
-//            phone numbers on the contact page)
-function Info({ compact = false }) {
+// Office and production addresses, each linked to the map.
+export function AddressList() {
+  const { t } = useTranslation();
+
+  return (
+    <dl className="address-list">
+      {OFFICES.map((office) => (
+        <div key={office.kind}>
+          <dt>{t(office.kind === 'office' ? 'info.officeLabel' : 'info.productionLabel')}</dt>
+          <dd>
+            <a
+              href={office.mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t(office.addressKey)}
+              <span className="sr-only"> {t('productSingle.opensInNewTab')}</span>
+            </a>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+// "Call us" band: the two phone lines set large, e-mail and addresses.
+function Info() {
   const { t } = useTranslation();
   const phones = [t('info.phone1'), t('info.phone2')];
   const email = t('info.email');
 
   return (
     <section
-      className={clsx('contact-band', { section: !compact, 'contact-band--compact': compact })}
-      aria-label={t('footer.infoTitle')}
+      className="section contact-band is-brand"
+      aria-labelledby="contact-band-title"
     >
-      <div className={clsx({ container: !compact })}>
-        <Reveal className="contact-band__grid">
-          {OFFICES.map((office) => (
-            <div
-              className="contact-band__item"
-              key={office.kind}
-            >
-              <span
-                className="contact-band__icon"
-                aria-hidden="true"
-              >
-                <i className={clsx('bi', office.kind === 'office' ? 'bi-building' : 'bi-tree')} />
-              </span>
-              <div>
-                <p className="contact-band__label">
-                  {t(office.kind === 'office' ? 'info.officeLabel' : 'info.productionLabel')}
-                </p>
-                <a
-                  className="contact-band__value"
-                  href={office.mapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {t(office.addressKey)}
-                  <i
-                    className="bi bi-arrow-up-right"
-                    aria-hidden="true"
-                  />
-                </a>
-              </div>
-            </div>
-          ))}
+      <div className="contact-band__grid container">
+        <div className="contact-band__intro">
+          <h2
+            id="contact-band-title"
+            className="title-lg"
+          >
+            {t('contact.title2')}
+          </h2>
+          <p>{t('contact.text2')}</p>
+        </div>
 
-          {!compact && (
-            <div className="contact-band__item">
-              <span
-                className="contact-band__icon"
-                aria-hidden="true"
-              >
-                <i className="bi bi-telephone" />
-              </span>
-              <div>
-                <p className="contact-band__label">{t('contact.title2')}</p>
-                {phones.map((phone) => (
-                  <a
-                    className="contact-band__value"
-                    href={telHref(phone)}
-                    key={phone}
-                  >
-                    {phone}
-                  </a>
-                ))}
-                <a
-                  className="contact-band__value contact-band__value--email"
-                  href={`mailto:${email}`}
-                >
-                  {email}
-                </a>
-              </div>
-            </div>
-          )}
-        </Reveal>
+        <div className="contact-band__details">
+          <ul className="phone-list">
+            {phones.map((phone) => (
+              <li key={phone}>
+                <a href={telHref(phone)}>{phone}</a>
+              </li>
+            ))}
+          </ul>
+          <a
+            className="contact-band__email"
+            href={`mailto:${email}`}
+          >
+            {email}
+          </a>
+          <AddressList />
+        </div>
       </div>
     </section>
   );

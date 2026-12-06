@@ -1,7 +1,7 @@
-import aversiLogo from '../../assets/pharmacies/aversi.png';
-import pspLogo from '../../assets/pharmacies/psp.png';
-import gpcLogo from '../../assets/pharmacies/gpc.png';
-import pharmadepotLogo from '../../assets/pharmacies/pharmadepot.png';
+import aversiLogo from '../../assets/pharmacies/aversi.webp';
+import pspLogo from '../../assets/pharmacies/psp.webp';
+import gpcLogo from '../../assets/pharmacies/gpc.webp';
+import pharmadepotLogo from '../../assets/pharmacies/pharmadepot.webp';
 import fitosed from './fitosed';
 import diabetol from './diabetol';
 import { OFFICES } from '../contact';
@@ -17,18 +17,6 @@ export function resolveLang(lng) {
 
 // Products with their own static page, in the order they are presented.
 export const STATIC_PRODUCTS = [fitosed, diabetol];
-
-// Herbs drawn next to each product (keys of components/art/botanicals.js) and
-// the tint of its card. Products added later from the dashboard fall back to
-// the default look.
-const PRESENTATION = {
-  'fitosed-25ml': { plants: ['valerian', 'mint', 'hawthorn'], tone: 'sage' },
-  'diabetol-1': { plants: ['bay', 'blueberry', 'nettle'], tone: 'honey' },
-};
-
-const DEFAULT_PRESENTATION = { plants: ['mint', 'valerian'], tone: 'sage' };
-
-export const getPresentation = (handle) => PRESENTATION[handle] || DEFAULT_PRESENTATION;
 
 // Where Fitosed can be bought online.
 export const PHARMACIES = [
@@ -113,4 +101,18 @@ export const getPurchase = (handle) => PURCHASE[handle] || OFFICE_PURCHASE;
 export function localized(field, lang) {
   const value = field?.[lang] ?? field?.ka;
   return Array.isArray(value) ? value.join(', ') : value || '';
+}
+
+// The composition list of the package leaflet ("Composition: valerian
+// tincture 10 ml, ..."), as printed on the label. Falls back to the active
+// substances for products without a leaflet.
+const COMPOSITION_TITLE = /შემადგენლობა|composition|состав|zusammensetzung/i;
+
+export function getComposition(product, lang) {
+  const sections = product?.fullAnnotation?.[lang]?.sections || [];
+  const section = sections.find((s) => COMPOSITION_TITLE.test(s.title) && s.list?.length);
+  if (section) {
+    return section.list;
+  }
+  return product?.characteristics?.activeSubstance?.[lang] || [];
 }

@@ -1,72 +1,28 @@
 @use '../abstracts' as *;
 
-// Header band of the inner pages (components/PageHero.jsx)
+// Title band of the inner pages (PageHero.jsx), on the brand mint.
 .page-hero {
-  position: relative;
-  overflow-x: clip;
-  padding-top: clamp(2.5rem, 6vw, 5rem);
-  background: linear-gradient(180deg, rgba(227, 234, 219, 0) 0%, var(--c-sage-100) 100%);
-
   &__inner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    gap: 2rem;
-
-    @include down($bp-md) {
-      grid-template-columns: minmax(0, 1fr);
-    }
+    // a long word wraps instead of widening the column
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: var(--space-4);
+    padding-block: clamp(var(--space-10), 1.5rem + 4vw, var(--space-20));
   }
 
-  &__text {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.1rem;
-    max-width: 46rem;
-    padding-bottom: 0.5rem;
-  }
-
-  &__title:lang(ka) {
-    line-height: 1.18;
+  &__kicker {
+    font-size: var(--text-small);
+    color: var(--color-fg-brand);
   }
 
   &__lead {
-    max-width: 40rem;
+    max-width: 40em;
+    margin-top: var(--space-2);
   }
 
-  &__art {
-    display: flex;
-    align-items: flex-end;
-    margin-bottom: -2.5rem;
-
-    @include down($bp-md) {
-      display: none;
-    }
-  }
-
-  &__plant {
-    --bot-leaf: var(--c-surface);
-    width: 10rem;
-    height: auto;
-
-    &:nth-child(1) {
-      transform: rotate(-8deg);
-    }
-
-    &:nth-child(2) {
-      width: 8rem;
-      margin-left: -2.75rem;
-      transform: rotate(10deg);
-    }
-  }
-
-  &__mountains {
-    --ridge-far: var(--c-sage-200);
-    --ridge-mid: var(--c-surface);
-    --ridge-near: var(--c-paper);
-    position: relative;
-    z-index: 1;
-    margin-top: clamp(1rem, 3vw, 2rem);
+  .legal-updated {
+    font-size: var(--text-small);
+    color: var(--color-fg-muted);
   }
 }

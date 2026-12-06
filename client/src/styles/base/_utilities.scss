@@ -1,152 +1,186 @@
 @use '../abstracts' as *;
 
-// ---- layout ---------------------------------------------------------------
+// =============================================================================
+// Shared layout, type and action classes. Values come from base/_tokens.scss.
+// =============================================================================
+
+// ---- layout -------------------------------------------------------------------
 .container {
   @include container;
 
-  &--narrow {
-    max-width: var(--container-narrow);
+  &--text {
+    max-width: calc(var(--container-text) + 2 * var(--gutter));
   }
 }
 
 .section {
-  padding-block: var(--section-y);
+  padding-block: var(--space-section);
+
+  // two plain white sections in a row share one hairline instead of a gap
+  &--ruled {
+    border-top: var(--border-width) solid var(--color-border);
+  }
 }
 
 .sr-only {
   @include visually-hidden;
 }
 
-// ---- headings -------------------------------------------------------------
-.eyebrow {
-  @include eyebrow;
+// "Skip to content" (first focusable element of every page)
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 100;
+  padding: var(--space-3) var(--space-5);
+  @include label(var(--text-small));
+  color: var(--color-on-primary);
+  text-decoration: none;
+  background: var(--color-primary);
+  border-radius: var(--radius-sm);
+  transform: translateY(calc(-100% - var(--space-4)));
+
+  &:focus-visible {
+    transform: none;
+  }
+}
+
+// ---- type ---------------------------------------------------------------------
+.title-display {
+  @include heading(var(--text-display), var(--leading-display));
+
+  &:lang(ka) {
+    line-height: var(--leading-heading);
+  }
 }
 
 .title-xl {
-  @include display(clamp(2.6rem, 5.6vw, 4.6rem));
-  line-height: 1.06;
-
-  // long single words ("Geschäftsbedingungen", "конфиденциальности") must fit a phone line
-  @include down($bp-sm) {
-    font-size: clamp(1.85rem, 8.2vw, 2.6rem);
-  }
+  @include heading(var(--text-h1));
 }
 
 .title-lg {
-  @include display(clamp(2.1rem, 4vw, 3.25rem));
-
-  @include down($bp-sm) {
-    font-size: clamp(1.75rem, 9vw, 2.1rem);
-  }
+  @include heading(var(--text-h2));
 }
 
 .title-md {
-  @include display(clamp(1.6rem, 2.6vw, 2.15rem));
+  @include heading(var(--text-h3), 1.2);
 }
 
 .lead {
-  font-size: clamp(1.06rem, 1.4vw, 1.22rem);
-  line-height: 1.7;
-  color: var(--c-ink-2);
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: var(--color-fg);
 }
 
-// eyebrow + title (+ text) block above a section
-.section-head {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1rem;
-  max-width: 44rem;
-  margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+.muted {
+  color: var(--color-fg-muted);
+}
 
-  &--center {
-    align-items: center;
-    margin-inline: auto;
-    text-align: center;
+// small CAPS line above or beside a heading
+.label {
+  @include label;
+  color: var(--color-fg-muted);
+}
+
+// title on the left, short text on the right (stacks on phones)
+.section-head {
+  display: grid;
+  gap: var(--space-4) var(--grid-gap);
+  margin-bottom: var(--space-block);
+
+  @include up($bp-lg) {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
   }
 
   p {
-    color: var(--c-ink-2);
+    max-width: 34em;
+    color: var(--color-fg-muted);
+  }
+
+  &--single {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: var(--container-text);
   }
 }
 
-// ---- buttons ----------------------------------------------------------------
+// ---- buttons --------------------------------------------------------------------
+// Primary: one per view. Secondary: the alternative. Inverse: on dark bands.
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.65em;
-  min-height: 3.1rem;
-  padding: 0.8rem 1.55rem;
-  font-family: var(--font-body);
-  font-size: 0.96rem;
-  font-weight: 700;
-  line-height: 1.25;
+  gap: var(--space-3);
+  min-height: var(--button-height);
+  padding: var(--space-2) var(--button-padding-x);
+  font-family: var(--font-heading);
+  font-size: var(--button-font-size);
+  font-weight: 900;
+  line-height: 1.2;
   text-align: center;
   text-decoration: none;
-  border: 1.5px solid transparent;
-  border-radius: var(--radius-pill);
+  color: var(--button-primary-fg);
+  background: var(--button-primary-bg);
+  border: var(--border-width-strong) solid var(--button-primary-bg);
+  border-radius: var(--button-radius);
   cursor: pointer;
   touch-action: manipulation;
-  transition:
-    background-color 0.25s var(--ease),
-    border-color 0.25s var(--ease),
-    color 0.25s var(--ease),
-    box-shadow 0.25s var(--ease),
-    transform 0.25s var(--ease);
+  @include transition(color, background-color, border-color);
 
-  .bi {
-    font-size: 1.05em;
-    transition: transform 0.3s var(--ease);
+  &:hover {
+    color: var(--button-primary-fg);
   }
 
-  &:hover .bi-arrow-right {
-    transform: translateX(3px);
+  &:hover:not(:disabled) {
+    background: var(--button-primary-bg-hover);
+    border-color: var(--button-primary-bg-hover);
   }
 
-  &:hover .bi-arrow-left {
-    transform: translateX(-3px);
-  }
-
-  &:disabled {
-    opacity: 0.55;
+  &:disabled,
+  &[aria-disabled='true'] {
+    opacity: 0.5;
     cursor: not-allowed;
   }
 
-  &--primary {
-    color: var(--c-cream);
-    background: var(--c-forest-700);
-    box-shadow: 0 14px 28px -16px rgba(16, 41, 29, 0.7);
-
-    &:hover:not(:disabled) {
-      background: var(--c-forest-600);
-    }
+  .bi {
+    font-size: 1.1em;
+    line-height: 1;
   }
 
-  &--ghost {
-    color: var(--c-forest-700);
+  &--secondary {
+    color: var(--button-secondary-fg);
     background: transparent;
-    border-color: var(--c-line-strong);
+    border-color: var(--button-secondary-border);
+
+    &:hover {
+      color: var(--button-secondary-fg);
+    }
 
     &:hover:not(:disabled) {
-      background: var(--c-sage-100);
-      border-color: var(--c-sage-400);
+      background: var(--button-secondary-bg-hover);
+      border-color: var(--button-secondary-border);
     }
   }
 
-  &--light {
-    color: var(--c-forest-800);
-    background: var(--c-cream);
+  &--inverse {
+    color: var(--button-inverse-fg);
+    background: var(--button-inverse-bg);
+    border-color: var(--button-inverse-bg);
+
+    &:hover {
+      color: var(--button-inverse-fg);
+    }
 
     &:hover:not(:disabled) {
-      background: #fff;
+      background: var(--button-inverse-bg-hover);
+      border-color: var(--button-inverse-bg-hover);
     }
   }
 
   &--sm {
-    min-height: 2.5rem;
-    padding: 0.5rem 1.1rem;
-    font-size: 0.88rem;
+    min-height: var(--button-height-sm);
+    padding-inline: var(--space-4);
+    font-size: var(--text-caption);
   }
 
   &--block {
@@ -154,114 +188,96 @@
   }
 }
 
-// text link with an arrow that nudges on hover
+// text link with an arrow
 .link-arrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.5em;
-  font-weight: 700;
-  color: var(--c-forest-600);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition:
-    color 0.2s var(--ease),
-    border-color 0.2s var(--ease);
-
-  .bi {
-    transition: transform 0.3s var(--ease);
-  }
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  @include label(var(--text-small));
+  color: var(--color-link);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
 
   &:hover {
-    color: var(--c-forest-700);
-    border-bottom-color: currentColor;
-
-    .bi {
-      transform: translateX(3px);
-    }
+    text-decoration-color: currentColor;
   }
 }
 
-// ---- small pieces -------------------------------------------------------------
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
-  padding: 0.38rem 0.8rem 0.38rem 0.6rem;
-  font-size: 0.84rem;
-  font-weight: 600;
-  line-height: 1.2;
-  color: var(--c-forest-700);
-  background: var(--c-sage-100);
-  border: 1px solid rgba(43, 100, 71, 0.14);
-  border-radius: var(--radius-pill);
-
-  &::before {
-    content: '';
-    width: 0.95em;
-    height: 0.95em;
-    flex-shrink: 0;
-    background-color: var(--c-leaf-500);
-    mask: var(--leaf-mask) center / contain no-repeat;
-  }
-
-  &::first-letter {
-    text-transform: uppercase;
-  }
-}
-
-// list with leaf bullets
-.leaf-list {
+// ---- lists ----------------------------------------------------------------------
+// square bullets in the brand green (the packaging uses the same mark)
+.bullet-list {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
 
   > li {
     position: relative;
-    padding-left: 1.65rem;
+    padding-left: var(--space-6);
 
     &::before {
       content: '';
       position: absolute;
       left: 0;
-      top: 0.32em;
-      width: 1rem;
-      height: 1rem;
-      background-color: var(--c-leaf-500);
-      mask: var(--leaf-mask) center / contain no-repeat;
+      top: 0.62em;
+      width: 0.45rem;
+      height: 0.45rem;
+      background: var(--color-marker);
     }
   }
 }
 
-.leaf-icon {
-  width: 1.25em;
-  height: 1.25em;
-  flex-shrink: 0;
+// "a · b · c"; the dot trails its item, so a wrapped line never starts with one
+.inline-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li:not(:last-child)::after {
+    content: '·' / '';
+    margin-left: var(--space-2);
+    color: var(--color-fg-muted);
+  }
 }
 
-// ---- reveal on scroll (see components/Reveal.jsx) ------------------------------
-@include motion {
-  .reveal {
-    opacity: 0;
-    transform: translateY(1.25rem);
-    transition:
-      opacity 0.9s var(--ease) var(--reveal-delay, 0ms),
-      transform 0.9s var(--ease) var(--reveal-delay, 0ms);
+// term / value rows with hairlines (product facts, contact details)
+.spec-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  border-top: var(--border-width) solid var(--color-border);
 
-    &.is-revealed {
-      opacity: 1;
-      transform: none;
+  > div {
+    display: grid;
+    gap: var(--space-1) var(--space-6);
+    padding-block: var(--space-3);
+    border-bottom: var(--border-width) solid var(--color-border);
+
+    @include up($bp-sm) {
+      grid-template-columns: minmax(8rem, 2fr) 3fr;
     }
   }
+
+  dt {
+    font-size: var(--text-small);
+    color: var(--color-fg-muted);
+  }
+
+  dd {
+    margin: 0;
+    font-size: var(--text-small);
+    line-height: 1.5;
+  }
+}
+
+// numbers line up in columns
+.tabular {
+  font-variant-numeric: tabular-nums;
 }

@@ -1,144 +1,107 @@
 @use '../abstracts' as *;
 
-// ---------------------------------------------------------------------------
-// Footer: the page ends in the mountains — paper fades into ridges, then the
-// deep forest green of the Fitosed box.
-// ---------------------------------------------------------------------------
+// Deep-green footer (Footer.jsx). The .is-inverse context re-maps the
+// semantic colours, so links, stars and focus rings follow automatically.
 .site-footer {
-  --c-heading: var(--c-cream);
-  margin-top: clamp(1rem, 2vw, 2rem);
-  color: var(--c-cream-2);
-
-  &__ridge {
-    --ridge-far: var(--c-sage-200);
-    --ridge-mid: var(--c-forest-600);
-    --ridge-near: var(--c-forest-900);
-    margin-bottom: -1px;
-  }
-
   &__body {
-    padding-top: clamp(1.5rem, 3vw, 2.5rem);
-    background: var(--c-forest-900);
+    padding-block: var(--space-section) var(--space-8);
   }
 
   &__grid {
     display: grid;
-    grid-template-columns: minmax(16rem, 1.35fr) repeat(3, minmax(0, 1fr));
-    gap: clamp(2rem, 4vw, 3.5rem);
-    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    gap: var(--space-10) var(--grid-gap);
 
-    @include down($bp-lg) {
+    @include up($bp-md) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    @include down($bp-sm) {
-      grid-template-columns: 1fr;
+    @include up($bp-lg) {
+      grid-template-columns: 4fr 2fr 4fr 2fr;
     }
   }
 
-  // ---- brand column -----------------------------------------------------------
   &__brand {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.1rem;
-
-    @include down($bp-lg) {
-      grid-column: 1 / -1;
-    }
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--space-4);
   }
 
   &__wordmark {
     display: inline-flex;
     align-items: center;
-    gap: 0.85rem;
-    font-family: var(--font-display);
-    font-size: 1.55rem;
-    font-weight: 600;
+    gap: var(--space-3);
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 1.375rem;
     line-height: 1.1;
-    color: var(--c-cream);
+    color: var(--color-heading);
     text-decoration: none;
 
+    &:hover {
+      color: var(--color-heading);
+    }
+  }
+
+  // the logo keeps its white ground, as on the packaging
+  &__logo {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    background: var(--footer-logo-bg);
+    border-radius: var(--radius-sm);
+
     img {
-      width: 3.25rem;
-      height: 3.25rem;
-      border-radius: 0.85rem;
-      box-shadow: 0 0 0 1px rgba(243, 236, 221, 0.18);
+      width: 2.25rem;
+      height: 2.25rem;
     }
   }
 
   &__year {
-    color: var(--c-honey-400);
+    color: var(--footer-accent);
   }
 
   &__slogan {
-    max-width: 22rem;
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    font-style: italic;
-    line-height: 1.45;
-    color: var(--c-cream);
-
-    &::first-letter {
-      text-transform: uppercase;
-    }
-
-    // Georgian has no italic cut; avoid a synthetic slant
-    &:lang(ka) {
-      font-style: normal;
-    }
+    color: var(--color-fg-muted);
   }
 
   &__socials {
     display: flex;
-    gap: 0.6rem;
-    margin-top: 0.25rem;
+    gap: var(--space-2);
+    margin: var(--space-2) 0 0;
     padding: 0;
     list-style: none;
 
     a {
       display: grid;
       place-items: center;
-      width: 2.75rem;
-      height: 2.75rem;
-      font-size: 1.05rem;
-      color: var(--c-cream);
-      background: rgba(243, 236, 221, 0.07);
-      border: 1px solid rgba(243, 236, 221, 0.18);
-      border-radius: 50%;
-      transition:
-        background-color 0.2s var(--ease),
-        color 0.2s var(--ease),
-        transform 0.3s var(--ease);
+      width: var(--tap-target);
+      height: var(--tap-target);
+      color: var(--color-heading);
+      text-decoration: none;
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-sm);
+      @include transition(background-color, border-color);
 
       &:hover {
-        color: var(--c-forest-900);
-        background: var(--c-honey-400);
-        transform: translateY(-2px);
+        color: var(--color-heading);
+        background: var(--footer-control-bg-hover);
+        border-color: var(--color-heading);
       }
     }
   }
 
-  // ---- link columns -----------------------------------------------------------
   &__col {
     h2 {
-      margin-bottom: 1.1rem;
-      font-family: var(--font-body);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--c-sage-300);
-
-      &:lang(ka) {
-        letter-spacing: 0.05em;
-      }
+      margin-bottom: var(--space-4);
+      @include label(var(--text-caption));
+      color: var(--footer-accent);
     }
 
     ul {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
+      display: grid;
       margin: 0;
       padding: 0;
       list-style: none;
@@ -147,59 +110,43 @@
     a {
       display: inline-flex;
       align-items: flex-start;
-      gap: 0.6rem;
-      font-size: 0.95rem;
-      line-height: 1.45;
-      color: var(--c-cream-2);
+      gap: var(--space-2);
+      min-height: var(--tap-target);
+      padding-block: var(--space-2);
+      color: var(--color-fg);
       text-decoration: none;
-      overflow-wrap: break-word;
-      transition: color 0.2s var(--ease);
-
-      .bi {
-        margin-top: 0.12em;
-        color: var(--c-sage-300);
-      }
 
       &:hover {
-        color: var(--c-cream);
-
-        span {
-          text-decoration: underline;
-          text-underline-offset: 0.2em;
-          text-decoration-color: var(--c-honey-400);
-        }
+        color: var(--color-heading);
+        text-decoration: underline;
       }
-    }
 
-    &--contact {
-      @include down($bp-lg) {
-        order: 3;
-        grid-column: 1 / -1;
+      .bi {
+        margin-top: 0.2em;
+        color: var(--color-fg-muted);
       }
     }
   }
 
-  // ---- bottom line -------------------------------------------------------------
   &__bottom {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
     justify-content: space-between;
-    gap: 0.5rem 2rem;
-    padding-block: 1.4rem calc(1.4rem + env(safe-area-inset-bottom));
-    font-size: 0.85rem;
-    color: var(--c-sage-300);
-    // hairline across the content width only
-    background: linear-gradient(rgba(243, 236, 221, 0.12), rgba(243, 236, 221, 0.12)) top center /
-      calc(100% - 2 * var(--gutter)) 1px no-repeat;
+    gap: var(--space-2) var(--space-6);
+    margin-top: var(--space-12);
+    padding-top: var(--space-6);
+    font-size: var(--text-caption);
+    color: var(--color-fg-muted);
 
-    a {
-      color: var(--c-cream);
-      text-underline-offset: 0.2em;
-
-      &:hover {
-        color: var(--c-honey-400);
-      }
+    // the rule spans the text column, not the container's padding
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: var(--gutter);
+      left: var(--gutter);
+      border-top: var(--border-width) solid var(--color-border);
     }
   }
 }

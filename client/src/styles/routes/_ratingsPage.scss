@@ -1,5 +1,6 @@
 @use '../abstracts' as *;
 
+// The ratings page is the shared ratings panel (components/_ratings.scss).
 .ratings-page {
-  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  min-height: 40vh;
 }

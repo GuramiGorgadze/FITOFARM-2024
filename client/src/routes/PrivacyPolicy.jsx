@@ -59,9 +59,8 @@ function PrivacyPolicy() {
   return (
     <div className="legal-page">
       <PageHero
-        eyebrow={t('privacy.eyebrow')}
+        kicker={t('privacy.eyebrow')}
         title={t('privacy.title')}
-        plants={['nettle', 'valerian']}
       >
         <p className="legal-updated">{t('privacy.lastUpdated')}</p>
       </PageHero>
@@ -89,7 +88,7 @@ function PrivacyPolicy() {
           <section id="what-we-collect">
             <h2>{t('privacy.sections.whatWeCollect.title')}</h2>
             <p>{t('privacy.sections.whatWeCollect.intro')}</p>
-            <ul>
+            <ul className="bullet-list">
               {whatWeCollectItems.map((item, i) => (
                 <li key={i}>{item}</li>
               ))}
@@ -100,7 +99,7 @@ function PrivacyPolicy() {
           <section id="how-we-use-it">
             <h2>{t('privacy.sections.howWeUseIt.title')}</h2>
             <p>{t('privacy.sections.howWeUseIt.intro')}</p>
-            <ul>
+            <ul className="bullet-list">
               {howWeUseItItems.map((item, i) => (
                 <li key={i}>{item}</li>
               ))}
@@ -116,7 +115,7 @@ function PrivacyPolicy() {
           <section id="sharing">
             <h2>{t('privacy.sections.sharing.title')}</h2>
             <p>{t('privacy.sections.sharing.intro')}</p>
-            <ul>
+            <ul className="bullet-list">
               {sharingItems.map((item, i) => (
                 <li key={i}>{item}</li>
               ))}

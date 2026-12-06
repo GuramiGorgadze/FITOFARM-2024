@@ -1,5 +1,6 @@
 @use '../abstracts' as *;
 
-.products-page {
-  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+// The product list itself is styled in components/_productCard.scss.
+.products-page + .disclaimer {
+  margin-top: calc(var(--space-section) * -0.5);
 }

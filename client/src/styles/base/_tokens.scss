@@ -1,82 +1,208 @@
 @use '../abstracts' as *;
 
-// ---------------------------------------------------------------------------
-// Design tokens — "mountain herbarium"
-//   paper  : the warm, slightly textured page, like herbarium sheets
-//   forest : the deep greens of the logo and the Fitosed box
-//   sage   : soft leaf tints for illustrations and quiet surfaces
-//   amber  : the glass of our tincture bottles (accents, focus)
-// Contrast notes (WCAG): ink-3 on paper 4.9:1, amber-700 on paper 5.6:1,
-// forest-600 on paper 6.1:1, cream on forest-800 10.7:1.
-// ---------------------------------------------------------------------------
+// =============================================================================
+// Design tokens in three layers (primitive -> semantic -> component).
+// Components read semantic or component tokens only; raw values live in the
+// primitive layer. Source of truth: docs/brand-guidelines.md
+// =============================================================================
+
 :root {
-  --app-scale: 1;
+  /* === PRIMITIVES ========================================================= */
 
-  // paper
-  --c-paper: #f5f0e6;
-  --c-paper-deep: #ece4d4;
-  --c-surface: #fffcf6;
-  --c-line: rgba(29, 42, 34, 0.12);
-  --c-line-strong: rgba(29, 42, 34, 0.22);
+  // Original brand palette (logo, packaging, first website)
+  --color-forest-900: #123f14;
+  --color-forest-700: #1a5e1e;
+  --color-forest-600: #2f7d33;
+  --color-forest-500: #2f8a4f;
+  --color-mint-200: #cfe8d6;
+  --color-mint-100: #e3f1e7;
+  --color-mint-50: #eff8f1;
+  --color-gold-400: #d9a441;
+  --color-ink-900: #17241a;
+  --color-sage-500: #6b8f71;
+  --color-line-200: #e2ebe4;
+  --color-white: #ffffff;
 
-  // ink
-  --c-ink: #1d2a22;
-  --c-ink-2: #4a584f;
-  --c-ink-3: #5f6b62;
+  // Derived for contrast (see the accessibility table in the guidelines)
+  --color-gold-600: #a8781f;
+  --color-ink-600: #4a5c4f;
+  --color-red-700: #c4161c;
 
-  // greens
-  --c-forest-900: #10291d;
-  --c-forest-800: #173a29;
-  --c-forest-700: #1f4d36;
-  --c-forest-600: #2b6447;
-  --c-leaf-500: #3d7d58;
-  --c-sage-400: #8fae8a;
-  --c-sage-300: #a9c1a2;
-  --c-sage-200: #cbd9c2;
-  --c-sage-100: #e3eadb;
+  // Translucent tints for hairlines and hovers on the dark and mint grounds
+  --color-white-a08: rgb(255 255 255 / 0.08);
+  --color-white-a18: rgb(255 255 255 / 0.18);
+  --color-forest-900-a16: rgb(18 63 20 / 0.16);
 
-  // amber & honey
-  --c-amber-700: #8a5213;
-  --c-amber-600: #9c5f16;
-  --c-amber-500: #b9731e;
-  --c-honey-400: #d8a344;
-  --c-honey-100: #f3e6c8;
+  // Typefaces
+  --font-family-text:
+    'TBC Contractica', 'Onest Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-family-caps:
+    'TBC Contractica Caps', 'Onest Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  // fruit of the herbs, used in the illustrations
-  --c-haw: #b23a2a;
-  --c-bilberry: #3d4a7a;
-  --c-heart: #c8302e;
+  // Type sizes (16px root)
+  --font-size-13: 0.8125rem;
+  --font-size-14: 0.875rem;
+  --font-size-15: 0.9375rem;
+  --font-size-17: 1.0625rem;
+  --font-size-18: 1.125rem;
+  --font-size-20: 1.25rem;
 
-  // text on dark (forest) surfaces
-  --c-cream: #f3ecdd;
-  --c-cream-2: #c9d3c3;
+  // Spacing, 4px base
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
 
-  --c-focus: var(--c-amber-600);
+  --radius-sm: 4px;
+  --radius-full: 999px;
+  --border-width: 1px;
+  --border-width-strong: 2px;
 
-  --font-display: #{$font-display};
-  --font-body: #{$font-body};
+  --duration-fast: 150ms;
+  --ease-standard: ease;
 
-  --radius-sm: 0.5rem;
-  --radius-md: 0.875rem;
-  --radius-lg: 1.25rem;
-  --radius-xl: 2rem;
-  --radius-pill: 999px;
+  /* === SEMANTIC =========================================================== */
 
-  --shadow-sm: 0 1px 2px rgba(29, 42, 34, 0.05), 0 6px 18px -10px rgba(29, 42, 34, 0.16);
-  --shadow-md: 0 2px 6px rgba(29, 42, 34, 0.05), 0 22px 44px -22px rgba(29, 42, 34, 0.28);
-  --shadow-lg: 0 40px 80px -40px rgba(16, 41, 29, 0.45);
+  // Surfaces
+  --color-bg: var(--color-white);
+  --color-bg-subtle: var(--color-mint-50);
+  --color-bg-brand: var(--color-mint-200);
+  --color-bg-inverse: var(--color-forest-900);
 
-  --container: 76rem;
-  --container-narrow: 50rem;
-  --gutter: clamp(1.25rem, 5vw, 3rem);
-  --section-y: clamp(4.5rem, 9vw, 7.5rem);
-  --nav-h: 4.75rem;
+  // Text
+  --color-fg: var(--color-ink-900);
+  --color-fg-muted: var(--color-ink-600);
+  --color-heading: var(--color-ink-900);
+  --color-fg-inverse: var(--color-white);
+  --color-fg-inverse-muted: var(--color-mint-200);
+  --color-fg-brand: var(--color-forest-900); // kickers on mint, the about statement
 
-  --ease: #{$ease-out};
+  // Actions and states
+  --color-primary: var(--color-forest-700);
+  --color-primary-hover: var(--color-forest-900);
+  --color-on-primary: var(--color-white);
+  --color-link: var(--color-forest-700);
+  --color-link-hover: var(--color-forest-900);
+  --color-accent: var(--color-gold-400);
+  --color-star: var(--color-gold-600);
+  --color-danger: var(--color-red-700);
+  --color-success: var(--color-forest-700);
 
-  // leaf silhouette used by .eyebrow and list bullets
-  --leaf-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5.2 18.8C4.6 11.2 9.2 4.8 20.5 3.5c1 10.9-5.4 16.8-13.7 16.2Z'/%3E%3Cpath d='M2.8 21.2l5-5' stroke='%23000' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E");
+  // Lines
+  --color-border: var(--color-line-200);
+  --color-border-strong: var(--color-sage-500);
+  --color-border-brand: var(--color-mint-200); // notices, quiet panels, the loader track
+  --color-marker: var(--color-forest-500); // list bullets (non-text, 4.31:1)
+  --color-rule: var(--color-ink-900);
 
-  // barely-there fibre texture of handmade paper
-  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.16 0 0 0 0.075 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  // Focus
+  --color-focus: var(--color-forest-500);
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+
+  // Selected text (fixed: section contexts do not re-map it)
+  --color-selection-fg: var(--color-ink-900);
+  --color-selection-bg: var(--color-mint-200);
+
+  // Type roles
+  --font-heading: var(--font-family-caps);
+  --font-body: var(--font-family-text);
+  --text-display: clamp(2.25rem, 1.35rem + 3.6vw, 4rem); // 36 -> 64
+  --text-h1: clamp(1.625rem, 1.2rem + 2.4vw, 3rem); // 26 (320px) -> 28 (phones) -> 48
+  --text-h2: clamp(1.625rem, 1.35rem + 1.6vw, 2.5rem); // 26 (320px) -> 28 (phones) -> 40
+  --text-h3: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem); // 22 -> 26
+  --text-lead: clamp(var(--font-size-18), 1rem + 0.5vw, var(--font-size-20));
+  --text-body: var(--font-size-17);
+  --text-small: var(--font-size-15);
+  --text-caption: var(--font-size-14);
+  --text-label: var(--font-size-14);
+  --leading-display: 1.05;
+  --leading-heading: 1.12;
+  --leading-body: 1.65;
+
+  // Layout
+  --container: 75rem;
+  --container-text: 46rem;
+  --gutter: clamp(1.25rem, 0.5rem + 2.5vw, 1.5rem);
+  --grid-gap: clamp(1rem, 0.5rem + 2vw, 1.5rem);
+  --space-section: clamp(var(--space-16), 2.5rem + 5vw, var(--space-24));
+  --space-block: clamp(var(--space-8), 1.5rem + 2vw, var(--space-12));
+
+  /* === COMPONENTS ========================================================= */
+
+  // Anything tapped on its own (not a link inside a sentence) is at least this tall
+  --tap-target: 2.75rem;
+
+  // Button
+  --button-height: 3rem;
+  --button-height-sm: var(--tap-target);
+  --button-padding-x: var(--space-6);
+  --button-radius: var(--radius-sm);
+  --button-font-size: var(--font-size-15);
+  --button-primary-bg: var(--color-primary);
+  --button-primary-bg-hover: var(--color-primary-hover);
+  --button-primary-fg: var(--color-on-primary);
+  --button-secondary-fg: var(--color-primary);
+  --button-secondary-border: var(--color-primary);
+  --button-secondary-bg-hover: var(--color-bg-subtle);
+  --button-inverse-bg: var(--color-white);
+  --button-inverse-bg-hover: var(--color-mint-200);
+  --button-inverse-fg: var(--color-forest-900);
+
+  // Field
+  --field-height: 3rem;
+  --field-bg: var(--color-bg);
+  --field-border: var(--color-border-strong);
+  --field-border-hover: var(--color-forest-600);
+  --field-border-focus: var(--color-primary);
+  --field-radius: var(--radius-sm);
+
+  // Card
+  --card-bg: var(--color-bg);
+  --card-border: var(--color-border);
+  --card-border-hover: var(--color-primary);
+  --card-radius: var(--radius-sm);
+  --card-padding: clamp(var(--space-6), 1rem + 1.5vw, var(--space-10));
+
+  // Product label panel (the packaging face, see ProductLabel.jsx)
+  --label-panel-bg: var(--color-white);
+  --label-panel-band: var(--color-primary);
+  --label-panel-border: var(--color-mint-200);
+  // fixed ink, so the panel reads as printed on any ground
+  --label-panel-fg: var(--color-ink-900);
+  --label-panel-fg-muted: var(--color-ink-600);
+  --label-panel-rule: var(--color-line-200);
+
+  // Header and footer
+  --header-height: 4.5rem;
+  --header-bg: var(--color-bg);
+  --header-border: var(--color-border);
+  --footer-bg: var(--color-bg-inverse);
+  --footer-fg: var(--color-fg-inverse);
+  --footer-fg-muted: var(--color-fg-inverse-muted);
+  --footer-accent: var(--color-accent);
+  --footer-control-bg-hover: var(--color-white-a08);
+  --footer-logo-bg: var(--color-white); // the mark keeps its white ground
+}
+
+// Section contexts (mixins in abstracts/_mixins.scss re-map the semantic layer)
+.is-inverse {
+  @include inverse-context;
+}
+
+.is-brand {
+  @include brand-context;
+}
+
+.is-subtle {
+  --color-border: var(--color-mint-200);
+  background-color: var(--color-bg-subtle);
 }

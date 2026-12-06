@@ -1,28 +1,28 @@
 @use '../abstracts' as *;
 
-// Supplement notice under product content: calm, but clearly set apart.
+// Statutory notice for dietary supplements (Disclaimer.jsx)
 .disclaimer {
-  margin-block: clamp(1rem, 3vw, 2rem);
+  &:last-child {
+    padding-bottom: var(--space-section);
+  }
 
   &__box {
     display: flex;
     align-items: flex-start;
-    gap: 0.85rem;
-    max-width: 60rem;
-    margin-inline: auto;
-    padding: 1.1rem 1.35rem;
-    font-size: 0.92rem;
-    line-height: 1.6;
-    color: var(--c-ink-2);
-    background: var(--c-honey-100);
-    border: 1px solid rgba(156, 95, 22, 0.22);
-    border-radius: var(--radius-md);
+    gap: var(--space-3);
+    margin: 0;
+    padding: var(--space-5) var(--space-6);
+    font-size: var(--text-small);
+    line-height: 1.55;
+    background: var(--color-bg-subtle);
+    border: var(--border-width) solid var(--color-border-brand);
+    border-radius: var(--radius-sm);
   }
 
   &__icon {
-    flex-shrink: 0;
-    margin-top: 0.1em;
-    font-size: 1.15rem;
-    color: var(--c-amber-700);
+    flex: none;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    color: var(--color-primary);
   }
 }

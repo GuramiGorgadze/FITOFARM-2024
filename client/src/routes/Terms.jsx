@@ -64,9 +64,8 @@ function Terms() {
   return (
     <div className="legal-page">
       <PageHero
-        eyebrow={t('terms.eyebrow')}
+        kicker={t('terms.eyebrow')}
         title={t('terms.title')}
-        plants={['bay', 'mint']}
       >
         <p className="legal-updated">{t('terms.lastUpdated')}</p>
       </PageHero>
@@ -113,7 +112,7 @@ function Terms() {
           <section id="liability">
             <h2>{t('terms.sections.liability.title')}</h2>
             <p>{t('terms.sections.liability.intro')}</p>
-            <ul>
+            <ul className="bullet-list">
               {liabilityItems.map((item, i) => (
                 <li key={i}>{item}</li>
               ))}

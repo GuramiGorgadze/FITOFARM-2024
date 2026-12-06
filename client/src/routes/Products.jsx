@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ProductCard, Disclaimer, PageHero, Reveal } from '../components';
+import { ProductCard, Disclaimer, PageHero } from '../components';
 import { useLoader } from '../context/LoaderContext';
 import { getProducts } from '../api/api';
 import { STATIC_PRODUCTS } from '../data/products';
@@ -41,28 +41,21 @@ const Products = () => {
   return (
     <>
       <PageHero
-        eyebrow={t('home.eyebrow')}
+        kicker={t('home.eyebrow')}
         title={t('products.title')}
         lead={t('home.text2')}
-        plants={['hawthorn', 'blueberry']}
       />
 
       <section className="section products-page">
-        <div className="container">
-          <div className="product-grid">
-            {products.map((product, i) => (
-              <Reveal
-                key={product._id || product.handle}
-                delay={(i % 2) * 120}
-              >
-                <ProductCard
-                  product={product}
-                  rating={ratings[product.handle]}
-                  headingLevel={2}
-                />
-              </Reveal>
-            ))}
-          </div>
+        <div className="product-list container">
+          {products.map((product) => (
+            <ProductCard
+              key={product._id || product.handle}
+              product={product}
+              rating={ratings[product.handle]}
+              headingLevel={2}
+            />
+          ))}
         </div>
       </section>
 

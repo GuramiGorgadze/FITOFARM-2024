@@ -23,9 +23,9 @@ function RatingsPanel({ productHandle, summary, onCreated }) {
   return (
     <section className="ratings-panel">
       <div className="ratings-panel__side">
-        <div className="ratings-panel__summary">
-          <p className="ratings-panel__average">{count ? average.toFixed(1) : '–'}</p>
-          <div className="ratings-panel__summary-meta">
+        <div className="score">
+          <p className="score__value tabular">{count ? average.toFixed(1) : '–'}</p>
+          <div className="score__meta">
             <StarRating
               value={average}
               size="lg"
@@ -33,7 +33,7 @@ function RatingsPanel({ productHandle, summary, onCreated }) {
                 count ? t('ratings.ariaLabel', { average: average.toFixed(1), count }) : undefined
               }
             />
-            <p className="ratings-panel__count">
+            <p className="score__count">
               {count ? t('ratings.count', { count }) : t('ratings.noRatingsShort')}
             </p>
           </div>

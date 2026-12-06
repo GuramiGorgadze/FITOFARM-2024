@@ -1,3 +1,4 @@
+@use 'sass:list';
 @use 'variables' as *;
 
 // ---- media queries --------------------------------------------------------
@@ -9,12 +10,6 @@
 
 @mixin down($bp) {
   @media (max-width: ($bp - 0.02px)) {
-    @content;
-  }
-}
-
-@mixin motion {
-  @media (prefers-reduced-motion: no-preference) {
     @content;
   }
 }
@@ -34,9 +29,25 @@
 }
 
 // ---- interaction ----------------------------------------------------------
-@mixin focus-ring($offset: 3px) {
-  outline: 2px solid var(--c-focus);
+@mixin focus-ring($offset: var(--focus-ring-offset)) {
+  outline: var(--focus-ring-width) solid var(--color-focus);
   outline-offset: $offset;
+}
+
+// colour-only state changes (flat design: no movement, no shadows)
+@mixin transition($props...) {
+  $list: ();
+  @each $prop in $props {
+    $list: list.append($list, $prop var(--duration-fast) var(--ease-standard), $separator: comma);
+  }
+  transition: $list;
+}
+
+// a link or button that stands on its own gets a 44px tall hit area
+@mixin tap-target($display: inline-flex) {
+  display: $display;
+  align-items: center;
+  min-height: var(--tap-target);
 }
 
 @mixin visually-hidden {
@@ -52,89 +63,142 @@
 }
 
 // ---- type -----------------------------------------------------------------
-@mixin display($size) {
-  font-family: var(--font-display);
-  font-weight: 500;
+// Headings use TBC Contractica CAPS Black. Size comes from a type-role token.
+@mixin heading($size: var(--text-h2), $leading: var(--leading-heading)) {
+  font-family: var(--font-heading);
+  font-weight: 900;
   font-size: $size;
-  line-height: 1.14;
-  letter-spacing: -0.005em;
-  color: var(--c-heading, var(--c-ink));
+  line-height: $leading;
+  letter-spacing: -0.01em;
+  color: var(--color-heading);
   text-wrap: balance;
-  // never wider than the column: a word too long for one line breaks instead of overflowing
   max-width: 100%;
   overflow-wrap: break-word;
-}
-
-// small label above headings, prefixed by a leaf
-@mixin eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55em;
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--c-eyebrow, var(--c-amber-700));
 
   &:lang(ka) {
-    letter-spacing: 0.05em;
+    letter-spacing: 0;
   }
+}
 
-  &::before {
-    content: '';
-    flex-shrink: 0;
-    width: 1.25em;
-    height: 1.25em;
-    background-color: currentColor;
-    mask: var(--leaf-mask) center / contain no-repeat;
+// Small CAPS Black label (table headers, field labels, footer titles).
+// Never uppercase Georgian: the browser would switch it to Mtavruli code
+// points, which the CAPS font does not contain.
+@mixin label($size: var(--text-label)) {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: $size;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+
+  &:not(:lang(ka)) {
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 }
 
 // ---- surfaces ---------------------------------------------------------------
 @mixin card {
-  background: var(--c-surface);
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  background: var(--card-bg);
+  border: var(--border-width) solid var(--card-border);
+  border-radius: var(--card-radius);
 }
 
 // ---- form fields ------------------------------------------------------------
 @mixin field {
   width: 100%;
-  padding: 0.8rem 1rem;
-  font: inherit;
-  font-size: 0.98rem;
-  color: var(--c-ink);
-  background: var(--c-paper);
-  border: 1px solid var(--c-line-strong);
-  border-radius: var(--radius-md);
-  transition:
-    border-color 0.2s $ease-out,
-    background-color 0.2s $ease-out,
-    box-shadow 0.2s $ease-out;
+  min-height: var(--field-height);
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.4;
+  color: var(--color-fg);
+  background: var(--field-bg);
+  border: var(--border-width) solid var(--field-border);
+  border-radius: var(--field-radius);
+  @include transition(border-color);
 
   &::placeholder {
-    color: var(--c-ink-3);
-    opacity: 0.85;
+    color: var(--color-fg-muted);
+    opacity: 1;
   }
 
   &:hover {
-    border-color: var(--c-sage-400);
+    border-color: var(--field-border-hover);
   }
 
   &:focus {
-    outline: none;
-    background: var(--c-surface);
-    border-color: var(--c-forest-600);
-    box-shadow: 0 0 0 4px rgba(61, 125, 88, 0.16);
+    outline: var(--focus-ring-width) solid var(--color-focus);
+    outline-offset: 0;
+    border-color: var(--field-border-focus);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--color-danger);
   }
 }
 
 @mixin field-label {
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: var(--c-ink);
+  @include label;
+  color: var(--color-fg);
+}
+
+// ---- section contexts ---------------------------------------------------------
+// Dark bands (footer, origin panel): re-map the semantic layer; components follow.
+@mixin inverse-context {
+  --color-heading: var(--color-white);
+  --color-fg: var(--color-mint-50);
+  --color-fg-muted: var(--color-mint-200);
+  --color-link: var(--color-white);
+  --color-link-hover: var(--color-mint-200);
+  --color-star: var(--color-gold-400);
+  --color-border: var(--color-white-a18);
+  --color-focus: var(--color-gold-400);
+  color: var(--color-fg);
+  background-color: var(--color-bg-inverse);
+}
+
+// Mint bands: headings take the deep green of the brand.
+@mixin brand-context {
+  --color-heading: var(--color-forest-900);
+  --color-border: var(--color-forest-900-a16);
+  background-color: var(--color-bg-brand);
+}
+
+// ---- contents list beside long documents (legal pages, product leaflet) -----------------
+@mixin side-toc {
+  display: grid;
+  align-content: start;
+  padding: var(--space-5);
+  background: var(--color-bg-subtle);
+  border-radius: var(--radius-sm);
+
+  @include up($bp-lg) {
+    position: sticky;
+    top: calc(var(--nav-offset, var(--header-height)) + var(--space-6));
+    max-height: calc(100vh - var(--nav-offset, var(--header-height)) - var(--space-12));
+    overflow-y: auto;
+    padding: 0;
+    background: none;
+  }
+
+  a {
+    @include tap-target(flex);
+    padding: var(--space-1) 0 var(--space-1) var(--space-4);
+    font-size: var(--text-small);
+    line-height: 1.4;
+    color: var(--color-fg);
+    text-decoration: none;
+    border-left: var(--border-width-strong) solid var(--color-mint-200);
+    @include transition(color, border-color);
+
+    &:hover {
+      color: var(--color-link);
+      border-left-color: var(--color-border-strong);
+    }
+
+    &.active {
+      color: var(--color-primary);
+      border-left-color: var(--color-primary);
+    }
+  }
 }

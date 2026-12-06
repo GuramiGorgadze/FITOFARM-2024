@@ -1,119 +1,50 @@
 @use '../abstracts' as *;
 
 .contact-page {
-  padding-top: clamp(1.5rem, 3vw, 2.5rem);
-
   &__grid {
     display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    align-items: start;
-    gap: clamp(1.5rem, 4vw, 3rem);
+    gap: var(--space-block) var(--grid-gap);
 
-    @include down($bp-lg) {
-      grid-template-columns: 1fr;
+    @include up($bp-lg) {
+      grid-template-columns: 5fr 7fr;
+      align-items: start;
     }
   }
 
   &__aside {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-}
-
-// ---- call us -----------------------------------------------------------------------
-.call-card {
-  --c-heading: var(--c-cream);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1rem;
-  padding: clamp(1.6rem, 3vw, 2.25rem);
-  color: var(--c-cream-2);
-  background:
-    radial-gradient(26rem 18rem at 100% 0%, rgba(143, 174, 138, 0.25), rgba(143, 174, 138, 0) 70%),
-    var(--c-forest-800);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-
-  &__phones {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    width: 100%;
-    margin-top: 0.25rem;
-
-    a {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      font-family: var(--font-display);
-      font-size: 1.35rem;
-      color: var(--c-cream);
-      text-decoration: none;
-
-      &:hover {
-        color: var(--c-honey-400);
-      }
-    }
-  }
-
-  &__icon {
     display: grid;
-    flex-shrink: 0;
-    place-items: center;
-    width: 2.6rem;
-    height: 2.6rem;
-    font-size: 1rem;
-    color: var(--c-forest-900);
-    background: var(--c-honey-400);
-    border-radius: 50%;
+    align-content: start;
+    justify-items: start;
+    gap: var(--space-5);
   }
 
   &__email {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin-top: 0.5rem;
-    padding-top: 1rem;
-    width: 100%;
-    color: var(--c-cream-2);
-    text-decoration: none;
-    border-top: 1px solid rgba(243, 236, 221, 0.16);
-
-    &:hover {
-      color: var(--c-cream);
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
-    }
+    @include tap-target;
+    font-size: var(--text-lead);
   }
 }
 
-// ---- form -----------------------------------------------------------------------------
 .contact-form-card {
   @include card;
-  padding: clamp(1.6rem, 4vw, 2.75rem);
+  padding: var(--card-padding);
 }
 
 .contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1.15rem;
+  display: grid;
+  gap: var(--space-5);
 
   &__row {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.15rem;
+    gap: var(--space-5);
 
-    @include down($bp-sm) {
-      grid-template-columns: 1fr;
+    @include up($bp-sm) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   &__field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
+    display: grid;
+    gap: var(--space-2);
 
     label {
       @include field-label;
@@ -131,15 +62,12 @@
   }
 
   &__submit {
-    align-self: flex-start;
-    margin-top: 0.25rem;
+    justify-self: start;
   }
 
   &__notice {
-    padding-top: 1.1rem;
-    font-size: 0.8rem;
-    line-height: 1.6;
-    color: var(--c-ink-3);
-    border-top: 1px solid var(--c-line);
+    font-size: var(--text-caption);
+    line-height: 1.55;
+    color: var(--color-fg-muted);
   }
 }

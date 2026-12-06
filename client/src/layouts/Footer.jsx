@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import Logo from '../assets/logo.webp';
 import { RatingBadge } from '../components';
-import { Mountains } from '../components/art';
 import { useRatings } from '../context/RatingsContext';
 import { OFFICES, telHref } from '../data/contact';
 
@@ -21,9 +20,7 @@ function Footer() {
   const { siteSummary } = useRatings();
 
   return (
-    <footer className="site-footer">
-      <Mountains className="site-footer__ridge" />
-
+    <footer className="site-footer is-inverse">
       <div className="site-footer__body">
         <div className="site-footer__grid container">
           <div className="site-footer__brand">
@@ -31,13 +28,15 @@ function Footer() {
               to="/"
               className="site-footer__wordmark"
             >
-              <img
-                src={Logo}
-                alt={t('info.logoAlt')}
-                width="52"
-                height="52"
-                loading="lazy"
-              />
+              <span className="site-footer__logo">
+                <img
+                  src={Logo}
+                  alt={t('info.logoAlt')}
+                  width="40"
+                  height="40"
+                  loading="lazy"
+                />
+              </span>
               <span>
                 {t('nav.title')}
                 <span className="site-footer__year">-2024</span>

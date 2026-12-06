@@ -1,0 +1,99 @@
+@use '../abstracts' as *;
+
+// The face of the box, set in type (ProductLabel.jsx). White panel, green
+// band, name in CAPS: the same parts as the printed packaging.
+.product-label {
+  // the ingredient list picks its column count from the label's own width
+  container-type: inline-size;
+  width: min(100%, 20rem);
+  overflow: hidden;
+  font-family: var(--font-body);
+  color: var(--label-panel-fg);
+  text-align: left;
+  background: var(--label-panel-bg);
+  border: var(--border-width) solid var(--label-panel-border);
+  border-radius: var(--radius-sm);
+
+  // long ingredient lists run in two columns
+  &--long {
+    width: min(100%, 27rem);
+  }
+
+  &__band {
+    height: 0.875rem;
+    background: var(--label-panel-band);
+  }
+
+  &__body {
+    padding: var(--space-5) var(--space-6) var(--space-4);
+  }
+
+  &__latin {
+    font-size: var(--font-size-13);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  &__name {
+    margin: var(--space-1) 0 0;
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: clamp(1.75rem, 1.45rem + 1vw, 2.125rem);
+    line-height: 1.05;
+    letter-spacing: 0;
+    color: var(--color-primary);
+    overflow-wrap: anywhere;
+  }
+
+  &__form {
+    margin-top: var(--space-1);
+    font-size: var(--text-caption);
+    color: var(--label-panel-fg-muted);
+  }
+
+  &__heading {
+    margin-top: var(--space-5);
+    @include label(var(--font-size-13));
+    color: var(--label-panel-fg);
+  }
+
+  &__list {
+    margin: var(--space-2) 0 var(--space-5);
+    padding: 0;
+    font-size: var(--text-caption);
+    line-height: 1.45;
+    list-style: none;
+
+    li {
+      break-inside: avoid;
+      // the panel clips its overflow, so a long word must wrap
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+    font-size: var(--font-size-13);
+    color: var(--label-panel-fg-muted);
+    border-top: var(--border-width) solid var(--label-panel-rule);
+
+    img {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+  }
+}
+
+// a long list runs in two columns where each still fits a long word
+// ("Lebensmittelzusatzstoff"); a narrow label keeps one
+@container (min-width: 25rem) {
+  .product-label--long .product-label__list {
+    columns: 2;
+    column-gap: var(--space-6);
+  }
+}

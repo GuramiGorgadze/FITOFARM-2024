@@ -15,10 +15,8 @@ function Ratings() {
   return (
     <>
       <PageHero
-        eyebrow={t('ratings.eyebrow')}
         title={t('ratings.title')}
         lead={t('ratings.intro')}
-        plants={['blueberry', 'hawthorn']}
       />
 
       <section className="section ratings-page">

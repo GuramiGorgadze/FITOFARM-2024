@@ -98,8 +98,8 @@ function AnnotationTable({ table }) {
   );
 }
 
-// The package leaflet, laid out like a printed insert: a contents list on
-// the side (wide screens) and numbered sections on a paper sheet.
+// The package leaflet, laid out like the printed insert: a contents list on
+// the side (wide screens) and numbered sections.
 function ProductAnnotation({ data }) {
   const { t } = useTranslation();
   if (!data) {
@@ -162,10 +162,10 @@ function ProductAnnotation({ data }) {
               >
                 <h3 className="product-annotation__section-title">
                   <span
-                    className="product-annotation__num"
+                    className="product-annotation__num tabular"
                     aria-hidden="true"
                   >
-                    {String(i + 1).padStart(2, '0')}
+                    {i + 1}
                   </span>
                   {section.title}
                 </h3>
@@ -177,7 +177,7 @@ function ProductAnnotation({ data }) {
                 )}
 
                 {section.list && section.list.length > 0 && (
-                  <ul className="product-annotation__section-list leaf-list">
+                  <ul className="product-annotation__section-list bullet-list">
                     {section.list.map((item, j) => (
                       <li key={j}>{item}</li>
                     ))}

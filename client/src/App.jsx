@@ -42,7 +42,8 @@ function App() {
           duration: 3000,
           className: 'custom-toast',
           iconTheme: {
-            primary: '#2f8a4f',
+            primary: 'var(--color-primary)',
+            secondary: 'var(--color-white)',
           },
         }}
       />

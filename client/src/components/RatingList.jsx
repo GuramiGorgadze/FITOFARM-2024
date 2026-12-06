@@ -78,26 +78,18 @@ function RatingList({ productHandle, pageSize = 6, paginate = true, refreshKey =
             key={rating._id}
           >
             <div className="rating-card__header">
-              <span
-                className="rating-card__avatar"
-                aria-hidden="true"
-              >
-                {rating.name.trim().charAt(0).toUpperCase()}
-              </span>
-              <div className="rating-card__meta">
-                <p className="rating-card__name">{rating.name}</p>
-                <time
-                  className="rating-card__date"
-                  dateTime={rating.createdAt}
-                >
-                  {formatDate(rating.createdAt)}
-                </time>
-              </div>
               <StarRating
                 value={rating.stars}
                 size="sm"
                 label={t('ratings.form.starLabel', { value: rating.stars })}
               />
+              <p className="rating-card__name">{rating.name}</p>
+              <time
+                className="rating-card__date"
+                dateTime={rating.createdAt}
+              >
+                {formatDate(rating.createdAt)}
+              </time>
             </div>
             <p className="rating-card__comment">{rating.comment}</p>
           </li>
@@ -108,7 +100,7 @@ function RatingList({ productHandle, pageSize = 6, paginate = true, refreshKey =
 
       {paginate && hasMore && !loading && (
         <button
-          className="btn btn--ghost rating-list__more"
+          className="btn btn--secondary rating-list__more"
           type="button"
           onClick={() => load(page + 1, false)}
         >

@@ -1,314 +1,201 @@
 @use '../abstracts' as *;
 
-// ---- stars ------------------------------------------------------------------------
+// ---- stars ----------------------------------------------------------------------
+// Filled and outlined stars share one colour: the shape tells them apart.
 .star-rating {
   display: inline-flex;
-  align-items: center;
-  gap: 0.14em;
+  gap: 0.125em;
   font-size: 1rem;
   line-height: 1;
-  color: var(--c-star, var(--c-amber-500));
+  color: var(--color-star);
 
   &--sm {
-    font-size: 0.85rem;
+    font-size: 0.875rem;
   }
 
   &--lg {
-    font-size: 1.4rem;
+    font-size: 1.375rem;
   }
 }
 
-// ---- "★★★★★ 4.9 · 37 reviews" -------------------------------------------------------
+// "★★★★★ 4.9 · Reviews: 37" (RatingBadge.jsx)
 .rating-badge {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem 0.6rem;
-  font-size: 0.9rem;
-  line-height: 1.2;
-  color: var(--c-ink-2);
+  gap: var(--space-1) var(--space-3);
+  color: var(--color-fg);
   text-decoration: none;
 
   &__text {
     display: inline-flex;
     align-items: baseline;
-    gap: 0.45rem;
+    gap: var(--space-2);
+    font-size: var(--text-small);
   }
 
   &__average {
-    font-weight: 800;
-    color: var(--c-ink);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-heading);
   }
 
   &__count {
-    color: var(--c-ink-3);
+    color: var(--color-fg-muted);
   }
 
-  &--hero,
-  &--product {
-    padding: 0.55rem 1rem;
-    background: var(--c-surface);
-    border: 1px solid var(--c-line);
-    border-radius: var(--radius-pill);
-    box-shadow: var(--shadow-sm);
-  }
-
-  @at-root a#{&}--hero,
-    a#{&}--product {
-    transition:
-      border-color 0.2s var(--ease),
-      box-shadow 0.2s var(--ease);
-
-    &:hover {
-      border-color: var(--c-sage-400);
-      box-shadow: var(--shadow-md);
-    }
-  }
-
-  &--card {
-    font-size: 0.85rem;
-  }
-
-  &--footer {
-    --c-star: var(--c-honey-400);
-    color: var(--c-cream-2);
-
-    .rating-badge__average {
-      color: var(--c-cream);
-    }
-
-    .rating-badge__count {
-      color: var(--c-cream-2);
-    }
-
-    &:hover .rating-badge__count {
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
-    }
-  }
-
-  &--empty {
-    --c-star: var(--c-sage-400);
-  }
-
-  &--footer#{&}--empty {
-    --c-star: var(--c-sage-300);
+  &--empty &__text {
+    color: var(--color-fg-muted);
   }
 }
 
-// ---- homepage section --------------------------------------------------------------
-.ratings-section {
-  &__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1rem 2rem;
-    margin-bottom: clamp(2rem, 4vw, 3rem);
+a.rating-badge {
+  min-height: var(--tap-target);
 
-    .section-head {
-      margin-bottom: 0;
+  &:hover {
+    color: var(--color-fg);
+
+    .rating-badge__count {
+      color: var(--color-link-hover);
+      text-decoration: underline;
     }
+  }
+}
+
+// big average next to its stars (ratings panel, home)
+.score {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+
+  &__value {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: clamp(3rem, 2.2rem + 3vw, 4.5rem);
+    line-height: 1;
+    color: var(--color-heading);
+  }
+
+  &__meta {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  &__count {
+    font-size: var(--text-small);
+    color: var(--color-fg-muted);
+  }
+}
+
+// ---- home: summary + latest reviews ---------------------------------------------------
+.ratings-section {
+  &__grid {
+    display: grid;
+    gap: var(--space-block) var(--grid-gap);
+
+    @include up($bp-lg) {
+      grid-template-columns: 5fr 7fr;
+      align-items: start;
+    }
+  }
+
+  &__summary {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-6);
   }
 
   &__actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1rem 1.75rem;
-    margin-top: clamp(2rem, 4vw, 2.75rem);
+    gap: var(--space-2) var(--space-6);
   }
 }
 
-// ---- list of ratings -----------------------------------------------------------------
+// ---- list of reviews --------------------------------------------------------------------
 .rating-list {
   &__items {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--border-width) solid var(--color-border);
   }
 
   &__message {
-    padding: 2rem 1.5rem;
-    color: var(--c-ink-2);
-    text-align: center;
-    background: var(--c-surface);
-    border: 1px dashed var(--c-line-strong);
-    border-radius: var(--radius-lg);
-  }
-
-  &__items + &__message {
-    margin-top: 1rem;
-    border: 0;
-    background: none;
+    color: var(--color-fg-muted);
   }
 
   &__more {
-    display: flex;
-    margin: 1.75rem auto 0;
+    margin-top: var(--space-6);
   }
 }
 
 .rating-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding: 1.5rem 1.5rem 1.6rem;
-  background: var(--c-surface);
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-
-  // a large, quiet quotation mark
-  &::before {
-    content: '\201C';
-    position: absolute;
-    top: 0.4rem;
-    right: 1.1rem;
-    font-family: var(--font-display);
-    font-size: 4.5rem;
-    line-height: 1;
-    color: var(--c-sage-200);
-    pointer-events: none;
-  }
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-5);
+  border-bottom: var(--border-width) solid var(--color-border);
 
   &__header {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas:
-      'avatar meta'
-      'stars stars';
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.9rem 0.8rem;
-
-    .star-rating {
-      grid-area: stars;
-    }
-  }
-
-  &__avatar {
-    grid-area: avatar;
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    font-weight: 600;
-    color: var(--c-forest-700);
-    background: var(--c-sage-100);
-    border: 1px solid var(--c-sage-200);
-    border-radius: 50%;
-  }
-
-  &__meta {
-    grid-area: meta;
-    min-width: 0;
-    padding-right: 2.5rem;
+    gap: var(--space-1) var(--space-3);
   }
 
   &__name {
-    overflow: hidden;
-    font-weight: 700;
-    line-height: 1.3;
-    color: var(--c-ink);
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: var(--text-small);
+    color: var(--color-heading);
+    overflow-wrap: anywhere;
   }
 
   &__date {
-    font-size: 0.82rem;
-    color: var(--c-ink-3);
+    font-size: var(--text-caption);
+    color: var(--color-fg-muted);
   }
 
   &__comment {
-    font-size: 0.98rem;
-    line-height: 1.65;
-    color: var(--c-ink-2);
+    max-width: 62ch;
     white-space: pre-line;
     overflow-wrap: anywhere;
   }
 }
 
-// ---- summary + form + list (ratings page, product pages) ----------------------------
+// ---- summary, form and list (ratings page, product pages) ---------------------------------
 .ratings-panel {
   display: grid;
-  grid-template-columns: minmax(18rem, 25rem) minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
+  gap: var(--space-block) var(--grid-gap);
 
-  @include down($bp-lg) {
-    grid-template-columns: 1fr;
+  @include up($bp-lg) {
+    grid-template-columns: 5fr 7fr;
+    align-items: start;
   }
 
   &__side {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-
-    @include up($bp-lg) {
-      position: sticky;
-      top: calc(var(--nav-offset, 5rem) + 1.5rem);
-    }
-  }
-
-  &__summary {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-    padding: 1.4rem 1.6rem;
-    background: var(--c-sage-100);
-    border: 1px solid var(--c-sage-200);
-    border-radius: var(--radius-lg);
-  }
-
-  &__average {
-    font-family: var(--font-display);
-    font-size: 3.4rem;
-    font-weight: 500;
-    line-height: 1;
-    color: var(--c-forest-700);
-  }
-
-  &__summary-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-  }
-
-  &__count {
-    font-size: 0.9rem;
-    color: var(--c-ink-2);
+    display: grid;
+    gap: var(--space-8);
   }
 
   &__card {
     @include card;
-    padding: clamp(1.4rem, 3vw, 1.9rem);
+    padding: var(--card-padding);
   }
 
   &__form-title {
-    margin-bottom: 1.25rem;
-    font-size: 1.4rem;
-  }
-
-  // the list goes one card per row next to the form
-  &__main .rating-list__items {
-    grid-template-columns: 1fr;
+    @include heading(var(--text-h3), 1.2);
+    margin-bottom: var(--space-6);
   }
 }
 
-// ---- form ----------------------------------------------------------------------------
 .rating-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
+  display: grid;
+  gap: var(--space-5);
 
   &__field {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
+    display: grid;
+    gap: var(--space-2);
   }
 
   &__label {
@@ -321,25 +208,19 @@
   }
 
   &__textarea {
-    min-height: 8.5rem;
-    padding-bottom: 1.8rem;
+    min-height: 8rem;
     resize: vertical;
   }
 
   &__counter {
-    position: absolute;
-    right: 0.85rem;
-    bottom: 0.55rem;
-    font-size: 0.75rem;
-    color: var(--c-ink-3);
-    pointer-events: none;
-  }
-
-  &__button {
-    margin-top: 0.25rem;
+    justify-self: end;
+    font-size: var(--text-caption);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-fg-muted);
   }
 }
 
+// 1-5 star picker on native radio buttons (StarInput.jsx)
 .star-input {
   min-width: 0;
   margin: 0;
@@ -348,28 +229,24 @@
 
   &__legend {
     @include field-label;
-    margin-bottom: 0.4rem;
+    margin-bottom: var(--space-2);
     padding: 0;
   }
 
   &__stars {
     display: flex;
-    gap: 0.25rem;
+    gap: var(--space-1);
   }
 
   &__star {
     position: relative;
     display: grid;
     place-items: center;
-    width: 2.6rem;
-    height: 2.6rem;
-    cursor: pointer;
+    width: var(--tap-target);
+    height: var(--tap-target);
+    color: var(--color-star);
     border-radius: var(--radius-sm);
-    transition: background-color 0.15s var(--ease);
-
-    &:hover {
-      background: var(--c-honey-100);
-    }
+    cursor: pointer;
 
     &:has(:focus-visible) {
       @include focus-ring(0);
@@ -385,17 +262,12 @@
   }
 
   &__icon {
-    font-size: 1.55rem;
-    color: var(--c-amber-500);
-    transition: transform 0.2s var(--ease);
-  }
-
-  &__star:hover &__icon {
-    transform: scale(1.12);
+    font-size: 1.625rem;
+    line-height: 1;
   }
 
   &:disabled &__star {
-    cursor: default;
-    opacity: 0.6;
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 }

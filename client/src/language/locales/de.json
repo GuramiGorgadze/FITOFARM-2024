@@ -11,7 +11,8 @@
     "menu": "Hauptmenü",
     "language": "Sprache",
     "backToTop": "Nach oben",
-    "breadcrumb": "Sie sind hier"
+    "breadcrumb": "Sie sind hier",
+    "skipToContent": "Zum Inhalt springen"
   },
   "home": {
     "slogan": "Der natürliche Weg zur Ruhe",
@@ -21,20 +22,15 @@
     "button": "Unsere Produkte ansehen",
     "fitoAlt": "Phyto-Produktfoto",
     "eyebrow": "Pflanzliche Nahrungsergänzung aus Georgien",
-    "seal": "Hergestellt in Georgien",
-    "herbsEyebrow": "Inhaltsstoffe",
-    "herbsTitle": "Die Pflanzen, mit denen wir arbeiten",
     "originEyebrow": "Tkibuli, Georgien",
     "originTitle": "Hergestellt in den Bergen von Tkibuli",
-    "herbs": {
-      "valerian": "Baldrian",
-      "motherwort": "Herzgespann",
-      "hawthorn": "Weißdorn",
-      "mint": "Minze",
-      "cinnamon": "Zimt",
-      "bay": "Lorbeerblatt",
-      "nettle": "Brennnessel",
-      "blueberry": "Heidelbeere"
+    "whereToBuy": "Wo kaufen",
+    "availableIn": "Erhältlich in Apotheken",
+    "compositionTitle": "Jede Zutat steht auf dem Etikett",
+    "facts": {
+      "natural": "pflanzliche Zusammensetzung",
+      "years": "Jahre ist Fitosed auf dem internationalen Markt gefragt",
+      "pharmacies": "Apothekenketten"
     }
   },
   "about": {
@@ -90,10 +86,10 @@
   },
   "ratings": {
     "eyebrow": "Bewertungen",
-    "title": "Kundenbewertungen",
+    "title": "Kunden\u00ADbewertungen",
     "intro": "Teilen Sie uns Ihre Meinung zu FITOFARM-2024 mit. Ihre Bewertung hilft uns, besser zu werden, und anderen bei der Entscheidung.",
     "sectionTitle": "Das sagen unsere Kunden",
-    "productSectionTitle": "Kundenbewertungen",
+    "productSectionTitle": "Kunden\u00ADbewertungen",
     "leaveRating": "Jetzt bewerten",
     "seeAll": "Alle Bewertungen ansehen",
     "noRatingsShort": "Noch keine Bewertungen",
@@ -127,7 +123,7 @@
   },
   "terms": {
     "eyebrow": "Rechtliches",
-    "title": "Allgemeine Geschäftsbedingungen",
+    "title": "Allgemeine Geschäfts\u00ADbedingungen",
     "lastUpdated": "Zuletzt aktualisiert: 24.08.2026",
     "intro": "Durch den Zugriff auf diese Website oder deren Nutzung (die „Website“) stimmen Sie den folgenden Bedingungen zu.",
     "toc": {
@@ -187,7 +183,7 @@
   },
   "privacy": {
     "eyebrow": "Rechtliches",
-    "title": "Datenschutzerklärung",
+    "title": "Datenschutz\u00ADerklärung",
     "lastUpdated": "Zuletzt aktualisiert: 24.08.2026",
     "intro": "Die FITOFARM-2024 LLC („Unternehmen“, „wir“, „uns“) respektiert Ihre Privatsphäre. Diese Erklärung beschreibt, welche Informationen wir über diese Website erheben und wie wir sie verwenden.",
     "toc": {
@@ -251,7 +247,8 @@
     }
   },
   "productCard": {
-    "readMore": "Mehr lesen"
+    "readMore": "Mehr lesen",
+    "composition": "Zusammensetzung"
   },
   "products": {
     "title": "Produkte"

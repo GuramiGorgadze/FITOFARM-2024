@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import toast from 'react-hot-toast';
 import * as api from '../api/api';
 import { useLoader } from '../context/LoaderContext';
-import { Info, PageHero, Reveal } from '../components';
+import { AddressList, PageHero } from '../components';
 import { telHref } from '../data/contact';
 
 const EMPTY_FORM = { name: '', email: '', subject: '', message: '' };
@@ -65,55 +65,40 @@ function Contact() {
   return (
     <>
       <PageHero
-        eyebrow={t('nav.contact')}
         title={t('contact.title1')}
         lead={t('contact.text1')}
-        plants={['mint', 'nettle']}
       />
 
       <section className="section contact-page">
         <div className="contact-page__grid container">
-          <Reveal
-            as="aside"
+          <aside
             className="contact-page__aside"
+            aria-labelledby="contact-call-title"
           >
-            <div className="call-card">
-              <h2 className="title-md">{t('contact.title2')}</h2>
-              <p>{t('contact.text2')}</p>
-              <ul className="call-card__phones">
-                {phones.map((phone) => (
-                  <li key={phone}>
-                    <a href={telHref(phone)}>
-                      <span
-                        className="call-card__icon"
-                        aria-hidden="true"
-                      >
-                        <i className="bi bi-telephone" />
-                      </span>
-                      {phone}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <a
-                className="call-card__email"
-                href={`mailto:${email}`}
-              >
-                <i
-                  className="bi bi-envelope"
-                  aria-hidden="true"
-                />
-                {email}
-              </a>
-            </div>
+            <h2
+              id="contact-call-title"
+              className="title-md"
+            >
+              {t('contact.title2')}
+            </h2>
+            <p>{t('contact.text2')}</p>
+            <ul className="phone-list">
+              {phones.map((phone) => (
+                <li key={phone}>
+                  <a href={telHref(phone)}>{phone}</a>
+                </li>
+              ))}
+            </ul>
+            <a
+              className="contact-page__email"
+              href={`mailto:${email}`}
+            >
+              {email}
+            </a>
+            <AddressList />
+          </aside>
 
-            <Info compact />
-          </Reveal>
-
-          <Reveal
-            className="contact-form-card"
-            delay={120}
-          >
+          <div className="contact-form-card">
             <form
               className="contact-form"
               onSubmit={handleSubmit}
@@ -181,17 +166,11 @@ function Contact() {
                 disabled={isSubmitting}
               >
                 {isSubmitting ? t('contact.sending') : t('contact.button')}
-                {!isSubmitting && (
-                  <i
-                    className="bi bi-send"
-                    aria-hidden="true"
-                  />
-                )}
               </button>
 
               <p className="contact-form__notice">{t('contact.warning')}</p>
             </form>
-          </Reveal>
+          </div>
         </div>
       </section>
     </>

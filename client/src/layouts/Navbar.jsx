@@ -113,7 +113,14 @@ function Navbar() {
       className={clsx('site-header', { 'is-menu-open': isMenuOpen })}
       ref={headerRef}
     >
-      <div className="site-header__bar">
+      <a
+        className="skip-link"
+        href="#main"
+      >
+        {t('nav.skipToContent')}
+      </a>
+
+      <div className="site-header__bar container">
         <Link
           to="/"
           className="brand"
@@ -123,8 +130,8 @@ function Navbar() {
             className="brand__logo"
             src={Logo}
             alt=""
-            width="44"
-            height="44"
+            width="40"
+            height="40"
           />
           <span className="brand__text">
             <span className="brand__name">
@@ -153,12 +160,6 @@ function Navbar() {
               />
             </NavLink>
           ))}
-          <p
-            className="site-nav__slogan"
-            aria-hidden="true"
-          >
-            {t('nav.slogan')}
-          </p>
         </nav>
 
         <div className="site-header__actions">

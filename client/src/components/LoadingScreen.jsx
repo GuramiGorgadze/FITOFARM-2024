@@ -3,7 +3,7 @@ import clsx from 'clsx';
 import { useLoader } from '../context/LoaderContext';
 import Logo from '../assets/logo.webp';
 
-// A short paper "curtain" between pages: it appears at once and lifts gently.
+// Brief white screen between pages: the logo over a thin progress line.
 function LoadingScreen() {
   const { loading } = useLoader();
 
@@ -13,31 +13,13 @@ function LoadingScreen() {
       aria-hidden="true"
     >
       <div className="loader-screen__mark">
-        <svg
-          className="loader-screen__ring"
-          viewBox="0 0 100 100"
-          focusable="false"
-        >
-          <circle
-            className="loader-screen__track"
-            cx="50"
-            cy="50"
-            r="46"
-          />
-          <circle
-            className="loader-screen__arc"
-            cx="50"
-            cy="50"
-            r="46"
-            pathLength="100"
-          />
-        </svg>
         <img
           src={Logo}
           alt=""
           width="56"
           height="56"
         />
+        <span className="loader-screen__bar" />
       </div>
     </div>
   );

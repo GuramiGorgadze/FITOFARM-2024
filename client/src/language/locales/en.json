@@ -11,7 +11,8 @@
     "menu": "Main menu",
     "language": "Language",
     "backToTop": "Back to top",
-    "breadcrumb": "You are here"
+    "breadcrumb": "You are here",
+    "skipToContent": "Skip to content"
   },
   "home": {
     "slogan": "A Natural Path to Peacefulness",
@@ -21,20 +22,15 @@
     "button": "See Our Products",
     "fitoAlt": "Fito Product Picture",
     "eyebrow": "Herbal supplements from Georgia",
-    "seal": "Made in Georgia",
-    "herbsEyebrow": "Ingredients",
-    "herbsTitle": "The plants we work with",
     "originEyebrow": "Tkibuli, Georgia",
     "originTitle": "Made in the mountains of Tkibuli",
-    "herbs": {
-      "valerian": "Valerian",
-      "motherwort": "Motherwort",
-      "hawthorn": "Hawthorn",
-      "mint": "Mint",
-      "cinnamon": "Cinnamon",
-      "bay": "Bay leaf",
-      "nettle": "Nettle",
-      "blueberry": "Blueberry"
+    "whereToBuy": "Where to buy",
+    "availableIn": "Available in pharmacies",
+    "compositionTitle": "Every ingredient is on the label",
+    "facts": {
+      "natural": "plant-based composition",
+      "years": "years of demand for Fitosed on the international market",
+      "pharmacies": "pharmacy chains"
     }
   },
   "about": {
@@ -248,7 +244,8 @@
     }
   },
   "productCard": {
-    "readMore": "Read more"
+    "readMore": "Read more",
+    "composition": "Composition"
   },
   "products": {
     "title": "Products"

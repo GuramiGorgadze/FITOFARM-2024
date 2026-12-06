@@ -1,106 +1,90 @@
 @use '../abstracts' as *;
 
-// "Where to find us" band: office, production site, phones.
+// "Call us" band (Info.jsx) and the contact pieces it shares with the
+// contact page: phone numbers set large, addresses linked to the map.
 .contact-band {
-  padding-top: 0;
-
   &__grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    background: var(--c-surface);
-    border: 1px solid var(--c-line);
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-sm);
+    gap: var(--space-8) var(--grid-gap);
 
-    @include down($bp-lg) {
-      grid-template-columns: 1fr;
+    @include up($bp-lg) {
+      grid-template-columns: 5fr 7fr;
     }
   }
 
-  &__item {
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-    min-width: 0;
-    padding: clamp(1.5rem, 3vw, 2.25rem);
-
-    & + & {
-      border-left: 1px solid var(--c-line);
-
-      @include down($bp-lg) {
-        border-left: 0;
-        border-top: 1px solid var(--c-line);
-      }
-    }
+  &__intro p {
+    max-width: 30em;
+    margin-top: var(--space-4);
   }
 
-  &__icon {
+  &__details {
     display: grid;
-    flex-shrink: 0;
-    place-items: center;
-    width: 2.9rem;
-    height: 2.9rem;
-    font-size: 1.15rem;
-    color: var(--c-forest-700);
-    background: var(--c-sage-100);
-    border-radius: 50%;
+    align-content: start;
+    justify-items: start;
+    gap: var(--space-5);
   }
 
-  &__label {
-    margin-bottom: 0.4rem;
-    font-size: 0.76rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--c-amber-700);
-
-    &:lang(ka) {
-      letter-spacing: 0.05em;
-    }
+  &__email {
+    @include tap-target;
+    font-size: var(--text-lead);
   }
+}
 
-  &__value {
-    display: block;
-    width: fit-content;
-    font-family: var(--font-display);
-    font-size: 1.12rem;
-    line-height: 1.45;
-    color: var(--c-ink);
+.phone-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    @include tap-target;
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: clamp(1.625rem, 1.15rem + 1.8vw, 2.5rem);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-heading);
     text-decoration: none;
-    overflow-wrap: break-word;
-    transition: color 0.2s var(--ease);
-
-    .bi {
-      margin-left: 0.35em;
-      font-size: 0.8em;
-      color: var(--c-amber-600);
-    }
-
-    & + & {
-      margin-top: 0.2rem;
-    }
-
-    &--email {
-      font-family: var(--font-body);
-      font-size: 0.98rem;
-      color: var(--c-forest-600);
-    }
+    white-space: nowrap;
 
     &:hover {
-      color: var(--c-forest-600);
+      color: var(--color-link-hover);
       text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.2em;
+      text-decoration-thickness: 2px;
     }
   }
+}
 
-  &--compact &__grid {
-    grid-template-columns: 1fr;
-    box-shadow: none;
+.address-list {
+  display: grid;
+  gap: var(--space-5) var(--grid-gap);
+  align-self: stretch;
+  margin: 0;
+  padding-top: var(--space-5);
+  border-top: var(--border-width) solid var(--color-border);
+
+  @include up($bp-sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  &--compact &__item + &__item {
-    border-left: 0;
-    border-top: 1px solid var(--c-line);
+  dt {
+    margin-bottom: var(--space-1);
+    @include label(var(--text-caption));
+    color: var(--color-fg-muted);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  a {
+    @include tap-target;
+    color: var(--color-fg);
+    text-decoration-color: var(--color-border-strong);
+
+    &:hover {
+      color: var(--color-link-hover);
+      text-decoration-color: currentColor;
+    }
   }
 }

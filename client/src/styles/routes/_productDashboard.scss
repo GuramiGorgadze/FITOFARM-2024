@@ -1,17 +1,17 @@
 @use '../abstracts' as *;
 
 // ---------------------------------------------------------------------------
-// Admin: product dashboard (routes/ProductDashboard.jsx). Same paper, ink and
-// greens as the public site, laid out as a quiet working form.
+// Admin: product dashboard (routes/ProductDashboard.jsx). The public site's
+// tokens, fields and buttons, laid out as a plain working form.
 // ---------------------------------------------------------------------------
 .admin-dashboard {
-  padding-block: clamp(2rem, 5vw, 4rem) var(--section-y);
+  padding-block: var(--space-block) var(--space-section);
 
   &__inner {
     @include container(60rem);
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: var(--space-6);
   }
 
   &__topbar {
@@ -23,7 +23,8 @@
   }
 
   &__eyebrow {
-    @include eyebrow;
+    @include label;
+    color: var(--color-fg-muted);
 
     .line {
       display: none;
@@ -38,15 +39,16 @@
     @include field-label;
     display: inline-flex;
     align-items: center;
-    min-height: 2.5rem;
-    padding: 0.45rem 1.1rem;
-    color: var(--c-ink);
-    background: var(--c-surface);
-    border: 1px solid var(--c-line-strong);
-    border-radius: var(--radius-pill);
+    min-height: 2.75rem;
+    padding: 0 var(--space-4);
+    background: var(--color-bg);
+    border: var(--border-width) solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    @include transition(border-color);
 
     &:hover {
-      border-color: var(--c-sage-400);
+      border-color: var(--color-primary);
     }
   }
 
@@ -57,30 +59,30 @@
   }
 
   &__title {
-    @include display(clamp(2.1rem, 4vw, 3rem));
+    @include heading(var(--text-h1));
   }
 
   &__intro {
     max-width: 44rem;
-    color: var(--c-ink-2);
+    color: var(--color-fg-muted);
   }
 
   &__alert {
-    padding: 0.9rem 1.1rem;
-    font-size: 0.95rem;
-    border: 1px solid;
-    border-radius: var(--radius-md);
+    padding: var(--space-4) var(--space-5);
+    font-size: var(--text-small);
+    border: var(--border-width) solid;
+    border-radius: var(--radius-sm);
 
     &--error {
-      color: #7a2318;
-      background: #f8e4df;
-      border-color: rgba(178, 58, 42, 0.35);
+      color: var(--color-danger);
+      background: var(--color-bg);
+      border-color: currentColor;
     }
 
     &--success {
-      color: var(--c-forest-700);
-      background: var(--c-sage-100);
-      border-color: var(--c-sage-300);
+      color: var(--color-success);
+      background: var(--color-bg-subtle);
+      border-color: var(--color-border-brand);
     }
   }
 }
@@ -95,17 +97,14 @@
     @include card;
     min-width: 0;
     margin: 0;
-    padding: clamp(1.25rem, 3vw, 2rem);
-    box-shadow: none;
+    padding: var(--card-padding);
 
     legend {
       float: left;
       width: 100%;
-      margin-bottom: 1.25rem;
+      margin-bottom: var(--space-5);
       padding: 0;
-      font-family: var(--font-display);
-      font-size: 1.35rem;
-      color: var(--c-ink);
+      @include heading(var(--text-h3), 1.2);
 
       & + * {
         clear: both;
@@ -142,14 +141,13 @@
   }
 
   &__hint {
-    font-size: 0.82rem;
-    color: var(--c-ink-3);
+    font-size: var(--text-caption);
+    color: var(--color-fg-muted);
   }
 
   &__field-error {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--c-haw);
+    font-size: var(--text-caption);
+    color: var(--color-danger);
   }
 
   &__visually-hidden-label {
@@ -190,29 +188,27 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    min-height: 2.6rem;
-    padding: 0.5rem 1.1rem;
-    font-size: 0.9rem;
-    font-weight: 700;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    font-family: var(--font-heading);
+    font-size: var(--text-caption);
+    font-weight: 900;
     line-height: 1.2;
-    color: var(--c-forest-700);
-    background: var(--c-surface);
-    border: 1px solid var(--c-line-strong);
-    border-radius: var(--radius-pill);
+    color: var(--color-primary);
+    background: var(--color-bg);
+    border: var(--border-width) solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
     cursor: pointer;
-    transition:
-      background-color 0.2s var(--ease),
-      border-color 0.2s var(--ease),
-      color 0.2s var(--ease);
+    @include transition(color, background-color, border-color);
 
     &:hover:not(:disabled) {
-      background: var(--c-sage-100);
-      border-color: var(--c-sage-400);
+      background: var(--color-bg-subtle);
+      border-color: var(--color-primary);
     }
 
     &:disabled {
-      opacity: 0.55;
+      opacity: 0.5;
       cursor: not-allowed;
     }
   }
@@ -225,35 +221,37 @@
     align-self: flex-start;
 
     &--primary {
-      color: var(--c-cream);
-      background: var(--c-forest-700);
-      border-color: var(--c-forest-700);
+      color: var(--color-on-primary);
+      background: var(--color-primary);
+      border-color: var(--color-primary);
 
       &:hover:not(:disabled) {
-        color: var(--c-cream);
-        background: var(--c-forest-600);
+        color: var(--color-on-primary);
+        background: var(--color-primary-hover);
+        border-color: var(--color-primary-hover);
       }
     }
   }
 
   &__remove-btn {
     flex-shrink: 0;
-    color: var(--c-haw);
+    color: var(--color-danger);
   }
 
   &__btn {
-    min-height: 3rem;
-    padding-inline: 1.6rem;
+    min-height: var(--button-height);
+    padding-inline: var(--button-padding-x);
+    font-size: var(--button-font-size);
 
     &--primary {
-      color: var(--c-cream);
-      background: var(--c-forest-700);
-      border-color: var(--c-forest-700);
+      color: var(--color-on-primary);
+      background: var(--color-primary);
+      border-color: var(--color-primary);
 
       &:hover:not(:disabled) {
-        color: var(--c-cream);
-        background: var(--c-forest-600);
-        border-color: var(--c-forest-600);
+        color: var(--color-on-primary);
+        background: var(--color-primary-hover);
+        border-color: var(--color-primary-hover);
       }
     }
 
@@ -266,8 +264,8 @@
     width: 9rem;
     aspect-ratio: 1;
     object-fit: cover;
-    border: 1px solid var(--c-line);
-    border-radius: var(--radius-md);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-sm);
   }
 
   &__image-url {
@@ -280,13 +278,12 @@
     align-items: center;
     gap: 0.6rem;
     margin-block: 0.25rem 1rem;
-    font-weight: 600;
     cursor: pointer;
 
     input {
-      width: 1.15rem;
-      height: 1.15rem;
-      accent-color: var(--c-forest-600);
+      width: 1.25rem;
+      height: 1.25rem;
+      accent-color: var(--color-primary);
     }
   }
 
@@ -297,7 +294,7 @@
   }
 
   &__sections-title {
-    font-size: 1.2rem;
+    @include heading(var(--font-size-20), 1.25);
   }
 
   &__submit-row {
@@ -312,40 +309,43 @@
 .admin-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  padding: 0.35rem;
-  background: var(--c-paper-deep);
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius-pill);
+  gap: var(--space-1);
   align-self: flex-start;
+  padding: var(--space-1);
+  background: var(--color-bg-subtle);
+  border: var(--border-width) solid var(--color-border-brand);
+  border-radius: var(--radius-sm);
 
   &__tab {
-    min-height: 2.4rem;
-    padding: 0.4rem 1.1rem;
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: var(--c-ink-2);
+    min-height: 2.75rem;
+    padding: 0 var(--space-4);
+    font-family: var(--font-heading);
+    font-size: var(--text-caption);
+    font-weight: 900;
+    color: var(--color-fg-muted);
     background: transparent;
     border: 0;
-    border-radius: var(--radius-pill);
+    border-radius: 2px;
+    cursor: pointer;
+    @include transition(color, background-color);
 
     &:hover {
-      color: var(--c-forest-700);
+      color: var(--color-primary);
     }
 
     &.is-active {
-      color: var(--c-cream);
-      background: var(--c-forest-700);
+      color: var(--color-on-primary);
+      background: var(--color-primary);
     }
   }
 }
 
 // ---- annotation section editor ---------------------------------------------------------
 .admin-section-card {
-  padding: 1.25rem;
-  background: var(--c-paper);
-  border: 1px solid var(--c-line);
-  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  background: var(--color-bg-subtle);
+  border: var(--border-width) solid var(--color-border-brand);
+  border-radius: var(--radius-sm);
 
   &__head {
     display: flex;
@@ -356,9 +356,11 @@
   }
 
   &__index {
-    font-family: var(--font-display);
-    font-size: 1.4rem;
-    color: var(--c-amber-700);
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: var(--font-size-20);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-primary);
   }
 
   &__actions {
@@ -368,28 +370,27 @@
     button {
       display: grid;
       place-items: center;
-      min-width: 2.4rem;
-      height: 2.4rem;
-      padding: 0 0.6rem;
-      font-weight: 700;
-      color: var(--c-forest-700);
-      background: var(--c-surface);
-      border: 1px solid var(--c-line-strong);
+      min-width: 2.75rem;
+      height: 2.75rem;
+      padding: 0 var(--space-3);
+      color: var(--color-primary);
+      background: var(--color-bg);
+      border: var(--border-width) solid var(--color-border-strong);
       border-radius: var(--radius-sm);
+      cursor: pointer;
 
       &:hover:not(:disabled) {
-        background: var(--c-sage-100);
+        border-color: var(--color-primary);
       }
 
       &:disabled {
-        opacity: 0.4;
+        opacity: 0.5;
         cursor: not-allowed;
       }
 
       &.admin-form__remove-btn {
-        padding-inline: 0.9rem;
-        color: var(--c-haw);
-        border-radius: var(--radius-pill);
+        padding-inline: var(--space-4);
+        color: var(--color-danger);
       }
     }
   }
@@ -398,11 +399,11 @@
 .admin-table-editor {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  padding: 1rem;
-  background: var(--c-surface);
-  border: 1px dashed var(--c-line-strong);
-  border-radius: var(--radius-md);
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-bg);
+  border: var(--border-width) dashed var(--color-border-strong);
+  border-radius: var(--radius-sm);
 
   &__row {
     display: flex;
@@ -422,6 +423,5 @@
   display: grid;
   place-items: center;
   min-height: 50vh;
-  font-weight: 600;
-  color: var(--c-ink-3);
+  color: var(--color-fg-muted);
 }
