@@ -1,69 +1,43 @@
 @use '../abstracts' as *;
 
-// Product page (ProductView.jsx, ProductAnnotation.jsx)
-
-// ---- breadcrumb --------------------------------------------------------------------
-.breadcrumb {
-  padding-block: var(--space-2);
-
-  ol {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    margin: 0;
-    padding: 0;
-    font-size: var(--text-small);
-    list-style: none;
-  }
-
-  a {
-    @include tap-target;
-  }
-
-  li + li::before {
-    content: '/' / '';
-    margin-inline: var(--space-2);
-    color: var(--color-fg-muted);
-  }
-
-  [aria-current] {
-    color: var(--color-fg-muted);
-  }
-}
+// =============================================================================
+// Product page (ProductView.jsx, ProductAnnotation.jsx): on the graph paper,
+// the photo beside the name, characteristics, short description and where to
+// buy; then the leaflet on white; then the notice and the ratings.
+// =============================================================================
 
 // ---- summary ---------------------------------------------------------------------------
 .product-hero {
-  padding-bottom: var(--space-section);
+  padding-block: clamp(var(--space-12), 1.5rem + 4vw, var(--space-20)) var(--space-section);
 
   &__grid {
     display: grid;
+    gap: var(--space-12);
     align-items: start;
-    gap: var(--space-10) var(--grid-gap);
 
     @include up($bp-lg) {
-      grid-template-columns: 5fr 7fr;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(var(--space-12), 6vw, var(--space-20));
     }
   }
 
   &__media {
     display: grid;
-    place-items: center;
-    min-height: 22rem;
-    padding: var(--space-10) var(--space-6);
-    background: var(--color-bg-subtle);
-    border-radius: var(--radius-sm);
+    justify-items: center;
 
-    &:has(> img) {
-      min-height: 0;
-      padding: 0;
-      background: none;
+    @include up($bp-lg) {
+      position: sticky;
+      top: calc(var(--nav-offset, var(--header-height)) + var(--space-12));
     }
 
-    > img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: var(--radius-sm);
+    .media-frame {
+      width: min(100%, 28rem);
+      aspect-ratio: 528 / 730;
+    }
+
+    // the typeset label, for a product without a photo
+    .product-label {
+      @include hard-shadow(var(--offset-lg), var(--radius-sm));
     }
   }
 
@@ -71,235 +45,253 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--space-4);
-  }
+    min-width: 0;
 
-  &__meta {
-    font-size: var(--text-small);
-    color: var(--color-fg-muted);
-  }
-
-  &__latin {
-    margin-top: calc(var(--space-2) * -1);
-    font-size: var(--text-small);
-    letter-spacing: 0.16em;
-    color: var(--color-primary);
-  }
-
-  &__lead {
-    max-width: 34em;
-    margin-top: var(--space-2);
-    font-size: var(--text-lead);
-    line-height: 1.6;
-  }
-
-  &__composition {
-    display: grid;
-    gap: var(--space-2);
-  }
-
-  &__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    margin-top: var(--space-4);
-  }
-}
-
-// ---- characteristics and where to buy ---------------------------------------------------
-.product-details {
-  &__grid {
-    display: grid;
-    gap: var(--space-block) var(--grid-gap);
-
-    @include up($bp-lg) {
-      grid-template-columns: 7fr 5fr;
-      align-items: start;
+    .gold-bar {
+      margin-block: var(--space-4) var(--space-6);
     }
   }
 
-  h2 {
-    margin-bottom: var(--space-6);
+  &__label {
+    margin: var(--space-10) 0 var(--space-4);
+  }
+
+  &__desc {
+    max-width: 40em;
+    color: var(--color-fg);
+  }
+
+  &__more {
+    margin-top: var(--space-8);
   }
 }
 
-.pharmacy-list {
+// characteristics: a white table with striped rows; the status row is set in
+// the caps face
+.spec-table {
+  width: 100%;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  background: var(--color-bg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+
+  tr:nth-child(even) {
+    background: var(--color-bg-ground);
+  }
+
+  th,
+  td {
+    padding: var(--space-3) var(--space-4);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    width: 40%;
+    font-weight: 400;
+    color: var(--color-fg-muted);
+    border-right: var(--border-width) solid var(--color-border);
+  }
+
+  td {
+    color: var(--color-heading);
+    overflow-wrap: anywhere;
+  }
+
+  .is-key th,
+  .is-key td {
+    font-weight: 700;
+    color: var(--color-heading);
+  }
+
+  a {
+    font-family: var(--font-body);
+    font-weight: 400;
+  }
+
+  // phones: label above value
+  @include down($bp-sm) {
+    tr {
+      display: grid;
+      padding: var(--space-3) var(--space-4);
+    }
+
+    th,
+    td {
+      width: auto;
+      padding: 0;
+      border: 0;
+    }
+
+    th {
+      font-size: var(--font-size-13);
+    }
+  }
+}
+
+// pharmacies: white tiles, logo over name
+.pharmacies {
   display: grid;
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  width: 100%;
 
   @include up($bp-sm) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 .pharmacy {
-  display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: var(--space-3);
-  min-height: 4.5rem;
-  padding: var(--space-3) var(--space-4);
-  color: var(--color-fg);
+  height: 100%;
+  min-height: 7rem;
+  padding: var(--space-5) var(--space-3);
+  color: var(--color-heading);
+  text-align: center;
   text-decoration: none;
-  background: var(--color-bg);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-sm);
-  @include transition(border-color);
+  background: var(--card-bg);
+  border: var(--border-width) solid var(--card-border);
+  @include hard-shadow(var(--offset-sm), var(--radius-sm));
+  @include lift(var(--offset-sm), var(--radius-sm));
 
   &:hover {
-    color: var(--color-fg);
-    border-color: var(--color-primary);
+    color: var(--color-heading);
   }
 
   &__logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
     width: 3rem;
     height: 3rem;
 
     img {
-      width: auto;
-      height: auto;
-      max-width: 3rem;
-      max-height: 2.75rem;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
     }
   }
 
   &__name {
-    font-family: var(--font-heading);
-    font-weight: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
     font-size: var(--text-small);
-    overflow-wrap: anywhere;
-  }
 
-  &__arrow {
-    font-size: 0.875rem;
-    color: var(--color-fg-muted);
+    .bi {
+      font-size: 0.75em;
+      color: var(--color-brand);
+    }
   }
 }
 
-.office-card {
+// office (Diabetol-1 is sold at the office): a pin card that opens the map
+.office {
   display: grid;
-  justify-items: start;
-  gap: var(--space-2);
-  padding: var(--card-padding);
-  color: var(--color-fg);
-  text-decoration: none;
-  background: var(--color-bg);
-  border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-sm);
-  @include transition(border-color);
+  gap: var(--space-3);
+  width: 100%;
 
-  &:hover {
-    color: var(--color-fg);
-    border-color: var(--color-primary);
+  &__card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: 4.5rem;
+    padding: var(--space-3) var(--space-5) var(--space-3) var(--space-3);
+    color: var(--color-heading);
+    text-decoration: none;
+    background: var(--card-bg);
+    border: var(--border-width) solid var(--card-border);
+    @include hard-shadow(var(--offset-md));
+    @include lift(var(--offset-md));
+
+    &:hover {
+      color: var(--color-heading);
+    }
   }
 
-  &__label {
-    @include label(var(--text-caption));
-    color: var(--color-fg-muted);
-  }
-
-  &__address {
-    font-size: var(--text-lead);
+  &__pin {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 1.2rem;
+    color: var(--color-fg-brand);
+    background: var(--color-green-a10);
+    border-radius: 50%;
   }
 
   &__cta {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    margin-top: var(--space-2);
-    @include label(var(--text-small));
-    color: var(--color-link);
+    @include label(var(--text-caption));
+    margin-right: auto;
+  }
+
+  &__arrow {
+    color: var(--color-brand);
+  }
+
+  &__address {
+    font-size: var(--text-small);
+    color: var(--color-fg-muted);
   }
 }
 
 // ---- leaflet ------------------------------------------------------------------------------
 .product-annotation {
-  &__layout {
-    display: grid;
-    gap: var(--space-block) var(--grid-gap);
-
-    @include up($bp-lg) {
-      grid-template-columns: 3fr 9fr;
-      align-items: start;
-    }
-  }
-
-  &__toc {
-    @include side-toc;
-
-    ol {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-  }
-
-  &__toc-label {
-    margin-bottom: var(--space-3);
-    @include label;
-    color: var(--color-fg-muted);
-  }
-
-  &__sheet {
-    min-width: 0;
-    max-width: 48rem;
-  }
+  background: var(--color-bg);
 
   &__header {
     display: grid;
-    gap: var(--space-3);
-    padding-bottom: var(--space-8);
-    border-bottom: var(--border-width-strong) solid var(--color-rule);
+    justify-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-block);
+    text-align: center;
   }
 
-  &__category {
-    @include label;
+  &__intro {
+    display: grid;
+    gap: var(--space-2);
+    padding-bottom: var(--space-6);
+  }
+
+  &__category,
+  &__form {
+    font-size: var(--text-small);
     color: var(--color-fg-muted);
   }
 
   &__name {
     font-family: var(--font-heading);
+    font-size: var(--font-size-18);
     font-weight: 900;
-    font-size: var(--text-h3);
-    line-height: 1.2;
-    color: var(--color-primary);
-  }
-
-  &__form {
-    color: var(--color-fg-muted);
+    color: var(--color-heading);
   }
 
   &__lead {
-    font-size: var(--text-lead);
+    color: var(--color-heading);
   }
 
   &__section {
-    padding-block: var(--space-8);
-    border-bottom: var(--border-width) solid var(--color-border);
+    display: grid;
+    gap: var(--space-3);
+    padding-block: var(--space-6);
+    border-top: var(--border-width) solid var(--color-border);
   }
 
   &__section-title {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-3);
-    margin-bottom: var(--space-4);
-    @include heading(var(--font-size-20), 1.25);
-  }
-
-  &__num {
-    flex: none;
-    min-width: 1.75em;
-    color: var(--color-primary);
+    margin: 0;
   }
 
   &__section-text {
-    max-width: 65ch;
+    max-width: 68ch;
   }
 
   &__link {
@@ -307,7 +299,7 @@
   }
 
   &__table-wrap {
-    margin-top: var(--space-4);
+    margin-top: var(--space-2);
     overflow-x: auto;
   }
 
@@ -318,10 +310,11 @@
 
     th {
       padding: var(--space-3);
-      @include label(var(--text-caption));
+      @include label(var(--text-label));
       text-align: left;
       vertical-align: bottom;
-      border-bottom: var(--border-width-strong) solid var(--color-rule);
+      color: var(--color-heading);
+      border-bottom: var(--border-width-strong) solid var(--color-brand);
     }
 
     td {
@@ -341,6 +334,6 @@
 }
 
 // ---- ratings -------------------------------------------------------------------------------
-.product-ratings__title {
-  margin-bottom: var(--space-block);
+.product-ratings {
+  padding-top: 0;
 }

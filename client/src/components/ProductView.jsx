@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import ProductAnnotation from './ProductAnnotation';
 import ProductLabel from './ProductLabel';
@@ -13,8 +12,9 @@ import useProductRatingSummary from '../hooks/useProductRatingSummary';
 import { SPEC_ROWS, getPurchase, localized, resolveLang } from '../data/products';
 
 // Full product page, shared by the static product routes and products that
-// come from the API: photo (or typeset label) and summary, characteristics,
-// where to buy, the leaflet, the disclaimer and customer ratings.
+// come from the API, laid out as on the first website: the photo (or the
+// label set in type) beside the name, rating, characteristics, short
+// description and where to buy; then the leaflet, the notice and ratings.
 function ProductView({ product }) {
   const { t, i18n } = useTranslation();
   const lang = resolveLang(i18n.language);
@@ -24,17 +24,18 @@ function ProductView({ product }) {
     product?.title?.[lang] ? `${product.title[lang]} — ${t('seo.productSingle')}` : undefined
   );
   useMetaDescription(product?.shortDescription?.[lang]);
+
   const [ratingSummary, refreshRatingSummary] = useProductRatingSummary(handle);
   useProductSchema(product, lang, ratingSummary);
 
-  if (!product) return null;
+  if (!product) {
+    return null;
+  }
 
   const { brandName, characteristics = {}, fullAnnotation = {}, images = [] } = product;
   const title = localized(product.title, lang);
   const description = localized(product.shortDescription, lang);
   const brand = brandName?.[lang] || {};
-  const ingredients = characteristics.activeSubstance?.[lang] || [];
-  const volume = localized(characteristics.dosage, lang);
   const image = images[0];
   const purchase = getPurchase(handle);
   const buyHere = t('productSingle.buyHere').replace(/[:：]\s*$/, '');
@@ -79,24 +80,11 @@ function ProductView({ product }) {
 
   return (
     <article className="product-page">
-      {/* ---- summary ------------------------------------------------------- */}
-      <header className="product-hero">
-        <div className="container">
-          <nav
-            className="breadcrumb"
-            aria-label={t('nav.breadcrumb')}
-          >
-            <ol>
-              <li>
-                <Link to="/products">{t('nav.products')}</Link>
-              </li>
-              <li aria-current="page">{title}</li>
-            </ol>
-          </nav>
-
-          <div className="product-hero__grid">
-            <div className="product-hero__media">
-              {image ? (
+      <section className="product-hero is-ground">
+        <div className="product-hero__grid container">
+          <div className="product-hero__media">
+            {image ? (
+              <div className="media-frame">
                 <img
                   src={image}
                   alt={title}
@@ -104,94 +92,63 @@ function ProductView({ product }) {
                   height="730"
                   fetchPriority="high"
                 />
-              ) : (
-                <ProductLabel
-                  product={product}
-                  decorative
-                />
-              )}
-            </div>
-
-            <div className="product-hero__info">
-              {(annotation?.form || volume) && (
-                <ul className="inline-list product-hero__meta">
-                  {annotation?.form && <li>{annotation.form}</li>}
-                  {volume && <li className="tabular">{volume}</li>}
-                </ul>
-              )}
-              <h1 className="product-hero__title title-xl">{title}</h1>
-              {brand.secondary && (
-                <p
-                  className="product-hero__latin"
-                  lang="en"
-                >
-                  {brand.secondary}
-                </p>
-              )}
-
-              <RatingBadge
-                summary={ratingSummary}
-                href="#ratings"
-                variant="product"
-              />
-
-              {description && <p className="product-hero__lead">{description}</p>}
-
-              {ingredients.length > 0 && (
-                <div className="product-hero__composition">
-                  <p className="label">{t('productCard.composition')}</p>
-                  <ul className="inline-list">
-                    {ingredients.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              <div className="product-hero__actions">
-                <a
-                  className="btn btn--primary"
-                  href="#buy"
-                >
-                  {buyHere}
-                </a>
-                {annotationData && (
-                  <a
-                    className="btn btn--secondary"
-                    href="#full-anotation"
-                  >
-                    {t('productSingle.fullAnnotation')}
-                  </a>
-                )}
               </div>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      {/* ---- characteristics + where to buy --------------------------------- */}
-      <section className="section product-details is-subtle">
-        <div className="product-details__grid container">
-          <div className="product-specs">
-            <h2 className="title-md">{t('productSingle.characteristics')}</h2>
-            <dl className="spec-list">
-              {specs.map(({ key, label, value }) => (
-                <div key={key}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
+            ) : (
+              <ProductLabel
+                product={product}
+                decorative
+              />
+            )}
           </div>
 
-          <div
-            className="product-buy"
-            id="buy"
-          >
-            <h2 className="title-md">{buyHere}</h2>
+          <div className="product-hero__info">
+            <h1 className="product-hero__title title-xl">{title}</h1>
+            <span
+              className="gold-bar"
+              aria-hidden="true"
+            />
+            <RatingBadge
+              summary={ratingSummary}
+              href="#ratings"
+              variant="product"
+            />
 
+            {specs.length > 0 && (
+              <>
+                <h2 className="eyebrow product-hero__label">
+                  {t('productSingle.characteristics')}
+                </h2>
+                <table className="spec-table">
+                  <tbody>
+                    {specs.map(({ key, label, value }) => (
+                      <tr
+                        key={key}
+                        className={key === 'status' ? 'is-key' : undefined}
+                      >
+                        <th scope="row">{label}</th>
+                        <td>{value}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </>
+            )}
+
+            {description && (
+              <>
+                <h2 className="eyebrow product-hero__label">{t('productSingle.shortDesc')}</h2>
+                <p className="product-hero__desc">{description}</p>
+              </>
+            )}
+
+            <h2
+              className="eyebrow product-hero__label"
+              id="buy"
+            >
+              {buyHere}
+            </h2>
             {purchase.type === 'pharmacies' ? (
-              <ul className="pharmacy-list">
+              <ul className="pharmacies">
                 {purchase.pharmacies.map(({ id, name, logo, url }) => (
                   <li key={id}>
                     <a
@@ -207,33 +164,55 @@ function ProductView({ product }) {
                           loading="lazy"
                         />
                       </span>
-                      <span className="pharmacy__name">{name}</span>
-                      <i
-                        className="bi bi-box-arrow-up-right pharmacy__arrow"
-                        aria-hidden="true"
-                      />
+                      <span className="pharmacy__name">
+                        {name}
+                        <i
+                          className="bi bi-arrow-up-right"
+                          aria-hidden="true"
+                        />
+                      </span>
                       <span className="sr-only">{t('productSingle.opensInNewTab')}</span>
                     </a>
                   </li>
                 ))}
               </ul>
             ) : (
-              <a
-                className="office-card"
-                href={purchase.office.mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span className="office-card__label">{t('info.officeLabel')}</span>
-                <span className="office-card__address">{t(purchase.office.addressKey)}</span>
-                <span className="office-card__cta">
-                  {t('productSingle.viewOnMap')}
+              <div className="office">
+                <a
+                  className="office__card"
+                  href={purchase.office.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span
+                    className="office__pin"
+                    aria-hidden="true"
+                  >
+                    <i className="bi bi-geo-alt-fill" />
+                  </span>
+                  <span className="office__cta">{t('productSingle.viewOnMap')}</span>
                   <i
-                    className="bi bi-box-arrow-up-right"
+                    className="bi bi-arrow-up-right office__arrow"
                     aria-hidden="true"
                   />
-                </span>
-                <span className="sr-only">{t('productSingle.opensInNewTab')}</span>
+                  <span className="sr-only">
+                    {t(purchase.office.addressKey)} {t('productSingle.opensInNewTab')}
+                  </span>
+                </a>
+                <p className="office__address">{t(purchase.office.addressKey)}</p>
+              </div>
+            )}
+
+            {annotationData && (
+              <a
+                className="link-arrow product-hero__more"
+                href="#full-anotation"
+              >
+                {t('productSingle.fullAnnotation')}
+                <i
+                  className="bi bi-arrow-right"
+                  aria-hidden="true"
+                />
               </a>
             )}
           </div>
@@ -242,28 +221,36 @@ function ProductView({ product }) {
 
       {annotationData && <ProductAnnotation data={annotationData} />}
 
-      <Disclaimer />
+      {/* the notice and the ratings share one sheet of graph paper */}
+      <div className="is-ground">
+        <Disclaimer ground={false} />
 
-      {/* ---- ratings --------------------------------------------------------- */}
-      <section
-        className="section product-ratings"
-        id="ratings"
-        aria-labelledby="product-ratings-title"
-      >
-        <div className="container">
-          <h2
-            id="product-ratings-title"
-            className="title-lg product-ratings__title"
-          >
-            {t('ratings.productSectionTitle')}
-          </h2>
-          <RatingsPanel
-            productHandle={handle}
-            summary={ratingSummary}
-            onCreated={refreshRatingSummary}
-          />
-        </div>
-      </section>
+        <section
+          className="section product-ratings"
+          id="ratings"
+          aria-labelledby="product-ratings-title"
+        >
+          <div className="container">
+            <div className="section-head">
+              <h2
+                id="product-ratings-title"
+                className="title-lg"
+              >
+                {t('ratings.productSectionTitle')}
+              </h2>
+              <span
+                className="gold-bar"
+                aria-hidden="true"
+              />
+            </div>
+            <RatingsPanel
+              productHandle={handle}
+              summary={ratingSummary}
+              onCreated={refreshRatingSummary}
+            />
+          </div>
+        </section>
+      </div>
     </article>
   );
 }

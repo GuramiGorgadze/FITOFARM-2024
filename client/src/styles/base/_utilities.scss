@@ -15,11 +15,6 @@
 
 .section {
   padding-block: var(--space-section);
-
-  // two plain white sections in a row share one hairline instead of a gap
-  &--ruled {
-    border-top: var(--border-width) solid var(--color-border);
-  }
 }
 
 .sr-only {
@@ -33,11 +28,11 @@
   left: var(--space-2);
   z-index: 100;
   padding: var(--space-3) var(--space-5);
-  @include label(var(--text-small));
+  @include label(var(--text-caption));
   color: var(--color-on-primary);
   text-decoration: none;
   background: var(--color-primary);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-full);
   transform: translateY(calc(-100% - var(--space-4)));
 
   &:focus-visible {
@@ -46,14 +41,6 @@
 }
 
 // ---- type ---------------------------------------------------------------------
-.title-display {
-  @include heading(var(--text-display), var(--leading-display));
-
-  &:lang(ka) {
-    line-height: var(--leading-heading);
-  }
-}
-
 .title-xl {
   @include heading(var(--text-h1));
 }
@@ -63,12 +50,12 @@
 }
 
 .title-md {
-  @include heading(var(--text-h3), 1.2);
+  @include heading(var(--text-h3), 1.25);
 }
 
 .lead {
   font-size: var(--text-lead);
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--color-fg);
 }
 
@@ -76,137 +63,184 @@
   color: var(--color-fg-muted);
 }
 
-// small CAPS line above or beside a heading
+// small CAPS line
 .label {
   @include label;
   color: var(--color-fg-muted);
 }
 
-// title on the left, short text on the right (stacks on phones)
+// "—— LABEL" above a heading
+.eyebrow {
+  @include eyebrow;
+  margin-bottom: var(--space-4);
+
+  &--center {
+    justify-content: center;
+  }
+}
+
+// the gold bar under a title
+.gold-bar {
+  @include gold-bar;
+
+  &--center {
+    margin-inline: auto;
+  }
+}
+
+// a centred section title: eyebrow, heading, gold bar
 .section-head {
   display: grid;
-  gap: var(--space-4) var(--grid-gap);
+  justify-items: center;
+  gap: var(--space-4);
   margin-bottom: var(--space-block);
+  text-align: center;
 
-  @include up($bp-lg) {
-    grid-template-columns: 7fr 5fr;
-    align-items: end;
+  .eyebrow {
+    justify-content: center;
+    margin: 0;
   }
 
   p {
-    max-width: 34em;
-    color: var(--color-fg-muted);
-  }
-
-  &--single {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: var(--container-text);
+    max-width: 40em;
+    color: var(--color-fg);
   }
 }
 
 // ---- buttons --------------------------------------------------------------------
-// Primary: one per view. Secondary: the alternative. Inverse: on dark bands.
+// A green pill on a hard shadow. On hover it rises and the shadow turns deep
+// green; pressed, it sinks into the shadow.
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-3);
   min-height: var(--button-height);
   padding: var(--space-2) var(--button-padding-x);
-  font-family: var(--font-heading);
-  font-size: var(--button-font-size);
-  font-weight: 900;
-  line-height: 1.2;
+  @include label(var(--button-font-size));
   text-align: center;
   text-decoration: none;
-  color: var(--button-primary-fg);
-  background: var(--button-primary-bg);
-  border: var(--border-width-strong) solid var(--button-primary-bg);
-  border-radius: var(--button-radius);
+  color: var(--button-fg);
+  background: var(--button-bg);
+  border: var(--border-width-strong) solid var(--button-bg);
+  border-radius: var(--radius-full);
+  box-shadow: var(--offset-sm) var(--offset-sm) 0 var(--button-shadow);
   cursor: pointer;
   touch-action: manipulation;
-  @include transition(color, background-color, border-color);
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
 
   &:hover {
-    color: var(--button-primary-fg);
+    color: var(--button-fg);
   }
 
-  &:hover:not(:disabled) {
-    background: var(--button-primary-bg-hover);
-    border-color: var(--button-primary-bg-hover);
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      transform: translate(-2px, -2px);
+      box-shadow: calc(var(--offset-sm) + 2px) calc(var(--offset-sm) + 2px) 0
+        var(--button-shadow-hover);
+
+      .bi-arrow-right {
+        transform: translateX(3px);
+      }
+    }
+  }
+
+  &:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: calc(var(--offset-sm) - 2px) calc(var(--offset-sm) - 2px) 0 var(--button-shadow);
   }
 
   &:disabled,
   &[aria-disabled='true'] {
-    opacity: 0.5;
+    opacity: 0.55;
     cursor: not-allowed;
   }
 
   .bi {
-    font-size: 1.1em;
+    font-size: 1.15em;
     line-height: 1;
+    transition: transform var(--duration-base) var(--ease-out);
   }
 
-  &--secondary {
-    color: var(--button-secondary-fg);
-    background: transparent;
-    border-color: var(--button-secondary-border);
+  // white pill with a green outline ("show more")
+  &--outline {
+    color: var(--button-outline-fg);
+    background: var(--button-outline-bg);
+    border-color: currentColor;
 
     &:hover {
-      color: var(--button-secondary-fg);
-    }
-
-    &:hover:not(:disabled) {
-      background: var(--button-secondary-bg-hover);
-      border-color: var(--button-secondary-border);
-    }
-  }
-
-  &--inverse {
-    color: var(--button-inverse-fg);
-    background: var(--button-inverse-bg);
-    border-color: var(--button-inverse-bg);
-
-    &:hover {
-      color: var(--button-inverse-fg);
-    }
-
-    &:hover:not(:disabled) {
-      background: var(--button-inverse-bg-hover);
-      border-color: var(--button-inverse-bg-hover);
+      color: var(--button-outline-fg);
     }
   }
 
   &--sm {
     min-height: var(--button-height-sm);
-    padding-inline: var(--space-4);
-    font-size: var(--text-caption);
+    padding-inline: var(--space-5);
+    font-size: var(--font-size-12);
   }
 
   &--block {
     width: 100%;
   }
+
+  @include reduced-motion {
+    &:hover:not(:disabled),
+    &:active:not(:disabled) {
+      transform: none;
+    }
+  }
 }
 
-// text link with an arrow
+// green text link with an arrow ("see all reviews", "full leaflet")
 .link-arrow {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
   min-height: var(--tap-target);
-  @include label(var(--text-small));
+  font-size: var(--text-small);
   color: var(--color-link);
   text-decoration: underline;
-  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.3em;
 
+  .bi {
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
   &:hover {
-    text-decoration-color: currentColor;
+    color: var(--color-link-hover);
+
+    .bi-arrow-right {
+      transform: translateX(3px);
+    }
+  }
+}
+
+// ---- media ----------------------------------------------------------------------
+// A photo or map with the asymmetric corners on a hard shadow
+.media-frame {
+  position: relative;
+  @include hard-shadow(var(--offset-lg));
+  @include lift(var(--offset-lg));
+
+  > img,
+  > iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+    border-radius: inherit;
   }
 }
 
 // ---- lists ----------------------------------------------------------------------
-// square bullets in the brand green (the packaging uses the same mark)
+// round bullets in the logo green
 .bullet-list {
   display: flex;
   flex-direction: column;
@@ -222,11 +256,12 @@
     &::before {
       content: '';
       position: absolute;
-      left: 0;
+      left: var(--space-1);
       top: 0.62em;
-      width: 0.45rem;
-      height: 0.45rem;
-      background: var(--color-marker);
+      width: 0.4rem;
+      height: 0.4rem;
+      border-radius: 50%;
+      background: var(--color-brand);
     }
   }
 }
@@ -244,36 +279,6 @@
     content: '·' / '';
     margin-left: var(--space-2);
     color: var(--color-fg-muted);
-  }
-}
-
-// term / value rows with hairlines (product facts, contact details)
-.spec-list {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  margin: 0;
-  border-top: var(--border-width) solid var(--color-border);
-
-  > div {
-    display: grid;
-    gap: var(--space-1) var(--space-6);
-    padding-block: var(--space-3);
-    border-bottom: var(--border-width) solid var(--color-border);
-
-    @include up($bp-sm) {
-      grid-template-columns: minmax(8rem, 2fr) 3fr;
-    }
-  }
-
-  dt {
-    font-size: var(--text-small);
-    color: var(--color-fg-muted);
-  }
-
-  dd {
-    margin: 0;
-    font-size: var(--text-small);
-    line-height: 1.5;
   }
 }
 

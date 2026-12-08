@@ -1,28 +1,28 @@
 @use '../abstracts' as *;
 
-// Title band of the inner pages (PageHero.jsx), on the brand mint.
-.page-hero {
-  &__inner {
-    display: grid;
-    // a long word wraps instead of widening the column
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: start;
-    gap: var(--space-4);
-    padding-block: clamp(var(--space-10), 1.5rem + 4vw, var(--space-20));
+// Centred page title with the gold bar (see PageHero.jsx)
+.page-head {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  margin-bottom: var(--space-block);
+  text-align: center;
+
+  .eyebrow {
+    margin: 0;
   }
 
-  &__kicker {
-    font-size: var(--text-small);
-    color: var(--color-fg-brand);
+  &__title {
+    max-width: 22ch;
   }
 
-  &__lead {
+  > p {
     max-width: 40em;
-    margin-top: var(--space-2);
+    color: var(--color-fg);
   }
+}
 
-  .legal-updated {
-    font-size: var(--text-small);
-    color: var(--color-fg-muted);
-  }
+// an inner page on the graph paper: title, then the page's content
+.page {
+  padding-block: clamp(var(--space-12), 1.5rem + 4vw, var(--space-20)) var(--space-section);
 }

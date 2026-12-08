@@ -1,28 +1,53 @@
 @use '../abstracts' as *;
 
+// 404: the message on the left, a white "404" card on a hard shadow on the right.
 .notfound {
-  &__inner {
+  &__grid {
     display: grid;
-    justify-items: start;
-    gap: var(--space-5);
-  }
+    gap: var(--space-16) var(--grid-gap);
+    align-items: center;
+    min-height: 50vh;
 
-  &__code {
-    font-family: var(--font-heading);
-    font-weight: 900;
-    font-size: clamp(5rem, 3rem + 9vw, 10rem);
-    line-height: 0.9;
-    color: var(--color-primary);
+    @include up($bp-md) {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
   }
 
   &__text {
-    max-width: 34em;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+
+    .eyebrow,
+    .gold-bar {
+      margin: 0;
+    }
+
+    p:not(.eyebrow) {
+      max-width: 34em;
+    }
+
+    .btn {
+      margin-top: var(--space-3);
+    }
   }
 
-  &__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    margin-top: var(--space-3);
+  &__badge {
+    display: grid;
+    place-items: center;
+    justify-self: center;
+    width: min(100%, 22rem);
+    aspect-ratio: 5 / 4;
+    @include card(var(--offset-lg));
+    @include lift(var(--offset-lg));
+
+    span {
+      font-family: var(--font-heading);
+      font-size: clamp(5rem, 3rem + 7vw, 8rem);
+      font-weight: 900;
+      line-height: 1;
+      color: var(--color-heading);
+    }
   }
 }

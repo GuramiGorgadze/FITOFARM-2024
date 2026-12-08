@@ -1,373 +1,344 @@
-# FITOFARM-2024 Brand Guidelines v2.0
+# FITOFARM-2024 Brand Guidelines v3.0
 
-> Last updated: 2026-12-06
+> Last updated: 2026-12-08
 > Status: Active. Source of truth for the website (`client/src/styles/base/_tokens.scss` implements it).
 
 ## Quick Reference
 
 | Element | Value |
 |---------|-------|
-| Primary Color | #1A5E1E (Forest 700) |
-| Secondary Color | #CFE8D6 (Mint 200) |
-| Accent Color | #D9A441 (Gold 400) |
-| Primary Font | TBC Contractica (Regular + CAPS Black) |
-| Fallback Font | Onest (only for glyphs TBC Contractica lacks: Cyrillic, №, arrows) |
+| Brand green | #009444 (the logo green) |
+| Action green | #00803C (buttons, links, small green text) |
+| Deep green | #005226 (the contact band) |
+| Ground | #F0F9F4 graph paper, #CEE9D9 footer |
+| Accent | #FBBC05 (the gold bar under titles, stars) |
+| Fonts | TBC Contractica Regular + TBC Contractica CAPS Black |
 | Voice | Calm, Precise, Caring, Georgian |
-| Style | Flat, typographic, pharmacy-clear |
+| Style | The first website's look, made with more care: graph paper, hard offset shadows, rounded pills |
 
 ---
 
 ## 0. Brand Essence
 
 FITOFARM-2024 is a Georgian pharmaceutical company that makes herbal dietary supplements
-(Fitosed, Diabetol-1) from plants, at its own production site in the Tkibuli highlands.
+(Fitosed, Diabetol-1) from plants, at its own production site in Tkibuli.
 
 - **Promise:** a natural path to peacefulness — "ბუნებრივი გზა სიმშვიდისკენ".
-- **Proof we lead with:** 100% plant-based composition, every ingredient printed on the label,
-  sold in the major Georgian pharmacy chains (Aversi, PSP, GPC, PharmaDepot), registered and
-  certified in Georgia, made in Tkibuli.
-- **The website should feel like the packaging:** a green box, a white label panel, heavy
-  Georgian capitals, the composition printed plainly. It is a pharmacy product, not a lifestyle
-  brand.
+- **Proof we lead with:** plant-based composition, every ingredient on the label, sold in the
+  major Georgian pharmacy chains (Aversi, PSP, GPC, PharmaDepot), made in Tkibuli.
+- **Where the look comes from:** the first website (2024). Its design idea was taken from
+  seo.ge: a pale graph-paper ground, white blocks with a hard dark shadow set off down-right,
+  rounded pill buttons, short green lines before small labels, a gold bar under centred titles,
+  a dark green band for the contact details and a mint footer with a dot grid. That site is the
+  reference for every page; seo.ge itself could not be opened while v3 was made.
+- **Structure is fixed:** each page keeps the sections of the first website, in the same order
+  (section 8). A redesign changes how they look, not what they are.
 
 ---
 
 ## 1. Color Palette
 
-All colors come from the original identity (logo, packaging, first website). Tints and shades
-marked *derived* exist only to meet contrast requirements.
+Every green is the logo's own hue (148°). The logo colours are sampled from `logo.webp`;
+darker shades of the same hue exist only where text needs more contrast.
 
-### Primary Colors
+### Logo colours
 
-| Name | Hex | RGB | Usage |
-|------|-----|-----|-------|
-| Forest 900 | #123F14 | rgb(18,63,20) | Dark panels, footer, headline color on mint, hover of primary |
-| Forest 700 | #1A5E1E | rgb(26,94,30) | Primary buttons, links, active navigation, key numbers |
-| Forest 600 | #2F7D33 | rgb(47,125,51) | Secondary green (large text, icons) |
-| Forest 500 | #2F8A4F | rgb(47,138,79) | Focus ring, non-text UI only (4.31:1 on white) |
+| Name | Hex | Usage |
+|------|-----|-------|
+| Green 600 (logo) | #009444 | Lines (eyebrow, nav underline, bullets), icons, the "-2024", large green text, focus ring |
+| Green 300 (logo leaf) | #84B887 | Lines and icons on the deep band only |
+| Red 500 (logo heart) | #ED1C24 | Inside the mark only, never in the interface |
 
-### Secondary Colors
+### Shades of the logo green
 
-| Name | Hex | RGB | Usage |
-|------|-----|-----|-------|
-| Mint 200 | #CFE8D6 | rgb(207,232,214) | Hero and feature bands (the original page background) |
-| Mint 50 | #EFF8F1 | rgb(239,248,241) | Quiet surfaces: image panels, notices, table headers |
-| Gold 400 | #D9A441 | rgb(217,164,65) | Accent on Forest 900 only: "-2024" in the wordmark, stars on dark |
-| Gold 600 *(derived)* | #A8781F | rgb(168,120,31) | Rating stars on light backgrounds (3.91:1, icons only) |
+| Name | Hex | Usage |
+|------|-----|-------|
+| Green 700 | #00803C | Buttons, links, small green text (eyebrows, the home lead) |
+| Green 800 | #006630 | Button hover, small green text on the Mint 200 footer |
+| Green 900 | #005226 | The contact band behind the addresses and phones |
 
-### Neutral Palette
+### Grounds
 
-| Name | Hex | RGB | Usage |
-|------|-----|-----|-------|
-| Background | #FFFFFF | rgb(255,255,255) | Page background, cards, label panels |
-| Ink | #17241A | rgb(23,36,26) | Headings and body text |
-| Ink Muted *(derived)* | #4A5C4F | rgb(74,92,79) | Captions, meta text, table labels |
-| Sage | #6B8F71 | rgb(107,143,113) | Form-field borders (3.63:1), dividers that must be visible |
-| Line | #E2EBE4 | rgb(226,235,228) | Hairlines between rows, card borders (decorative) |
+| Name | Hex | Usage |
+|------|-----|-------|
+| Mint 50 | #F0F9F4 | Graph-paper sections (`.is-ground`), fields |
+| Mint 100 | #DCEAE2 | The graph-paper lines (47px squares) |
+| Mint 200 | #CEE9D9 | The footer (`.is-mint`) |
+| Mint 400 | #A4CCB5 | The footer's dot grid (24px) |
+| White | #FFFFFF | Cards, the reviews section, the product leaflet |
 
-### Semantic Colors
+### Gold
 
-| State | Hex | Usage |
-|-------|-----|-------|
-| Success | #1A5E1E | Confirmations (reuses Forest 700) |
-| Caution | Mint 50 panel, Forest 700 icon, Ink text | The medical disclaimer (Gold 600 is never used for text: 3.91:1) |
-| Error | #C4161C | Field errors, failed submissions (derived from the logo red) |
-| Info | #1A5E1E | Informational notices |
+| Name | Hex | Usage |
+|------|-----|-------|
+| Gold 400 | #FBBC05 | The bar under titles, stars, the "-2024" and labels on the deep band |
+| Gold 700 | #A87800 | Large numerals on white (01, 02, 03), empty-star outlines in the rating input |
+
+### Neutrals
+
+| Name | Hex | Usage |
+|------|-----|-------|
+| Ink 900 | #131418 | Titles |
+| Ink 800 | #2D2F32 | The hard shadow block |
+| Ink 700 | #44474D | Running text |
+| Ink 500 | #64676C | Secondary text: dates, counts, captions |
+
+### The statutory notice
+
+The medical disclaimer keeps the first website's pale yellow slip: Cream 50 #FFFCE4 ground,
+Sand 300 #ECDAB2 border, Umber 800 #403C2E text, Amber 600 #C9922B icon (decorative; the
+text starts with the word "Warning").
+
+### Semantic
+
+| State | Value |
+|-------|-------|
+| Success | Green 700 |
+| Error | Red 700 #C4161C (from the heart red) |
+| Highlight (active menu row, contents entry) | Gold 400 at 16% |
 
 ### Proportion
 
-- ~65% white and Mint 50 (calm, clinical base)
-- ~30% greens and Mint 200 (identity: bands, buttons, headlines)
-- ≤5% gold (the "-2024", stars, one accent rule)
+- ~70% Mint 50 graph paper and white
+- ~25% greens: buttons, lines, the band, the footer
+- ≤5% gold: the bars under titles, stars, the "-2024" on the band
 
 ### Accessibility
 
 | Pair | Ratio | Level |
 |------|-------|-------|
-| Ink on White | 16.11:1 | AAA |
-| Ink on Mint 200 | 12.40:1 | AAA |
-| Ink Muted on White | 7.16:1 | AAA |
-| Ink Muted on Mint 200 | 5.51:1 | AA |
-| White on Forest 700 (buttons) | 7.88:1 | AAA |
-| Forest 700 on White (links) | 7.88:1 | AAA |
-| Forest 700 on Mint 200 | 6.07:1 | AA |
-| White / Mint 50 on Forest 900 | 12.02 / 11.09:1 | AAA |
-| Mint 200 on Forest 900 | 9.25:1 | AAA |
-| Gold 400 on Forest 900 | 5.35:1 | AA |
-| Error on White | 6.04:1 | AA |
-| Sage (field border) on White | 3.63:1 | UI 3:1 |
-| Gold 600 (stars) on White / Mint 50 / Mint 200 | 3.91 / 3.61 / 3.01:1 | UI 3:1 |
-| Forest 500 (focus ring) on White / Mint 200 | 4.31 / 3.32:1 | UI 3:1 |
-| Gold 400 (focus ring) on Forest 900 | 5.35:1 | UI 3:1 |
+| Ink 900 on White / Mint 200 | 18.41 / 14.27:1 | AAA |
+| Ink 700 (text) on White / Mint 50 / Mint 200 | 9.32 / 8.68 / 7.22:1 | AAA |
+| Ink 500 on White / Mint 50 | 5.68 / 5.29:1 | AA |
+| White on Green 700 (buttons), Green 700 on White (links) | 5.06:1 | AA |
+| Green 700 on Mint 50 | 4.71:1 | AA |
+| White on Green 800 (button hover) | 7.14:1 | AAA |
+| Green 800 on Mint 200 (footer) | 5.53:1 | AA |
+| White / Mint 200 on Green 900 (band) | 9.40 / 7.29:1 | AAA |
+| Gold 400 on Green 900 | 5.50:1 | AA |
+| Green 300 on Green 900 (lines, icons) | 4.11:1 | UI 3:1 |
+| Logo green on White / Mint 50 / Mint 200 | 3.95 / 3.68 / 3.06:1 | Large text and UI only |
+| Gold 700 on White / Mint 50 | 3.92 / 3.66:1 | Large text and UI only |
+| Umber 800 on Cream 50 (notice) | 10.66:1 | AAA |
+| Red 700 on White (errors) | 6.04:1 | AA |
 
-Never: Gold 400 on white (2.25:1), Forest 500 for text (4.31:1), Line as a field border (1.22:1).
+Never: the logo green for small text (use Green 700 or 800), Gold 400 for text on light grounds
+(1.71:1), the heart red anywhere outside the mark.
 
 ---
 
 ## 2. Typography
 
-### Font Stack
+### Font stack
 
 ```css
---font-heading: 'TBC Contractica Caps', 'Onest Variable', system-ui, sans-serif; /* 900 */
---font-body: 'TBC Contractica', 'Onest Variable', system-ui, sans-serif;         /* 400 */
+--font-family-caps: 'TBC Contractica Caps', 'Onest Variable', system-ui, sans-serif; /* 900 */
+--font-family-text: 'TBC Contractica', 'Onest Variable', system-ui, sans-serif;      /* 400 */
 ```
 
-- **TBC Contractica Regular (400)** — all running text, navigation, form fields, tables.
-- **TBC Contractica CAPS Black (900)** — headlines, buttons, labels, key numbers. It turns
-  Georgian into heavy capitals (the packaging face); Latin keeps upper and lower case.
-- **Onest (fallback)** — TBC Contractica has no Cyrillic. Onest comes second in both stacks,
-  so the browser uses it only for the glyphs TBC lacks (Russian text, №, arrows). Its files are
-  split by `unicode-range`, so a Georgian or English page downloads none of it unless it
-  contains one of those glyphs.
-- The family has two styles only. Hierarchy comes from size and the Regular/CAPS contrast;
-  synthetic bold and italic are switched off (`font-synthesis: none`).
-- Never apply `text-transform: uppercase` to Georgian: the browser converts it to Mtavruli code
-  points, which CAPS Black does not contain. Latin and Cyrillic labels may be uppercased.
-- Self-hosted (`client/public/fonts`, `@fontsource-variable/onest`); the two TBC files are
-  preloaded.
+- **CAPS Black** — page and section titles, the wordmark, product names, card titles, big
+  numerals (the score, 404, 01–03). It turns Georgian into heavy capitals.
+- **Regular** — everything else. As on the first website, small bold text (eyebrows, buttons,
+  footer titles, field labels, `strong`) is the Regular emboldened at weight 700
+  (`font-synthesis: weight`); italics are never faked.
+- **Onest** — TBC Contractica has no Cyrillic. Onest comes second in both stacks, so it only
+  fills the glyphs TBC lacks (Russian, №, arrows) and is split by `unicode-range`.
+- Never apply `text-transform: uppercase` to Georgian: the browser would switch to Mtavruli
+  code points the fonts lack. Latin and Cyrillic labels are uppercased with 0.06em tracking.
 
-### Type Scale
+### Type scale
 
-| Element | Size (Desktop) | Size (Mobile) | Font | Line Height |
-|---------|----------------|---------------|------|-------------|
-| Display (home H1) | 64px | 36px | CAPS Black | 1.05 |
-| H1 (page title) | 48px | 28px (26px at 320px) | CAPS Black | 1.1 |
-| H2 | 40px | 28px (26px at 320px) | CAPS Black | 1.1 |
-| H3 | 26px | 22px | CAPS Black | 1.2 |
-| H4 / Label | 14px | 14px | CAPS Black | 1.3 |
-| Lead | 20px | 18px | Regular | 1.6 |
-| Body | 17px | 17px | Regular | 1.65 (Georgian 1.7) |
-| Small | 15px | 15px | Regular | 1.5 |
-| Caption | 14px | 14px | Regular | 1.45 |
+| Role | Size | Font | Line height |
+|------|------|------|-------------|
+| H1 (page title) | 26px at 320px → 56px | CAPS Black | 1.1 |
+| Home name ("ფიტოფარმ-2024") | fitted to the column, 32–112px | CAPS Black | 1 |
+| H2 | 26 → 40px | CAPS Black | 1.1 |
+| H3, card titles | 18 → 22px | CAPS Black | 1.2 |
+| Lead | 18 → 24px | Regular | 1.45–1.55 |
+| Body | 17px | Regular | 1.65 |
+| Small | 15px | Regular | 1.5 |
+| Caption | 14px | Regular | 1.45 |
+| Label, eyebrow | 13px | Regular 700 | 1.35 |
+| Button | 15 → 16px | Regular 700 | 1 |
 
-- Body text measure: 60–70 characters (`max-width: 65ch`).
-- Long compound words in page titles get a soft hyphen in the locale files (`\u00AD`, as in
-  "Geschäfts\u00ADbedingungen"), so a phone breaks them at the right place. Headings also
-  carry `overflow-wrap: break-word` as a safety net.
-- Numbers that line up (phones, volumes, ratings, prices): `font-variant-numeric: tabular-nums`.
-- Latin/Cyrillic labels: uppercase, letter-spacing 0.06em. Georgian labels: no transform,
-  letter-spacing 0.02em.
+- Body text measure: about 65 characters.
+- Long compound words in page titles carry a soft hyphen in the locale files (`­`).
+- Numbers that line up (phones, volumes, ratings): `font-variant-numeric: tabular-nums`.
 
 ---
 
 ## 3. Logo Usage
 
-### Variants
+| Variant | Use |
+|---------|-----|
+| Mark (`client/src/assets/logo.webp`) | Header, footer, contact band (on a white tile), favicon, product label |
+| Mark + typeset wordmark | Header, footer, contact band |
 
-| Variant | File | Use Case |
-|---------|------|----------|
-| Mark | client/src/assets/logo.webp | Header, footer, favicon, product label |
-| Mark + wordmark | Mark + "ფიტოფარმ-2024" set in CAPS Black | Header, footer |
+The wordmark is typeset: the name in CAPS Black, "-2024" in the logo green on light grounds
+and in Gold 400 on the deep band. In the header the tagline under it is fitted to the name's
+width.
 
-The logo's own red (#E81820) and greens (#009040, #80B880) appear only inside the mark.
-
-The wordmark is typeset, not drawn: the name in CAPS Black, "-2024" in Forest 700 on light
-backgrounds and Gold 400 on Forest 900.
-
-### Clear Space
-
-Minimum clear space = one quarter of the mark's height on every side.
-
-### Minimum Size
-
-| Context | Minimum Width |
-|---------|---------------|
-| Digital - Mark + wordmark | 140px |
-| Digital - Mark | 24px |
-
-### Don'ts
-
-- Don't recolor the mark or place it on Mint 200 without its white tile
-- Don't rotate, skew, outline or add shadows to the mark
-- Don't put the mark on photographs
-- Don't rebuild the mark as an illustration or reuse its heart as decoration
+- Clear space: a quarter of the mark's height on every side. Minimum: 24px (mark), 140px
+  (mark + wordmark).
+- Don't recolour, rotate, outline or add shadows to the mark; on the deep band it sits on a
+  white tile; don't reuse the heart as decoration.
 
 ---
 
 ## 4. Voice & Tone
 
-### Brand Personality
-
-| Trait | Description |
-|-------|-------------|
-| **Calm** | We sell peace of mind; the copy never shouts |
-| **Precise** | Doses, volumes and composition are stated exactly |
-| **Caring** | Plain words for people who are unwell or worried |
-| **Georgian** | Proud of Tkibuli and Georgian nature, without folklore clichés |
-
-### Voice Chart
-
-| Trait | We Are | We Are Not |
+| Trait | We are | We are not |
 |-------|--------|------------|
 | Calm | Reassuring, unhurried | Sleepy, vague |
-| Precise | Factual, specific | Clinical jargon without explanation |
+| Precise | Factual: doses, volumes, composition | Jargon without explanation |
 | Caring | Warm, respectful | Sentimental, patronizing |
-| Georgian | Local, rooted | Touristic, kitsch |
+| Georgian | Proud of Tkibuli and Georgian nature | Touristic, kitsch |
 
-### Tone by Context
+| Context | Example |
+|---------|---------|
+| Product | "Drops for oral use. 25 ml." |
+| Marketing | "A natural path to peacefulness." |
+| Medical caution | "Consult a doctor before use." |
+| Errors | "Please enter a valid email address." |
+| Success | "Thank you for your rating!" |
 
-| Context | Tone | Example |
-|---------|------|---------|
-| Product | Factual first | "Drops for oral use. 25 ml." |
-| Marketing | Quiet confidence | "A natural path to peacefulness." |
-| Medical caution | Clear, responsible | "Consult a doctor before use." |
-| Error messages | Calm, solution-focused | "Please enter a valid email address." |
-| Success | Brief, warm | "Thank you for your rating!" |
-
-### Prohibited Terms
-
-| Avoid (and why) |
-|-----------------|
-| "Cure", "miracle", "guaranteed": supplements make no curative claims |
-| "Revolutionary", "best-in-class": overselling, unverifiable |
-| "Detox", "superfood": wellness clichés |
-| "100% safe": no medical product is |
+Avoid "cure", "miracle", "guaranteed", "revolutionary", "detox", "superfood", "100% safe".
 
 ---
 
-## 5. Imagery Guidelines
+## 5. Imagery
 
-### Photography Style
-
-- **Subjects:** the real products, the real production line, the real place (Tkibuli)
-- **Lighting:** natural daylight
-- **Color treatment:** none beyond correction; greens must stay true to the packaging
-- **Composition:** product centered with breathing room; shown in plain rectangles (4px radius)
-
-### Illustrations
-
-- None. No drawn bottles, botanical clip-art, mountains, seals or decorative waves.
-- A product without a photo is shown as a **label panel**: the packaging layout set in type
-  (Latin name, Georgian name in CAPS Black, composition, volumes, the mark).
-
-### Icons
-
-- Bootstrap Icons, outline style, 1em–1.25em, `currentColor`
-- Functional only (phone, mail, location, external link, arrows, menu); never decorative
-- Decorative icons get `aria-hidden="true"`; icon-only buttons get an accessible name
+- **Photographs:** the real products, the real pharmacy shelf, the real place. Portrait product
+  photos keep their 528:730 format; never crop the bottle.
+- In a product card the photo sits inset 16px with 12px corners; elsewhere a photo sits in a
+  frame with the hard shadow (`.media-frame`).
+- **No photo:** the product shows its **label panel** — the packaging set in type (green band,
+  Latin name, the name in CAPS Black sized to the panel's width, form, composition, volumes and
+  the mark). It fills the same portrait frame as a photo.
+- **Icons:** Bootstrap Icons, `currentColor`, functional only; decorative icons are
+  `aria-hidden`, icon-only buttons have an accessible name.
+- No drawn bottles, herb clip-art, mountains or waves. The one ornament is the faint sprig
+  pattern on the contact band.
 
 ---
 
-## 6. Design Components
+## 6. Visual Language
 
-Flat design: solid color planes, 1px hairlines, no shadows, no gradients, no textures.
+The motifs of the first website, each with one job:
+
+| Motif | Spec | Where |
+|-------|------|-------|
+| Graph paper | Mint 50 with 1px Mint 100 lines every 47px | Page grounds (`.is-ground`) |
+| Hard shadow | A flat Ink 800 block offset 5 / 8 / 10px down-right, no blur | Cards, photos, buttons, forms |
+| Lift | On hover a block rises 3px, its shadow grows by 3px and turns logo green, its corners swap | Cards, photos, tiles |
+| Leaf corners | 24px and 8px on opposite corners | Cards, frames, the score |
+| Pills | Full radius | Buttons, rating badges, the language switch, map links |
+| Eyebrow | A 30px × 3px logo-green line, then a 13px bold label in Green 700 | Above titles, footer column titles |
+| Gold bar | 72 × 5px, Gold 400, rounded | Under centred titles |
+| Call tab | A Green 700 tab hanging from the header's lower edge, right | Every page |
+| Contact band | Green 900 with a faint sprig pattern, addresses and phones, gold labels | Home |
+| Mint footer | Mint 200 with a 24px dot grid, five columns, gold bar over the credits | Every page |
+
+Soft shadows (`0 8px 24px` at 6%) are kept for small repeated items only: review cards, the
+rating pill, the score.
+
+---
+
+## 7. Components
 
 ### Buttons
 
-| Type | Background | Text | Border | Border Radius |
-|------|------------|------|--------|---------------|
-| Primary | #1A5E1E → hover #123F14 | #FFFFFF | none | 4px |
-| Secondary | Transparent → hover #EFF8F1 | #1A5E1E | 2px #1A5E1E | 4px |
-| On dark | #FFFFFF → hover #CFE8D6 | #123F14 | none | 4px |
-| Text link | none | #1A5E1E, underlined | none | — |
+| Type | Background | Text | Border | Shadow |
+|------|------------|------|--------|--------|
+| Primary | Green 700 → hover Green 800 | White | 2px, same as background | 5px Ink 800 → hover Green 800 |
+| Outline | White | Green 700 | 2px Green 700 | 5px Ink 800 |
 
-Buttons are 48px high (44px compact, in product cards), CAPS Black 15px (14px compact).
+Pill shaped, 48px high (44px small), label in Regular 700. Hover moves the button 2px up-left
+and nudges its arrow; press moves it 2px down-right.
 
-### Touch Targets
+### Touch targets
 
-Anything tapped on its own is at least 44px tall (`--tap-target`, `@include tap-target`):
-buttons, navigation, footer links, phone numbers, the contents list, the breadcrumb. Links
-inside a sentence are exempt; a card title is exempt because its "Read more" button goes to
-the same page.
+Anything tapped on its own is at least 44 × 44px: buttons, navigation, footer links, phone
+numbers, language options. Where a link must stay visually small (the call tab, one-line
+addresses on the band) an invisible `::after` extends its hit area. Links inside sentences are
+exempt.
 
 ### Fields
 
-48px high, white, 1px Sage border, 4px radius; focus: 3px Forest 500 outline; error: Error
-border plus a message under the field.
+Mint 50 fill, 1px Ink 16% border, 8px radius; hover: logo-green border; focus: white fill and a
+3px logo-green outline 3px out; error: Red 700 border and a message under the field.
 
-### Section Contexts
+### Cards
 
-A section takes one of three grounds by class. Each re-maps the semantic tokens, so the
-components inside need no variants of their own.
+- **Product card:** white, hairline, leaf corners, 8px hard shadow and lift; the portrait photo
+  or label panel inset at the top, then the name (the link, stretched over the card), volume,
+  rating and a "Read more" pill.
+- **Review card:** white, hairline, leaf corners, soft shadow; avatar initial, name, date, stars.
+- **Form card** (contact, rating, login): white, 10px hard shadow, lifts while in use.
+
+### Product details
+
+- **Spec table:** white, alternate rows on Mint 50, labels in Ink 500 with a dividing rule;
+  the status row in bold. On phones each label sits above its value.
+- **Pharmacy tiles:** white tiles with the chain's logo, 5px hard shadow and lift.
+- **Office card:** pin, "View on map", arrow; 8px hard shadow.
+
+### Contents list (terms, privacy)
+
+A white card with a 3px gold top edge, sticky from 1024px; the entry in view gets the gold
+highlight and a gold left mark.
+
+### Section contexts
 
 | Class | Ground | What changes |
 |-------|--------|--------------|
 | (none) | White | The default |
-| `.is-brand` | Mint 200 | Headings in Forest 900, hairlines darker |
-| `.is-subtle` | Mint 50 | Hairlines in Mint 200 |
-| `.is-inverse` | Forest 900 | Text Mint 50 / Mint 200, links white, stars and focus ring Gold 400 |
+| `.is-ground` | Graph paper | — |
+| `.is-mint` | Mint 200 + dots | Text in Ink 700, small green text in Green 800 |
+| `.is-inverse` | Green 900 | Text white / Mint 200, labels and focus ring Gold 400, lines Green 300 |
 
-### Label Panel
+### Spacing, radius, layout, motion
 
-The packaging face set in type (`ProductLabel.jsx`): white panel, a 14px Forest 700 band on
-top, the Latin name in spaced capitals, the Georgian name in CAPS Black (Forest 700), the
-form, "Composition" and its list, then the volumes and the mark. It stands in for a photo
-and, on the home page, shows every ingredient. A long list runs in two columns only when
-the panel itself is at least 25rem wide (a container query), so a German compound such as
-"Lebensmittelzusatzstoff" always fits.
-
-### Product Cards
-
-- **Row** (products page): photo or label panel beside the text, 5:7; on phones the photo is
-  a square above the text.
-- **Stacked** (home): label panel above the text; neighbouring cards share rows through CSS
-  subgrid, so their panels and texts line up.
-- Each card: form · volume, the name, a short description, the rating, then "Read more"
-  (primary) and "Where to buy" (secondary).
-
-### Facts Strip
-
-Three plain facts after the home hero (100% plant-based, 30 years, the number of pharmacy
-chains): the number in CAPS Black, Forest 700, its label in Ink Muted. Three across from
-768px; on phones each fact is one row, number left.
-
-### Contents List
-
-Beside long documents (terms, privacy, the product leaflet): a Mint 50 box on phones, a
-sticky column from 1024px. Each entry has a 2px left rule in Mint 200 that turns Forest 700
-for the section in view.
-
-### Spacing Scale
-
-| Token | Value | Usage |
-|-------|-------|-------|
-| 1 | 4px | Icon gaps |
-| 2 | 8px | Compact elements |
-| 3 | 12px | Field padding |
-| 4 | 16px | Standard spacing |
-| 6 | 24px | Grid gutter, card padding (mobile) |
-| 8 | 32px | Card padding |
-| 12 | 48px | Block spacing |
-| 16 | 64px | Section padding (mobile) |
-| 24 | 96px | Section padding (desktop) |
-
-### Border Radius
-
-| Element | Radius |
-|---------|--------|
-| Buttons, fields, cards, images, panels | 4px |
-| Scrollbar thumb | full |
-
-### Layout
-
-- 12-column grid, max width 1200px, 24px gutters (20px on phones)
-- Left-aligned text; headings sit on the grid, never centered stacks of eyebrow + title + lead
-- Sections are separated by background color bands or a 1px hairline, never by decorative shapes
-
-### Motion
-
-- Color, background and border transitions only: 150ms ease (state-and-variants spec)
-- No scroll reveals, parallax, rotating or floating elements
-- The one animation: the thin progress line on the loading screen
-- `prefers-reduced-motion`: transitions off, smooth scrolling off, the progress line shown full
-  and still
+- Spacing: a 4px base (4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96px).
+- Radius: 4px (small marks), 8px (fields, notice, label panel), 24px (the large leaf corner), full
+  (pills).
+- Layout: content up to 1200px, gutters 20px on phones growing to 56px; text is left-aligned,
+  section titles are centred under an eyebrow with the gold bar.
+- Motion: 150–250ms with an ease-out curve; underlines grow from the left; menus drop in;
+  the loader's two rings turn. `prefers-reduced-motion` keeps colour changes and drops all
+  movement.
 
 ---
 
-## 7. Visual Don'ts (lessons from v1)
+## 8. Page Structure
+
+Each page has the sections of the first website, in this order. Don't add sections.
+
+| Page | Sections |
+|------|----------|
+| Home | Hero (eyebrow, rating, name, gold bar, lead, text, button, photo) · Reviews · Contact band |
+| About | Title · Who we are + map · Our products + photo · Why us (three reasons) |
+| Contact | Call us (phones) and Write to us beside the form |
+| Products | Title · product cards · disclaimer |
+| Product | Photo + title, rating, characteristics, short description, where to buy · Full leaflet · Disclaimer · Ratings |
+| Ratings | Title and intro · score, form and reviews |
+| Terms, Privacy | Title, last updated · contents list beside the text |
+| 404, Login | Title with the gold bar and one action |
+
+---
+
+## 9. Don'ts
 
 | Avoid | Reason |
 |-------|--------|
-| Cream "paper" backgrounds, grain | Generic wellness look; not our palette |
-| Serif display fonts, italics | Our face is TBC Contractica |
-| Eyebrow labels with leaf icons above every heading | Template pattern, adds noise |
-| Arch-shaped image masks, rotating badges | Decoration that says nothing |
-| Mountain ridges, waves between sections | Ornament instead of structure |
-| Drawn product bottles and herb clip-art | Fake; we have the real packaging |
-| Soft shadows and hover lift on cards | Not flat; feels like a template |
-| Pill chips with icons for every ingredient | Clutter; list ingredients as text |
-| Fade-in on scroll for every block | Slows reading, adds nothing |
+| New sections, strips of facts, extra bands | The first website's structure is fixed |
+| Blurred, soft shadows on cards and photos | The hard offset block is the signature |
+| Greens that are not the logo's hue | The palette is the logo's |
+| CAPS Black for small labels and buttons | The first website set them in bold Regular; CAPS is for titles |
+| Uppercased Georgian | Turns into Mtavruli the fonts lack |
+| The heart red in the interface | It belongs to the mark |
+| Gradients, glass, grain, decorative waves | Not part of the identity |
+| Scroll-triggered fades | Slow reading, add nothing |
 
 ---
 
@@ -375,5 +346,6 @@ for the section in view.
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 3.0 | 2026-12-08 | Back to the first website's look and sections (graph paper, hard shadows, pills, eyebrows, gold bar, call tab, contact band, mint footer), made with more care; all greens from the logo; small labels in bold Regular |
 | 2.0 | 2026-12-06 | Flat redesign on the original identity: TBC Contractica, original greens, mint and gold |
 | 1.0 | 2024 | Original website identity |

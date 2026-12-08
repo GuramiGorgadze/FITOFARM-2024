@@ -39,15 +39,11 @@ const Products = () => {
   }, []);
 
   return (
-    <>
-      <PageHero
-        kicker={t('home.eyebrow')}
-        title={t('products.title')}
-        lead={t('home.text2')}
-      />
+    <div className="page products is-ground">
+      <div className="container">
+        <PageHero title={t('products.title')} />
 
-      <section className="section products-page">
-        <div className="product-list container">
+        <div className="product-grid">
           {products.map((product) => (
             <ProductCard
               key={product._id || product.handle}
@@ -57,10 +53,10 @@ const Products = () => {
             />
           ))}
         </div>
-      </section>
+      </div>
 
-      <Disclaimer />
-    </>
+      <Disclaimer ground={false} />
+    </div>
   );
 };
 

@@ -62,13 +62,15 @@ function Terms() {
   const [noAccountsBefore, noAccountsAfter] = noAccountsBody.split('%LINK%');
 
   return (
-    <div className="legal-page">
-      <PageHero
-        kicker={t('terms.eyebrow')}
-        title={t('terms.title')}
-      >
-        <p className="legal-updated">{t('terms.lastUpdated')}</p>
-      </PageHero>
+    <div className="page legal-page is-ground">
+      <div className="container">
+        <PageHero
+          kicker={t('terms.eyebrow')}
+          title={t('terms.title')}
+        >
+          <p className="legal-updated">{t('terms.lastUpdated')}</p>
+        </PageHero>
+      </div>
 
       <div className="legal-body container">
         <nav

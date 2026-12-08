@@ -11,7 +11,6 @@
     "menu": "Hauptmenü",
     "language": "Sprache",
     "backToTop": "Nach oben",
-    "breadcrumb": "Sie sind hier",
     "skipToContent": "Zum Inhalt springen"
   },
   "home": {
@@ -20,18 +19,7 @@
     "text1": "FITOFARM-2024 ist ein in Georgien gegründetes Pharmaunternehmen, das biologisch aktive Nahrungsergänzungsmittel herstellt.",
     "text2": "Die vom Unternehmen hergestellten Produkte bestehen aus natürlichen pflanzlichen Rohstoffen, die sichere und wirksame Heilmittel ergeben.",
     "button": "Unsere Produkte ansehen",
-    "fitoAlt": "Phyto-Produktfoto",
-    "eyebrow": "Pflanzliche Nahrungsergänzung aus Georgien",
-    "originEyebrow": "Tkibuli, Georgien",
-    "originTitle": "Hergestellt in den Bergen von Tkibuli",
-    "whereToBuy": "Wo kaufen",
-    "availableIn": "Erhältlich in Apotheken",
-    "compositionTitle": "Jede Zutat steht auf dem Etikett",
-    "facts": {
-      "natural": "pflanzliche Zusammensetzung",
-      "years": "Jahre ist Fitosed auf dem internationalen Markt gefragt",
-      "pharmacies": "Apothekenketten"
-    }
+    "fitoAlt": "Phyto-Produktfoto"
   },
   "about": {
     "title": "Über uns",
@@ -59,9 +47,7 @@
     "phone1": "+995 599 14 21 18",
     "phone2": "+995 598 16 47 45",
     "email": "info@fitofarm2024.ge",
-    "logoAlt": "FITOFARM-2024-Logo",
-    "officeLabel": "Büro",
-    "productionLabel": "Produktion"
+    "logoAlt": "FITOFARM-2024-Logo"
   },
   "disclaimer": "Warnhinweis: Diese Produkte sind Nahrungsergänzungsmittel und dienen nicht der Diagnose, Behandlung, Heilung oder Vorbeugung von Krankheiten. Konsultieren Sie vor der Anwendung einen Arzt.",
   "contact": {

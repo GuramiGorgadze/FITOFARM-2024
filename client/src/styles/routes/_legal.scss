@@ -1,13 +1,21 @@
 @use '../abstracts' as *;
 
-// Terms and privacy policy: contents on the left, the text in a reading column.
+// =============================================================================
+// Terms and privacy policy: centred title with the date, the contents on a
+// white card with a gold edge, and the text on a white sheet beside it.
+// =============================================================================
+
+.legal-updated {
+  font-size: var(--text-caption);
+  color: var(--color-fg-muted);
+}
+
 .legal-body {
   display: grid;
-  gap: var(--space-block) var(--grid-gap);
-  padding-block: var(--space-section);
+  gap: var(--space-8) var(--grid-gap);
 
   @include up($bp-lg) {
-    grid-template-columns: 3fr 8fr;
+    grid-template-columns: minmax(15rem, 3fr) minmax(0, 8fr);
     align-items: start;
   }
 }
@@ -16,26 +24,58 @@
   @include side-toc;
 
   .toc-label {
-    margin-bottom: var(--space-3);
+    margin: 0 var(--space-3) var(--space-2);
     @include label;
     color: var(--color-fg-muted);
   }
 }
 
 .legal-content {
-  max-width: var(--container-text);
+  min-width: 0;
+  padding: var(--card-padding);
+  background: var(--color-bg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-soft);
 
   > p:first-child {
     font-size: var(--text-lead);
+    line-height: 1.55;
+    color: var(--color-heading);
   }
 
   section {
-    padding-top: var(--space-10);
+    margin-top: var(--space-8);
+    padding-top: var(--space-8);
+    border-top: var(--border-width) solid var(--color-border);
   }
 
+  // CAPS heading led by the short green line, as on the first website
   h2 {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
     margin-bottom: var(--space-4);
-    @include heading(var(--text-h3), 1.2);
+    @include heading(var(--text-h3), 1.25);
+    // "Haftungsbeschränkung" is wider than a 320px phone's sheet
+    overflow-wrap: anywhere;
+    hyphens: auto;
+
+    &::before {
+      content: '';
+      flex: none;
+      width: 1.125rem;
+      height: 3px;
+      border-radius: var(--radius-full);
+      background: var(--color-brand);
+      // sits on the middle of the first line
+      transform: translateY(-0.32em);
+    }
+  }
+
+  p,
+  li {
+    max-width: 68ch;
   }
 
   p + p,
@@ -44,10 +84,14 @@
     margin-top: var(--space-4);
   }
 
+  // closing contact details on the graph paper
   .contact-card {
-    padding: var(--space-6);
-    background: var(--color-bg-subtle);
+    margin-top: var(--space-6);
+    padding: var(--space-5) var(--space-6);
+    border: var(--border-width) solid var(--color-border);
+    border-left: 3px solid var(--color-accent);
     border-radius: var(--radius-sm);
+    @include ground;
 
     p + p {
       margin-top: var(--space-1);

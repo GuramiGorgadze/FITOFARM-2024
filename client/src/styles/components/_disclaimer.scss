@@ -1,28 +1,29 @@
 @use '../abstracts' as *;
 
-// Statutory notice for dietary supplements (Disclaimer.jsx)
+// Statutory notice for dietary supplements (Disclaimer.jsx): a pale yellow slip
+// with an amber mark, as on the first website.
 .disclaimer {
-  &:last-child {
-    padding-bottom: var(--space-section);
-  }
+  padding-block: var(--space-block);
 
   &__box {
     display: flex;
     align-items: flex-start;
     gap: var(--space-3);
-    margin: 0;
+    max-width: var(--container-text);
+    margin: 0 auto;
     padding: var(--space-5) var(--space-6);
     font-size: var(--text-small);
-    line-height: 1.55;
-    background: var(--color-bg-subtle);
-    border: var(--border-width) solid var(--color-border-brand);
+    line-height: 1.6;
+    color: var(--color-notice-fg);
+    background: var(--color-notice-bg);
+    border: var(--border-width) solid var(--color-notice-border);
     border-radius: var(--radius-sm);
   }
 
   &__icon {
     flex: none;
-    font-size: 1.25rem;
-    line-height: 1.2;
-    color: var(--color-primary);
+    font-size: 1.15rem;
+    line-height: 1.35;
+    color: var(--color-notice-icon);
   }
 }

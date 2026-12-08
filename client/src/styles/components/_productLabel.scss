@@ -20,11 +20,17 @@
   }
 
   &__band {
+    flex: none;
     height: 0.875rem;
     background: var(--label-panel-band);
   }
 
+  // a column, so that where the label fills a frame (product cards) the
+  // volume and logo sit at the bottom edge like on the box
   &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
     padding: var(--space-5) var(--space-6) var(--space-4);
   }
 
@@ -39,11 +45,13 @@
     margin: var(--space-1) 0 0;
     font-family: var(--font-heading);
     font-weight: 900;
-    font-size: clamp(1.75rem, 1.45rem + 1vw, 2.125rem);
+    // sized to the label's own width, so "დიაბეტოლ-1" stays on one line
+    // in a narrow card instead of breaking inside the word
+    font-size: clamp(1.25rem, 10.5cqi, 2.125rem);
     line-height: 1.05;
     letter-spacing: 0;
     color: var(--color-primary);
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   &__form {
@@ -77,6 +85,7 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
+    margin-top: auto;
     padding-top: var(--space-3);
     font-size: var(--font-size-13);
     color: var(--label-panel-fg-muted);

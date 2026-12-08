@@ -13,21 +13,17 @@ function Ratings() {
   const { siteSummary, refreshSiteSummary } = useRatings();
 
   return (
-    <>
-      <PageHero
-        title={t('ratings.title')}
-        lead={t('ratings.intro')}
-      />
-
-      <section className="section ratings-page">
-        <div className="container">
-          <RatingsPanel
-            summary={siteSummary}
-            onCreated={refreshSiteSummary}
-          />
-        </div>
-      </section>
-    </>
+    <div className="page ratings-page is-ground">
+      <div className="container">
+        <PageHero title={t('ratings.title')}>
+          <p>{t('ratings.intro')}</p>
+        </PageHero>
+        <RatingsPanel
+          summary={siteSummary}
+          onCreated={refreshSiteSummary}
+        />
+      </div>
+    </div>
   );
 }
 

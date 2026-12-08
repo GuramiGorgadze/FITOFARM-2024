@@ -2,8 +2,8 @@ import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLoader } from '../context/LoaderContext';
 import { PageHero } from '../components';
-import { FARM_MAP } from '../data/contact';
 import ProductionImage from '../assets/pharmacy-image.webp';
+import { FARM_MAP } from '../data/contact';
 
 const REASONS = [1, 2, 3];
 
@@ -17,72 +17,25 @@ function About() {
   const farmMapUrl = `https://www.google.com/maps?q=${FARM_MAP.lat},${FARM_MAP.lng}&z=${FARM_MAP.zoom}`;
 
   return (
-    <>
-      <PageHero
-        title={t('about.title')}
-        lead={t('about.whoText1')}
-      />
+    <div className="page about is-ground">
+      <div className="container">
+        <PageHero title={t('about.title')} />
 
-      {/* ---- what we believe ---------------------------------------------- */}
-      <section
-        className="section about-statement"
-        aria-labelledby="about-statement-title"
-      >
-        <div className="about-statement__grid container">
-          <h2
-            id="about-statement-title"
-            className="label about-statement__label"
-          >
-            {t('about.whoTitle')}
-          </h2>
-          <p className="about-statement__text">{t('about.whoText2')}</p>
-        </div>
-      </section>
-
-      {/* ---- production ------------------------------------------------------ */}
-      <section
-        className="section section--ruled about-production"
-        aria-labelledby="about-production-title"
-      >
-        <div className="about-production__grid container">
-          <div className="about-production__text">
-            <p className="about-production__kicker">{t('home.originEyebrow')}</p>
-            <h2
-              id="about-production-title"
-              className="title-lg"
-            >
-              {t('home.originTitle')}
-            </h2>
-            <p>{t('about.productsText')}</p>
-          </div>
-
-          <div className="about-production__media">
-            <img
-              src={ProductionImage}
-              alt={t('about.mountainAlt')}
-              width="1600"
-              height="897"
-              loading="lazy"
-            />
-          </div>
-        </div>
-
-        <div className="about-map container">
-          <div className="about-map__frame">
+        {/* who we are, beside the map of the farm */}
+        <section
+          className="about-row"
+          aria-labelledby="about-who"
+        >
+          <div className="about-row__media about-map media-frame">
             <iframe
-              className="about-map__iframe"
               title={t('about.farmAlt')}
               src={farmMapSrc}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
             />
-          </div>
-          <div className="about-map__card">
-            <p className="label">{t('info.productionLabel')}</p>
-            <p className="about-map__address">{t('info.office2Address')}</p>
             <a
-              className="link-arrow"
+              className="about-map__link"
               href={farmMapUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -95,36 +48,76 @@ function About() {
               <span className="sr-only">{t('productSingle.opensInNewTab')}</span>
             </a>
           </div>
-        </div>
-      </section>
 
-      {/* ---- why us ---------------------------------------------------------- */}
-      <section
-        className="section about-why is-subtle"
-        aria-labelledby="about-why-title"
-      >
-        <div className="container">
+          <div className="about-row__text">
+            <h2
+              id="about-who"
+              className="eyebrow"
+            >
+              {t('about.whoTitle')}
+            </h2>
+            <p>{t('about.whoText1')}</p>
+            <p>{t('about.whoText2')}</p>
+          </div>
+        </section>
+
+        {/* our products, beside the production line */}
+        <section
+          className="about-row about-row--flip"
+          aria-labelledby="about-products"
+        >
+          <div className="about-row__text">
+            <h2
+              id="about-products"
+              className="eyebrow"
+            >
+              {t('about.productsTitle')}
+            </h2>
+            <p>{t('about.productsText')}</p>
+          </div>
+
+          <div className="about-row__media about-photo media-frame">
+            <img
+              src={ProductionImage}
+              alt={t('about.mountainAlt')}
+              width="1600"
+              height="897"
+              loading="lazy"
+            />
+          </div>
+        </section>
+
+        {/* why people choose us */}
+        <section
+          className="about-why"
+          aria-labelledby="about-why"
+        >
           <h2
-            id="about-why-title"
-            className="title-lg about-why__title"
+            id="about-why"
+            className="eyebrow"
           >
             {t('about.whyTitle')}
           </h2>
-
           <ul className="reasons">
             {REASONS.map((n) => (
               <li
                 className="reason"
                 key={n}
               >
+                <span
+                  className="reason__index tabular"
+                  aria-hidden="true"
+                >
+                  0{n}
+                </span>
                 <h3 className="reason__title">{t(`about.reason${n}Title`)}</h3>
                 <p className="reason__text">{t(`about.reason${n}Text`)}</p>
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-    </>
+        </section>
+      </div>
+    </div>
   );
 }
 

@@ -1,147 +1,116 @@
 @use '../abstracts' as *;
 
-// Product teaser (ProductCard.jsx).
-//   --stacked: label above the text, two cards side by side (home)
-//   --row:     picture beside the text, one card per row (products page)
-.product-grid {
-  display: grid;
-  gap: var(--grid-gap);
-
-  @include up($bp-md) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    // media and body line up across neighbouring cards
-    grid-template-rows: auto auto;
-  }
-}
-
-.product-list {
-  display: grid;
-  gap: var(--grid-gap);
-}
+// =============================================================================
+// Product card: white, hairline, asymmetric corners on a hard shadow. As on
+// the first website, the whole portrait photo sits inset at the top with its
+// own rounded corners, the text lines up with its edge, and the "read more"
+// pill closes the card. The name's link is stretched over the whole card.
+// =============================================================================
 
 .product-card {
-  @include card;
-  display: grid;
-  overflow: hidden;
+  --card-inset: var(--space-4);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--card-bg);
+  border: var(--border-width) solid var(--card-border);
+  @include hard-shadow(var(--offset-md));
+  @include lift(var(--offset-md), var(--shape-leaf-flip), '&:hover, &:focus-within');
 
   &__media {
-    display: grid;
-    place-items: center;
-    padding: var(--space-8) var(--space-6);
-    background: var(--color-bg-subtle);
+    padding: var(--card-inset) var(--card-inset) 0;
 
-    &--photo {
-      padding: 0;
+    // the photo and the typeset label share the photo's portrait format
+    > img,
+    > .product-label {
+      display: block;
+      width: 100%;
+      aspect-ratio: 528 / 730;
+      border-radius: calc(var(--radius-lg) / 2);
     }
-  }
 
-  &__photo {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    // the box and the bottle sit in the lower part of the photo
-    object-position: center 70%;
+    > img {
+      height: auto;
+      object-fit: cover;
+      background: var(--color-bg-ground);
+    }
+
+    // the label fills the frame like the face of the box
+    > .product-label {
+      display: flex;
+      flex-direction: column;
+    }
   }
 
   &__body {
     display: flex;
+    flex: 1;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--space-3);
-    min-width: 0;
-    padding: var(--card-padding);
-  }
-
-  &__meta {
-    font-size: var(--text-caption);
-    color: var(--color-fg-muted);
+    gap: var(--space-2);
+    padding: var(--space-5) var(--card-inset) var(--space-6);
   }
 
   &__title {
-    @include heading(var(--text-h3), 1.15);
+    @include heading(var(--text-h3), 1.2);
+  }
 
-    a {
+  &__link {
+    color: inherit;
+    text-decoration: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    &:hover {
       color: inherit;
-      text-decoration: none;
+    }
 
-      &:hover {
-        color: var(--color-link);
-        text-decoration: underline;
-        text-decoration-thickness: 2px;
-      }
+    &:focus-visible {
+      outline: none;
     }
   }
 
-  &__text {
-    max-width: 40em;
+  // the focus ring goes round the whole card
+  &:has(.product-card__link:focus-visible) {
+    @include focus-ring;
   }
 
-  &__composition {
+  &__volume {
     font-size: var(--text-small);
-  }
-
-  &__composition-label {
-    @include label(var(--text-caption));
     color: var(--color-fg-muted);
   }
 
-  &__footer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-4);
-    align-self: stretch;
+  &__more {
     margin-top: auto;
-    padding-top: var(--space-5);
-    border-top: var(--border-width) solid var(--color-border);
   }
 
-  &__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
+  &__body > .rating-badge {
+    margin-bottom: var(--space-4);
   }
 
-  // ---- layouts --------------------------------------------------------------------
-  &--stacked {
-    @include up($bp-md) {
-      grid-row: span 2;
-      grid-template-rows: subgrid;
-      // a subgrid inherits the grid's gaps; media and body touch
-      row-gap: 0;
-    }
-  }
+  @media (hover: hover) {
+    &:hover .product-card__more {
+      background: var(--button-bg-hover);
+      border-color: var(--button-bg-hover);
 
-  &--row {
-    // The photo fills a box sized by the layout: square on phones, the height
-    // of the text beside it from md. (Left in the flow, the portrait photo
-    // would size the box itself and push it wider than the card.)
-    .product-card__media--photo {
-      position: relative;
-      aspect-ratio: 1;
-    }
-
-    .product-card__photo {
-      position: absolute;
-      inset: 0;
-    }
-
-    .product-card__body {
-      gap: var(--space-4);
-    }
-
-    @include up($bp-md) {
-      grid-template-columns: 5fr 7fr;
-
-      .product-card__media {
-        min-height: 26rem;
-      }
-
-      .product-card__media--photo {
-        aspect-ratio: auto;
+      .bi-arrow-right {
+        transform: translateX(3px);
       }
     }
   }
+}
+
+// two or three cards, centred
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 21rem));
+  justify-content: center;
+  gap: var(--space-10) var(--grid-gap);
 }

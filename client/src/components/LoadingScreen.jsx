@@ -3,7 +3,8 @@ import clsx from 'clsx';
 import { useLoader } from '../context/LoaderContext';
 import Logo from '../assets/logo.webp';
 
-// Brief white screen between pages: the logo over a thin progress line.
+// Brief white screen between pages: the logo inside the green and gold rings
+// of the first website.
 function LoadingScreen() {
   const { loading } = useLoader();
 
@@ -12,15 +13,14 @@ function LoadingScreen() {
       className={clsx('loader-screen', { 'is-visible': loading })}
       aria-hidden="true"
     >
-      <div className="loader-screen__mark">
+      <span className="loader-screen__rings">
         <img
           src={Logo}
           alt=""
-          width="56"
-          height="56"
+          width="44"
+          height="44"
         />
-        <span className="loader-screen__bar" />
-      </div>
+      </span>
     </div>
   );
 }

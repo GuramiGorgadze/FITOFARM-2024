@@ -6,10 +6,12 @@ html {
   font-size: calc(16px * var(--app-scale, 1));
   scroll-behavior: smooth;
   scrollbar-width: thin;
-  scrollbar-color: var(--color-border-strong) var(--color-bg-subtle);
+  scrollbar-color: var(--color-brand) var(--color-bg-ground);
   -webkit-text-size-adjust: 100%;
-  // the family has two styles only: never fake a bold or an italic
-  font-synthesis: none;
+  // the family has a regular and a black CAPS style only. Like the first
+  // website, small bold text (eyebrows, buttons, labels, strong) lets the
+  // browser embolden the regular; italics are never faked.
+  font-synthesis: weight;
 
   @include reduced-motion {
     scroll-behavior: auto;
@@ -62,11 +64,10 @@ dd {
   text-wrap: pretty;
 }
 
-// emphasis uses the second (and only other) style of the family
+// emphasis stays in the text face, emboldened as on the first website
 strong,
 b {
-  font-family: var(--font-heading);
-  font-weight: 900;
+  font-weight: 700;
 }
 
 th {
@@ -98,24 +99,24 @@ html::-webkit-scrollbar {
 }
 
 html::-webkit-scrollbar-track {
-  background: var(--color-bg-subtle);
+  background: var(--color-bg-ground);
 }
 
 html::-webkit-scrollbar-thumb {
-  background: var(--color-border-strong);
-  border: 2px solid var(--color-bg-subtle);
+  background: var(--color-brand);
+  border: 2px solid var(--color-bg-ground);
   border-radius: var(--radius-full);
 }
 
-// react-hot-toast (flat: a border instead of a shadow)
+// react-hot-toast, with the hard shadow of the cards
 .custom-toast {
   font-family: var(--font-body) !important;
   font-size: var(--text-small) !important;
-  color: var(--color-fg) !important;
+  color: var(--color-heading) !important;
   background: var(--color-bg) !important;
-  border: var(--border-width) solid var(--color-border-strong) !important;
+  border: var(--border-width) solid var(--color-border) !important;
   border-radius: var(--radius-sm) !important;
-  box-shadow: none !important;
+  box-shadow: var(--offset-sm) var(--offset-sm) 0 var(--color-shadow) !important;
 }
 
 @include reduced-motion {

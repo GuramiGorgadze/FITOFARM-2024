@@ -11,7 +11,6 @@
     "menu": "Main menu",
     "language": "Language",
     "backToTop": "Back to top",
-    "breadcrumb": "You are here",
     "skipToContent": "Skip to content"
   },
   "home": {
@@ -20,18 +19,7 @@
     "text1": "FITOFARM-2024 is a pharmaceutical company founded in Georgia, producing biologically active dietary supplements (BAS).",
     "text2": "The products manufactured by the company are made from natural plant-based materials, creating safe and effective remedies.",
     "button": "See Our Products",
-    "fitoAlt": "Fito Product Picture",
-    "eyebrow": "Herbal supplements from Georgia",
-    "originEyebrow": "Tkibuli, Georgia",
-    "originTitle": "Made in the mountains of Tkibuli",
-    "whereToBuy": "Where to buy",
-    "availableIn": "Available in pharmacies",
-    "compositionTitle": "Every ingredient is on the label",
-    "facts": {
-      "natural": "plant-based composition",
-      "years": "years of demand for Fitosed on the international market",
-      "pharmacies": "pharmacy chains"
-    }
+    "fitoAlt": "Fito Product Picture"
   },
   "about": {
     "title": "About Us",
@@ -59,9 +47,7 @@
     "phone1": "+995 599 14 21 18",
     "phone2": "+995 598 16 47 45",
     "email": "info@fitofarm2024.ge",
-    "logoAlt": "FITOFARM-2024 logo",
-    "officeLabel": "Office",
-    "productionLabel": "Production"
+    "logoAlt": "FITOFARM-2024 logo"
   },
   "disclaimer": "Warning: These products are dietary supplements and are not intended to diagnose, treat, cure, or prevent disease. Consult a physician before use.",
   "contact": {

@@ -1,6 +1,11 @@
 @use '../abstracts' as *;
 
-// The product list itself is styled in components/_productCard.scss.
-.products-page + .disclaimer {
-  margin-top: calc(var(--space-section) * -0.5);
+// Products: the title, the cards (components/_productCard.scss) and the notice,
+// all on one sheet of graph paper.
+.products {
+  padding-bottom: 0;
+
+  .disclaimer {
+    padding-block: var(--space-section);
+  }
 }

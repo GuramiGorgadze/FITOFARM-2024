@@ -10,28 +10,36 @@ function NotFound() {
   useEffect(() => useFakeLoader(), []);
 
   return (
-    <section className="section notfound">
-      <div className="notfound__inner container">
-        <p className="notfound__code tabular">404</p>
-        <h1 className="title-xl">{t('notFound.title')}</h1>
-        <p className="notfound__text lead">{t('notFound.text')}</p>
-
-        <div className="notfound__actions">
+    <div className="page notfound is-ground">
+      <div className="notfound__grid container">
+        <div className="notfound__text">
+          <p className="eyebrow">{t('notFound.eyebrow')}</p>
+          <h1 className="title-xl">{t('notFound.title')}</h1>
+          <span
+            className="gold-bar"
+            aria-hidden="true"
+          />
+          <p>{t('notFound.text')}</p>
           <Link
             to="/"
-            className="btn btn--primary"
+            className="btn"
           >
+            <i
+              className="bi bi-arrow-left"
+              aria-hidden="true"
+            />
             {t('notFound.button')}
           </Link>
-          <Link
-            to="/products"
-            className="btn btn--secondary"
-          >
-            {t('home.button')}
-          </Link>
+        </div>
+
+        <div
+          className="notfound__badge"
+          aria-hidden="true"
+        >
+          <span className="tabular">404</span>
         </div>
       </div>
-    </section>
+    </div>
   );
 }
 

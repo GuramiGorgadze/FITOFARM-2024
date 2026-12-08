@@ -9,40 +9,60 @@
 :root {
   /* === PRIMITIVES ========================================================= */
 
-  // Original brand palette (logo, packaging, first website)
-  --color-forest-900: #123f14;
-  --color-forest-700: #1a5e1e;
-  --color-forest-600: #2f7d33;
-  --color-forest-500: #2f8a4f;
-  --color-mint-200: #cfe8d6;
-  --color-mint-100: #e3f1e7;
-  --color-mint-50: #eff8f1;
-  --color-gold-400: #d9a441;
-  --color-ink-900: #17241a;
-  --color-sage-500: #6b8f71;
-  --color-line-200: #e2ebe4;
+  // The logo, sampled from public/logo.webp
+  --color-green-600: #009444; // logo green (hue 148deg)
+  --color-green-300: #84b887; // logo light green (the leaf)
+  --color-red-500: #ed1c24; // logo heart: the mark only, never UI
+
+  // Shades of the logo green (same hue) where text needs more contrast
+  --color-green-700: #00803c; // 5.06:1 on white, 4.71:1 on mint-50
+  --color-green-800: #006630; // 7.14:1 on white, 5.53:1 on mint-200
+  --color-green-900: #005226; // the contact band: logo hue, 9.4:1 white, 5.5:1 gold
+
+  // Grounds tinted with the logo green
+  --color-mint-50: #f0f9f4; // graph paper
+  --color-mint-100: #dceae2; // graph-paper lines
+  --color-mint-200: #cee9d9; // footer
+  --color-mint-400: #a4ccb5; // footer dot grid
+
+  // The gold bar under titles (and the stars)
+  --color-gold-400: #fbbc05;
+  --color-gold-700: #a87800; // gold set as large numerals (3.92:1)
+
+  // Neutrals of the first website
+  --color-ink-900: #131418; // titles
+  --color-ink-800: #2d2f32; // the hard shadow block
+  --color-ink-700: #44474d; // running text
+  --color-ink-500: #64676c; // secondary text (5.68:1 on white)
   --color-white: #ffffff;
+  --color-red-700: #c4161c; // error text, from the heart red
 
-  // Derived for contrast (see the accessibility table in the guidelines)
-  --color-gold-600: #a8781f;
-  --color-ink-600: #4a5c4f;
-  --color-red-700: #c4161c;
+  // The statutory notice of the first website (a pale yellow slip)
+  --color-cream-50: #fffce4;
+  --color-sand-300: #ecdab2;
+  --color-amber-600: #c9922b;
+  --color-umber-800: #403c2e; // 10.6:1 on cream-50
 
-  // Translucent tints for hairlines and hovers on the dark and mint grounds
-  --color-white-a08: rgb(255 255 255 / 0.08);
-  --color-white-a18: rgb(255 255 255 / 0.18);
-  --color-forest-900-a16: rgb(18 63 20 / 0.16);
+  // Translucent tints
+  --color-ink-a04: rgb(19 20 24 / 0.04);
+  --color-ink-a10: rgb(19 20 24 / 0.1);
+  --color-ink-a16: rgb(19 20 24 / 0.16);
+  --color-green-a10: rgb(0 148 68 / 0.1);
+  --color-gold-a16: rgb(251 188 5 / 0.16);
+  --color-white-a12: rgb(255 255 255 / 0.12);
 
-  // Typefaces
+  // Typefaces: TBC Contractica Regular for reading, CAPS Black for display
   --font-family-text:
     'TBC Contractica', 'Onest Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-family-caps:
     'TBC Contractica Caps', 'Onest Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   // Type sizes (16px root)
+  --font-size-12: 0.75rem;
   --font-size-13: 0.8125rem;
   --font-size-14: 0.875rem;
   --font-size-15: 0.9375rem;
+  --font-size-16: 1rem;
   --font-size-17: 1.0625rem;
   --font-size-18: 1.125rem;
   --font-size-20: 1.25rem;
@@ -61,136 +81,167 @@
   --space-20: 5rem;
   --space-24: 6rem;
 
-  --radius-sm: 4px;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-lg: 24px;
   --radius-full: 999px;
   --border-width: 1px;
   --border-width-strong: 2px;
 
+  // The hard shadow: a flat block set off down-right, no blur
+  --offset-sm: 5px;
+  --offset-md: 8px;
+  --offset-lg: 10px;
+  --lift: 3px; // how far a block rises on hover
+
+  // A soft lift for small repeated cards (reviews, pills, the score)
+  --shadow-soft: 0 0.5rem 1.5rem rgb(19 20 24 / 0.06);
+
+  // The graph paper of the first website
+  --grid-size: 47px;
+  --dot-size: 24px;
+
   --duration-fast: 150ms;
+  --duration-base: 250ms;
   --ease-standard: ease;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* === SEMANTIC =========================================================== */
 
   // Surfaces
   --color-bg: var(--color-white);
-  --color-bg-subtle: var(--color-mint-50);
-  --color-bg-brand: var(--color-mint-200);
-  --color-bg-inverse: var(--color-forest-900);
+  --color-bg-ground: var(--color-mint-50); // graph-paper sections
+  --color-grid-line: var(--color-mint-100);
+  --color-bg-mint: var(--color-mint-200); // footer
+  --color-dot: var(--color-mint-400);
+  --color-bg-inverse: var(--color-green-900);
+  --color-bg-highlight: var(--color-gold-a16); // the active row of a menu or contents list
 
   // Text
-  --color-fg: var(--color-ink-900);
-  --color-fg-muted: var(--color-ink-600);
+  --color-fg: var(--color-ink-700);
+  --color-fg-muted: var(--color-ink-500);
   --color-heading: var(--color-ink-900);
+  --color-fg-brand: var(--color-green-700); // small green text: eyebrows, the hero lead
   --color-fg-inverse: var(--color-white);
   --color-fg-inverse-muted: var(--color-mint-200);
-  --color-fg-brand: var(--color-forest-900); // kickers on mint, the about statement
+
+  // The logo green itself: lines, icons, large text, the "-2024"
+  --color-brand: var(--color-green-600);
 
   // Actions and states
-  --color-primary: var(--color-forest-700);
-  --color-primary-hover: var(--color-forest-900);
+  --color-primary: var(--color-green-700);
+  --color-primary-hover: var(--color-green-800);
   --color-on-primary: var(--color-white);
-  --color-link: var(--color-forest-700);
-  --color-link-hover: var(--color-forest-900);
+  --color-link: var(--color-green-700);
+  --color-link-hover: var(--color-green-800);
   --color-accent: var(--color-gold-400);
-  --color-star: var(--color-gold-600);
+  --color-star: var(--color-gold-400);
+  --color-star-empty: var(--color-ink-a16);
+  --color-numeral: var(--color-gold-700);
   --color-danger: var(--color-red-700);
-  --color-success: var(--color-forest-700);
+  --color-success: var(--color-green-700);
+
+  // The supplement notice
+  --color-notice-bg: var(--color-cream-50);
+  --color-notice-border: var(--color-sand-300);
+  --color-notice-icon: var(--color-amber-600);
+  --color-notice-fg: var(--color-umber-800);
 
   // Lines
-  --color-border: var(--color-line-200);
-  --color-border-strong: var(--color-sage-500);
-  --color-border-brand: var(--color-mint-200); // notices, quiet panels, the loader track
-  --color-marker: var(--color-forest-500); // list bullets (non-text, 4.31:1)
-  --color-rule: var(--color-ink-900);
+  --color-border: var(--color-ink-a10);
+  --color-border-strong: var(--color-ink-a16);
+  --color-rule: var(--color-accent); // the gold bar
 
-  // Focus
-  --color-focus: var(--color-forest-500);
+  // The hard shadow block, and its colour on hover
+  --color-shadow: var(--color-ink-800);
+  --color-shadow-hover: var(--color-brand);
+
+  // Focus: the logo green (3.95:1 on white)
+  --color-focus: var(--color-green-600);
   --focus-ring-width: 3px;
-  --focus-ring-offset: 2px;
+  --focus-ring-offset: 3px;
 
   // Selected text (fixed: section contexts do not re-map it)
   --color-selection-fg: var(--color-ink-900);
   --color-selection-bg: var(--color-mint-200);
 
+  // Shape: the asymmetric corners of the first website (big, small, big, small);
+  // on hover they swap
+  --shape-leaf: var(--radius-lg) var(--radius-sm);
+  --shape-leaf-flip: var(--radius-sm) var(--radius-lg);
+
   // Type roles
   --font-heading: var(--font-family-caps);
   --font-body: var(--font-family-text);
-  --text-display: clamp(2.25rem, 1.35rem + 3.6vw, 4rem); // 36 -> 64
-  --text-h1: clamp(1.625rem, 1.2rem + 2.4vw, 3rem); // 26 (320px) -> 28 (phones) -> 48
-  --text-h2: clamp(1.625rem, 1.35rem + 1.6vw, 2.5rem); // 26 (320px) -> 28 (phones) -> 40
-  --text-h3: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem); // 22 -> 26
-  --text-lead: clamp(var(--font-size-18), 1rem + 0.5vw, var(--font-size-20));
+  --text-h1: clamp(1.625rem, 0.85rem + 3.6vw, 3.5rem); // 26 -> 56: long Georgian words fit 320px
+  --text-h2: clamp(1.625rem, 1.3rem + 1.5vw, 2.5rem); // 26 -> 40
+  --text-h3: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem); // 18 -> 22
+  --text-lead: clamp(var(--font-size-18), 1rem + 0.6vw, 1.5rem); // 18 -> 24
   --text-body: var(--font-size-17);
   --text-small: var(--font-size-15);
   --text-caption: var(--font-size-14);
-  --text-label: var(--font-size-14);
-  --leading-display: 1.05;
-  --leading-heading: 1.12;
+  --text-label: var(--font-size-13);
+  --leading-heading: 1.1;
   --leading-body: 1.65;
 
   // Layout
   --container: 75rem;
-  --container-text: 46rem;
-  --gutter: clamp(1.25rem, 0.5rem + 2.5vw, 1.5rem);
-  --grid-gap: clamp(1rem, 0.5rem + 2vw, 1.5rem);
-  --space-section: clamp(var(--space-16), 2.5rem + 5vw, var(--space-24));
-  --space-block: clamp(var(--space-8), 1.5rem + 2vw, var(--space-12));
+  --container-text: 48rem;
+  --gutter: clamp(1.25rem, 0.25rem + 4vw, 3.5rem);
+  --grid-gap: clamp(1.25rem, 0.5rem + 2.5vw, 2.5rem);
+  --space-section: clamp(var(--space-12), 2rem + 4vw, var(--space-20));
+  --space-block: clamp(var(--space-8), 1.5rem + 1.5vw, var(--space-12));
 
   /* === COMPONENTS ========================================================= */
 
   // Anything tapped on its own (not a link inside a sentence) is at least this tall
   --tap-target: 2.75rem;
 
-  // Button
+  // Button: a pill with a hard shadow
   --button-height: 3rem;
   --button-height-sm: var(--tap-target);
   --button-padding-x: var(--space-6);
-  --button-radius: var(--radius-sm);
-  --button-font-size: var(--font-size-15);
-  --button-primary-bg: var(--color-primary);
-  --button-primary-bg-hover: var(--color-primary-hover);
-  --button-primary-fg: var(--color-on-primary);
-  --button-secondary-fg: var(--color-primary);
-  --button-secondary-border: var(--color-primary);
-  --button-secondary-bg-hover: var(--color-bg-subtle);
-  --button-inverse-bg: var(--color-white);
-  --button-inverse-bg-hover: var(--color-mint-200);
-  --button-inverse-fg: var(--color-forest-900);
+  --button-font-size: clamp(var(--font-size-15), 0.85rem + 0.25vw, var(--font-size-16));
+  --button-bg: var(--color-primary);
+  --button-bg-hover: var(--color-primary-hover);
+  --button-fg: var(--color-on-primary);
+  --button-shadow: var(--color-shadow);
+  --button-shadow-hover: var(--color-green-800);
+  --button-outline-fg: var(--color-primary);
+  --button-outline-bg: var(--color-white);
 
   // Field
   --field-height: 3rem;
-  --field-bg: var(--color-bg);
+  --field-bg: var(--color-mint-50);
+  --field-bg-focus: var(--color-white);
   --field-border: var(--color-border-strong);
-  --field-border-hover: var(--color-forest-600);
-  --field-border-focus: var(--color-primary);
+  --field-border-hover: var(--color-brand);
   --field-radius: var(--radius-sm);
 
-  // Card
-  --card-bg: var(--color-bg);
+  // Card: white, hairline, asymmetric corners, hard shadow
+  --card-bg: var(--color-white);
   --card-border: var(--color-border);
-  --card-border-hover: var(--color-primary);
-  --card-radius: var(--radius-sm);
-  --card-padding: clamp(var(--space-6), 1rem + 1.5vw, var(--space-10));
+  --card-padding: clamp(var(--space-6), 1rem + 1.5vw, var(--space-8));
+
+  // Pill (rating, language, small chips)
+  --pill-bg: var(--color-white);
+  --pill-border: var(--color-border);
 
   // Product label panel (the packaging face, see ProductLabel.jsx)
   --label-panel-bg: var(--color-white);
-  --label-panel-band: var(--color-primary);
-  --label-panel-border: var(--color-mint-200);
+  --label-panel-band: var(--color-brand);
+  --label-panel-border: var(--color-border);
   // fixed ink, so the panel reads as printed on any ground
   --label-panel-fg: var(--color-ink-900);
-  --label-panel-fg-muted: var(--color-ink-600);
-  --label-panel-rule: var(--color-line-200);
+  --label-panel-fg-muted: var(--color-ink-700);
+  --label-panel-rule: var(--color-mint-100);
 
   // Header and footer
-  --header-height: 4.5rem;
-  --header-bg: var(--color-bg);
+  --header-height: 5rem;
+  --header-bg: rgb(255 255 255 / 0.88);
   --header-border: var(--color-border);
-  --footer-bg: var(--color-bg-inverse);
-  --footer-fg: var(--color-fg-inverse);
-  --footer-fg-muted: var(--color-fg-inverse-muted);
-  --footer-accent: var(--color-accent);
-  --footer-control-bg-hover: var(--color-white-a08);
-  --footer-logo-bg: var(--color-white); // the mark keeps its white ground
+  --call-tab-bg: var(--color-green-700);
+  --call-tab-bg-hover: var(--color-green-800);
 }
 
 // Section contexts (mixins in abstracts/_mixins.scss re-map the semantic layer)
@@ -198,11 +249,10 @@
   @include inverse-context;
 }
 
-.is-brand {
-  @include brand-context;
+.is-ground {
+  @include ground;
 }
 
-.is-subtle {
-  --color-border: var(--color-mint-200);
-  background-color: var(--color-bg-subtle);
+.is-mint {
+  @include mint-context;
 }

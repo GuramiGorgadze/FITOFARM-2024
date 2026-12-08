@@ -1,15 +1,31 @@
 @use '../abstracts' as *;
 
-// ---- hero (mint band) -------------------------------------------------------------
+// =============================================================================
+// Homepage hero on the graph paper: slogan, rating, the name set to the full
+// width of the column over a gold rule, two paragraphs and the call to action;
+// the product photo on a hard shadow beside it.
+// =============================================================================
+
 .home-hero {
-  &__grid {
+  padding-block: clamp(var(--space-12), 1.5rem + 5vw, var(--space-20))
+    clamp(var(--space-16), 2rem + 6vw, var(--space-24));
+  border-bottom: var(--border-width) solid var(--color-border);
+
+  // as on the first website, the opening fills the first screen with the
+  // words and the photo centred in it
+  @include up($bp-lg) {
     display: grid;
     align-items: center;
-    gap: var(--space-10) var(--grid-gap);
-    padding-block: clamp(var(--space-10), 1.5rem + 5vw, var(--space-20));
+    min-height: min(calc(100svh - var(--nav-offset, var(--header-height))), 62rem);
+  }
+
+  &__grid {
+    display: grid;
+    gap: var(--space-16) clamp(var(--space-10), 7vw, var(--space-24));
+    align-items: center;
 
     @include up($bp-lg) {
-      grid-template-columns: 7fr 5fr;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
     }
   }
 
@@ -17,194 +33,62 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    min-width: 0;
+
+    .eyebrow {
+      margin-bottom: var(--space-5);
+    }
   }
 
-  &__kicker {
-    font-size: var(--text-small);
+  &__title {
+    width: 100%;
+    margin-top: var(--space-6);
+    line-height: 1;
+  }
+
+  // sized by useFitText; the clamp is what shows before the fonts arrive
+  &__name {
+    display: inline-block;
+    font-size: clamp(2rem, 1rem + 6vw, 5.5rem);
+    line-height: 1.05;
+    white-space: nowrap;
+
+    &:not(:lang(ka)) {
+      text-transform: uppercase;
+    }
+  }
+
+  &__year {
+    color: var(--color-brand);
+  }
+
+  &__rule {
+    @include gold-bar(100%);
+    margin-block: var(--space-5) var(--space-6);
+  }
+
+  // the first website set this paragraph in bold green
+  &__lead {
+    margin-bottom: var(--space-4);
+    font-size: var(--text-lead);
+    font-weight: 700;
+    line-height: 1.45;
     color: var(--color-fg-brand);
   }
 
-  &__title {
-    margin-top: var(--space-4);
+  &__body {
+    margin-bottom: var(--space-10);
+    color: var(--color-fg);
   }
 
-  &__lead {
-    max-width: 34em;
-    margin-top: var(--space-6);
-  }
-
-  &__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    margin-top: var(--space-8);
-  }
-
-  .rating-badge {
-    margin-top: var(--space-5);
-  }
-
-  &__media img {
-    display: block;
+  &__media {
     width: 100%;
-    height: auto;
+    max-width: 30rem;
     aspect-ratio: 528 / 730;
-    object-fit: cover;
-    border-radius: var(--radius-sm);
-
-    // phones: a shorter crop that keeps the box and the bottle
-    @include down($bp-lg) {
-      max-height: 32rem;
-      aspect-ratio: 1;
-      object-position: center 72%;
-    }
-  }
-}
-
-// ---- facts and pharmacies ----------------------------------------------------------
-.home-facts {
-  border-bottom: var(--border-width) solid var(--color-border);
-
-  &__grid {
-    display: grid;
+    justify-self: center;
 
     @include up($bp-lg) {
-      grid-template-columns: 8fr 4fr;
+      justify-self: end;
     }
-  }
-}
-
-.facts {
-  display: grid;
-  margin: 0;
-
-  @include up($bp-md) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-// value above its label on wide screens, beside it on phones
-.fact {
-  display: grid;
-  grid-template-areas: 'value label';
-  grid-template-columns: 6.5rem minmax(0, 1fr);
-  align-items: center;
-  gap: var(--space-4);
-  padding-block: var(--space-5);
-  border-bottom: var(--border-width) solid var(--color-border);
-
-  @include up($bp-md) {
-    grid-template-areas:
-      'value'
-      'label';
-    grid-template-columns: minmax(0, 1fr);
-    align-content: start;
-    gap: var(--space-3);
-    padding: var(--space-8) var(--space-6) var(--space-8) 0;
-    border-bottom: 0;
-
-    & + & {
-      padding-left: var(--space-6);
-      border-left: var(--border-width) solid var(--color-border);
-    }
-  }
-
-  &__value {
-    grid-area: value;
-    margin: 0;
-    font-family: var(--font-heading);
-    font-weight: 900;
-    font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
-    line-height: 1;
-    color: var(--color-primary);
-  }
-
-  &__label {
-    grid-area: label;
-    font-size: var(--text-small);
-    line-height: 1.4;
-    color: var(--color-fg-muted);
-  }
-}
-
-.stockists {
-  padding-block: var(--space-6) var(--space-8);
-
-  @include up($bp-lg) {
-    padding: var(--space-8) 0 var(--space-8) var(--space-6);
-    border-left: var(--border-width) solid var(--color-border);
-  }
-
-  &__title {
-    margin-bottom: var(--space-4);
-  }
-
-  &__list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-
-    a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 5rem;
-      height: 3.5rem;
-      border: var(--border-width) solid var(--color-border);
-      border-radius: var(--radius-sm);
-      @include transition(border-color);
-
-      &:hover {
-        border-color: var(--color-primary);
-      }
-    }
-
-    img {
-      width: auto;
-      height: auto;
-      max-width: 3.75rem;
-      max-height: 2.5rem;
-    }
-  }
-}
-
-// ---- where it is made (deep-green band) ---------------------------------------------------
-.home-origin {
-  &__grid {
-    display: grid;
-    align-items: center;
-    gap: var(--space-10) var(--grid-gap);
-
-    @include up($bp-lg) {
-      grid-template-columns: 5fr 7fr;
-    }
-  }
-
-  &__text {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-5);
-
-    .btn {
-      margin-top: var(--space-3);
-    }
-  }
-
-  &__kicker {
-    font-size: var(--text-small);
-    color: var(--color-fg-muted);
-  }
-
-  &__media img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    border-radius: var(--radius-sm);
   }
 }

@@ -1,6 +1,7 @@
 @use '../abstracts' as *;
 
-// The ratings page is the shared ratings panel (components/_ratings.scss).
+// The ratings page: centred title and intro over the shared ratings panel
+// (components/_ratings.scss).
 .ratings-page {
-  min-height: 40vh;
+  min-height: 60vh;
 }

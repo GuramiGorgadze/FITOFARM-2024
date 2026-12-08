@@ -57,13 +57,15 @@ function PrivacyPolicy() {
   const sharingItems = t('privacy.sections.sharing.items', { returnObjects: true });
 
   return (
-    <div className="legal-page">
-      <PageHero
-        kicker={t('privacy.eyebrow')}
-        title={t('privacy.title')}
-      >
-        <p className="legal-updated">{t('privacy.lastUpdated')}</p>
-      </PageHero>
+    <div className="page legal-page is-ground">
+      <div className="container">
+        <PageHero
+          kicker={t('privacy.eyebrow')}
+          title={t('privacy.title')}
+        >
+          <p className="legal-updated">{t('privacy.lastUpdated')}</p>
+        </PageHero>
+      </div>
 
       <div className="legal-body container">
         <nav

@@ -81,8 +81,8 @@
 
     &--success {
       color: var(--color-success);
-      background: var(--color-bg-subtle);
-      border-color: var(--color-border-brand);
+      background: var(--color-bg-ground);
+      border-color: var(--color-border);
     }
   }
 }
@@ -203,7 +203,7 @@
     @include transition(color, background-color, border-color);
 
     &:hover:not(:disabled) {
-      background: var(--color-bg-subtle);
+      background: var(--color-bg-ground);
       border-color: var(--color-primary);
     }
 
@@ -242,16 +242,20 @@
     min-height: var(--button-height);
     padding-inline: var(--button-padding-x);
     font-size: var(--button-font-size);
+    border-radius: var(--radius-full);
 
+    // the site's pill on a hard shadow
     &--primary {
-      color: var(--color-on-primary);
-      background: var(--color-primary);
-      border-color: var(--color-primary);
+      color: var(--button-fg);
+      background: var(--button-bg);
+      border-color: var(--button-bg);
+      box-shadow: var(--offset-sm) var(--offset-sm) 0 var(--button-shadow);
 
       &:hover:not(:disabled) {
-        color: var(--color-on-primary);
-        background: var(--color-primary-hover);
-        border-color: var(--color-primary-hover);
+        color: var(--button-fg);
+        background: var(--button-bg);
+        border-color: var(--button-bg);
+        box-shadow: var(--offset-sm) var(--offset-sm) 0 var(--button-shadow-hover);
       }
     }
 
@@ -312,8 +316,8 @@
   gap: var(--space-1);
   align-self: flex-start;
   padding: var(--space-1);
-  background: var(--color-bg-subtle);
-  border: var(--border-width) solid var(--color-border-brand);
+  background: var(--color-bg-ground);
+  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-sm);
 
   &__tab {
@@ -343,8 +347,8 @@
 // ---- annotation section editor ---------------------------------------------------------
 .admin-section-card {
   padding: var(--space-5);
-  background: var(--color-bg-subtle);
-  border: var(--border-width) solid var(--color-border-brand);
+  background: var(--color-bg-ground);
+  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-sm);
 
   &__head {

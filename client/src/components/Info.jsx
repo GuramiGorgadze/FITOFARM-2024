@@ -1,5 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
+import Logo from '../assets/logo.webp';
 import { OFFICES, telHref } from '../data/contact';
 
 // Office and production addresses, each linked to the map.
@@ -7,12 +9,20 @@ export function AddressList() {
   const { t } = useTranslation();
 
   return (
-    <dl className="address-list">
+    <ul className="address-list">
       {OFFICES.map((office) => (
-        <div key={office.kind}>
-          <dt>{t(office.kind === 'office' ? 'info.officeLabel' : 'info.productionLabel')}</dt>
-          <dd>
+        <li
+          className="address"
+          key={office.kind}
+        >
+          <i
+            className="bi bi-geo-alt address__icon"
+            aria-hidden="true"
+          />
+          <div>
+            <p className="address__title">{t(office.titleKey)}</p>
             <a
+              className="address__line"
               href={office.mapUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -20,14 +30,15 @@ export function AddressList() {
               {t(office.addressKey)}
               <span className="sr-only"> {t('productSingle.opensInNewTab')}</span>
             </a>
-          </dd>
-        </div>
+          </div>
+        </li>
       ))}
-    </dl>
+    </ul>
   );
 }
 
-// "Call us" band: the two phone lines set large, e-mail and addresses.
+// The deep green band at the end of the homepage: addresses, phones and
+// e-mail on the left, the logo and name on the right.
 function Info() {
   const { t } = useTranslation();
   const phones = [t('info.phone1'), t('info.phone2')];
@@ -35,36 +46,53 @@ function Info() {
 
   return (
     <section
-      className="section contact-band is-brand"
-      aria-labelledby="contact-band-title"
+      className="contact-band is-inverse"
+      aria-label={t('footer.infoTitle')}
     >
-      <div className="contact-band__grid container">
-        <div className="contact-band__intro">
-          <h2
-            id="contact-band-title"
-            className="title-lg"
-          >
-            {t('contact.title2')}
-          </h2>
-          <p>{t('contact.text2')}</p>
-        </div>
-
+      <div className="contact-band__inner container">
         <div className="contact-band__details">
-          <ul className="phone-list">
+          <AddressList />
+
+          <ul className="contact-band__links">
             {phones.map((phone) => (
               <li key={phone}>
-                <a href={telHref(phone)}>{phone}</a>
+                <a href={telHref(phone)}>
+                  <i
+                    className="bi bi-telephone"
+                    aria-hidden="true"
+                  />
+                  <span className="tabular">{phone}</span>
+                </a>
               </li>
             ))}
+            <li>
+              <a href={`mailto:${email}`}>
+                <i
+                  className="bi bi-envelope"
+                  aria-hidden="true"
+                />
+                <span>{email}</span>
+              </a>
+            </li>
           </ul>
-          <a
-            className="contact-band__email"
-            href={`mailto:${email}`}
-          >
-            {email}
-          </a>
-          <AddressList />
         </div>
+
+        <Link
+          to="/"
+          className="contact-band__brand"
+        >
+          <img
+            src={Logo}
+            alt=""
+            width="72"
+            height="72"
+            loading="lazy"
+          />
+          <span>
+            {t('nav.title')}
+            <span className="contact-band__year">-2024</span>
+          </span>
+        </Link>
       </div>
     </section>
   );

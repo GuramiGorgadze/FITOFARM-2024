@@ -1,90 +1,167 @@
 @use '../abstracts' as *;
 
-// "Call us" band (Info.jsx) and the contact pieces it shares with the
-// contact page: phone numbers set large, addresses linked to the map.
-.contact-band {
-  &__grid {
-    display: grid;
-    gap: var(--space-8) var(--grid-gap);
+// =============================================================================
+// Contact band: deep logo green with a faint pattern of herb sprigs that fades
+// in behind the brand mark on the right.
+// =============================================================================
 
-    @include up($bp-lg) {
-      grid-template-columns: 5fr 7fr;
-    }
+.contact-band {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-block: var(--space-section);
+
+  // sprigs: thin white strokes with a few gold buds, tiled and tilted
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -60px;
+    z-index: -1;
+    pointer-events: none;
+    transform: rotate(-6deg);
+    background-size: 140px 140px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg stroke='%23ffffff' stroke-width='1' fill='none' stroke-linecap='round' opacity='0.14'%3E%3Cpath d='M26 134C34 106 44 82 56 62C64 48 70 36 82 24'/%3E%3Cg transform='translate(34,112) rotate(-28)'%3E%3Cpath d='M0 0C3 -6 3 -13 0 -19C-3 -13 -3 -6 0 0Z'/%3E%3C/g%3E%3Cg transform='translate(34,112) rotate(35)'%3E%3Cpath d='M0 0C3 -6 3 -13 0 -19C-3 -13 -3 -6 0 0Z'/%3E%3C/g%3E%3Cg transform='translate(48,88) rotate(-32)'%3E%3Cpath d='M0 0C3 -6 3 -13 0 -19C-3 -13 -3 -6 0 0Z'/%3E%3C/g%3E%3Cg transform='translate(48,88) rotate(38)'%3E%3Cpath d='M0 0C3 -6 3 -13 0 -19C-3 -13 -3 -6 0 0Z'/%3E%3C/g%3E%3Cg transform='translate(64,58) rotate(-30)'%3E%3Cpath d='M0 0C2.6 -5.5 2.6 -11 0 -16C-2.6 -11 -2.6 -5.5 0 0Z'/%3E%3C/g%3E%3Cg transform='translate(64,58) rotate(34)'%3E%3Cpath d='M0 0C2.6 -5.5 2.6 -11 0 -16C-2.6 -11 -2.6 -5.5 0 0Z'/%3E%3C/g%3E%3Cpath d='M114 16C106 32 100 44 90 58'/%3E%3Cg transform='translate(107,28) rotate(150)'%3E%3Cpath d='M0 0C2.2 -4.6 2.2 -9.2 0 -13.4C-2.2 -9.2 -2.2 -4.6 0 0Z'/%3E%3C/g%3E%3Cg transform='translate(107,28) rotate(215)'%3E%3Cpath d='M0 0C2.2 -4.6 2.2 -9.2 0 -13.4C-2.2 -9.2 -2.2 -4.6 0 0Z'/%3E%3C/g%3E%3Cg transform='translate(96,46) rotate(155)'%3E%3Cpath d='M0 0C2 -4 2 -8 0 -12C-2 -8 -2 -4 0 0Z'/%3E%3C/g%3E%3Cg transform='translate(96,46) rotate(210)'%3E%3Cpath d='M0 0C2 -4 2 -8 0 -12C-2 -8 -2 -4 0 0Z'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='82' cy='24' r='2' fill='%23fbbc05' opacity='0.5'/%3E%3Ccircle cx='90' cy='58' r='1.6' fill='%23fbbc05' opacity='0.4'/%3E%3C/svg%3E");
+    mask-image: radial-gradient(ellipse 900px 700px at 88% 50%, #000 30%, transparent 72%);
+    -webkit-mask-image: radial-gradient(ellipse 900px 700px at 88% 50%, #000 30%, transparent 72%);
   }
 
-  &__intro p {
-    max-width: 30em;
-    margin-top: var(--space-4);
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+
+    @include up($bp-md) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
   }
 
   &__details {
     display: grid;
-    align-content: start;
-    justify-items: start;
-    gap: var(--space-5);
+    gap: var(--space-8);
+    max-width: 30rem;
   }
 
-  &__email {
-    @include tap-target;
-    font-size: var(--text-lead);
-  }
-}
+  &__links {
+    display: grid;
+    padding-top: var(--space-6);
+    border-top: var(--border-width) solid var(--color-border);
 
-.phone-list {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-height: var(--tap-target);
+      font-size: var(--font-size-16);
+      color: var(--color-link);
+      text-decoration: none;
 
-  a {
-    @include tap-target;
-    font-family: var(--font-heading);
-    font-weight: 900;
-    font-size: clamp(1.625rem, 1.15rem + 1.8vw, 2.5rem);
-    line-height: 1.2;
-    font-variant-numeric: tabular-nums;
-    color: var(--color-heading);
-    text-decoration: none;
-    white-space: nowrap;
+      .bi {
+        color: var(--color-brand);
+      }
 
-    &:hover {
-      color: var(--color-link-hover);
-      text-decoration: underline;
-      text-decoration-thickness: 2px;
+      span {
+        background: linear-gradient(var(--color-accent), var(--color-accent)) no-repeat left
+          bottom / 0 1px;
+        transition: background-size 350ms var(--ease-out);
+      }
+
+      &:hover {
+        color: var(--color-link);
+
+        span {
+          background-size: 100% 1px;
+        }
+      }
     }
   }
-}
 
-.address-list {
-  display: grid;
-  gap: var(--space-5) var(--grid-gap);
-  align-self: stretch;
-  margin: 0;
-  padding-top: var(--space-5);
-  border-top: var(--border-width) solid var(--color-border);
+  // logo on its white tile and the name; first on phones
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-4);
+    order: -1;
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--color-heading);
+    text-decoration: none;
 
-  @include up($bp-sm) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+    &:not(:lang(ka)) {
+      text-transform: uppercase;
+    }
 
-  dt {
-    margin-bottom: var(--space-1);
-    @include label(var(--text-caption));
-    color: var(--color-fg-muted);
-  }
-
-  dd {
-    margin: 0;
-  }
-
-  a {
-    @include tap-target;
-    color: var(--color-fg);
-    text-decoration-color: var(--color-border-strong);
+    @include up($bp-md) {
+      order: 0;
+      padding-left: var(--grid-gap);
+      border-left: var(--border-width) solid var(--color-border);
+      min-height: 8rem;
+    }
 
     &:hover {
-      color: var(--color-link-hover);
-      text-decoration-color: currentColor;
+      color: var(--color-heading);
+    }
+
+    img {
+      flex: none;
+      width: clamp(3.5rem, 2.8rem + 2vw, 4.5rem);
+      height: auto;
+      padding: 0.3rem;
+      background: var(--color-white);
+      border-radius: var(--radius-sm);
+    }
+  }
+
+  &__year {
+    color: var(--color-accent);
+  }
+}
+
+// address with a pin: a small gold title over the street, linked to the map
+.address-list {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.address {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+
+  &__icon {
+    flex: none;
+    margin-top: 0.1rem;
+    font-size: 1.2rem;
+    line-height: 1;
+    color: var(--color-fg-brand);
+  }
+
+  &__title {
+    margin-bottom: var(--space-1);
+    @include label(var(--font-size-12));
+    color: var(--color-fg-brand);
+  }
+
+  &__line {
+    position: relative;
+    font-size: var(--font-size-16);
+    line-height: 1.5;
+    color: var(--color-fg);
+    text-decoration: none;
+
+    // reach 44px tall to tap without moving the text
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -0.875rem 0;
+    }
+
+    &:hover {
+      color: var(--color-link);
+      text-decoration: underline;
     }
   }
 }

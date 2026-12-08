@@ -98,16 +98,17 @@ function AnnotationTable({ table }) {
   );
 }
 
-// The package leaflet, laid out like the printed insert: a contents list on
-// the side (wide screens) and numbered sections.
+// The package leaflet on white, as on the first website: a centred title with
+// the gold bar, the product's name and form, then each section under a small
+// green heading, divided by hairlines.
 function ProductAnnotation({ data }) {
   const { t } = useTranslation();
+
   if (!data) {
     return null;
   }
 
   const { name, nameLatin, category, form, lead, sections = [] } = data;
-  const ids = sections.map((section, i) => `annotation-${section.id ?? i + 1}`);
 
   return (
     <section
@@ -115,80 +116,53 @@ function ProductAnnotation({ data }) {
       id="full-anotation"
       aria-labelledby="full-anotation-title"
     >
-      <div className="product-annotation__layout container">
-        {sections.length > 2 && (
-          <nav
-            className="product-annotation__toc"
-            aria-label={t('terms.toc.label')}
+      <div className="container container--text">
+        <header className="product-annotation__header">
+          <h2
+            id="full-anotation-title"
+            className="title-lg"
           >
-            <p className="product-annotation__toc-label">{t('terms.toc.label')}</p>
-            <ol>
-              {sections.map((section, i) => (
-                <li key={ids[i]}>
-                  <a href={`#${ids[i]}`}>{section.title}</a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-        )}
+            {t('productAnnotation')}
+          </h2>
+          <span
+            className="gold-bar gold-bar--center"
+            aria-hidden="true"
+          />
+        </header>
 
-        <div className="product-annotation__sheet">
-          <header className="product-annotation__header">
-            <h2
-              id="full-anotation-title"
-              className="product-annotation__title title-lg"
-            >
-              {t('productAnnotation')}
-            </h2>
+        <div className="product-annotation__intro">
+          {category && <p className="product-annotation__category">{category}</p>}
+          {name && (
+            <p className="product-annotation__name">
+              „{name}“{nameLatin && <span> / „{nameLatin}“</span>}
+            </p>
+          )}
+          {form && <p className="product-annotation__form">{form}</p>}
+          {lead && <p className="product-annotation__lead">{lead}</p>}
+        </div>
 
-            {category && <p className="product-annotation__category">{category}</p>}
+        {sections.map((section, i) => (
+          <section
+            className="product-annotation__section"
+            key={section.id ?? i}
+          >
+            <h3 className="product-annotation__section-title eyebrow">{section.title}</h3>
 
-            {name && (
-              <p className="product-annotation__name">
-                „{name}“{nameLatin && <span> / „{nameLatin}“</span>}
-              </p>
+            {section.text && (
+              <p className="product-annotation__section-text">{renderMultiline(section.text)}</p>
             )}
 
-            {form && <p className="product-annotation__form">{form}</p>}
-            {lead && <p className="product-annotation__lead">{lead}</p>}
-          </header>
+            {section.list && section.list.length > 0 && (
+              <ul className="product-annotation__section-list bullet-list">
+                {section.list.map((item, j) => (
+                  <li key={j}>{item}</li>
+                ))}
+              </ul>
+            )}
 
-          <div className="product-annotation__sections">
-            {sections.map((section, i) => (
-              <section
-                className="product-annotation__section"
-                id={ids[i]}
-                key={ids[i]}
-              >
-                <h3 className="product-annotation__section-title">
-                  <span
-                    className="product-annotation__num tabular"
-                    aria-hidden="true"
-                  >
-                    {i + 1}
-                  </span>
-                  {section.title}
-                </h3>
-
-                {section.text && (
-                  <p className="product-annotation__section-text">
-                    {renderMultiline(section.text)}
-                  </p>
-                )}
-
-                {section.list && section.list.length > 0 && (
-                  <ul className="product-annotation__section-list bullet-list">
-                    {section.list.map((item, j) => (
-                      <li key={j}>{item}</li>
-                    ))}
-                  </ul>
-                )}
-
-                {section.table && <AnnotationTable table={section.table} />}
-              </section>
-            ))}
-          </div>
-        </div>
+            {section.table && <AnnotationTable table={section.table} />}
+          </section>
+        ))}
       </div>
     </section>
   );

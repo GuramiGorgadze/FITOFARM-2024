@@ -20,10 +20,18 @@
   }
 }
 
+@mixin hover {
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
 // ---- layout ---------------------------------------------------------------
 @mixin container($max: var(--container)) {
   width: 100%;
-  max-width: $max;
+  max-width: calc(#{$max} + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
@@ -34,11 +42,10 @@
   outline-offset: $offset;
 }
 
-// colour-only state changes (flat design: no movement, no shadows)
 @mixin transition($props...) {
   $list: ();
   @each $prop in $props {
-    $list: list.append($list, $prop var(--duration-fast) var(--ease-standard), $separator: comma);
+    $list: list.append($list, $prop var(--duration-base) var(--ease-out), $separator: comma);
   }
   transition: $list;
 }
@@ -62,6 +69,56 @@
   border: 0;
 }
 
+// ---- grounds ----------------------------------------------------------------
+// The graph paper of the first website: a 47px grid of hairlines on pale mint.
+@mixin ground {
+  background-color: var(--color-bg-ground);
+  background-image:
+    linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid-line) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  background-position: center top;
+}
+
+// The footer's dot grid on the deeper mint.
+@mixin dots {
+  background-color: var(--color-bg-mint);
+  background-image: radial-gradient(var(--color-dot) 1.5px, transparent 1.5px);
+  background-size: var(--dot-size) var(--dot-size);
+}
+
+// ---- the hard shadow ----------------------------------------------------------
+// A flat dark block set off down-right of a card, photo or button, with the
+// asymmetric corners of the first website. Interactive blocks rise on hover,
+// the corners swap and the block turns green; the block itself stays put.
+@mixin hard-shadow($offset: var(--offset-lg), $shape: var(--shape-leaf)) {
+  border-radius: $shape;
+  box-shadow: $offset $offset 0 var(--color-shadow);
+}
+
+@mixin lift($offset: var(--offset-lg), $shape: var(--shape-leaf-flip), $trigger: '&:hover') {
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    border-radius var(--duration-base) var(--ease-out);
+
+  @media (hover: hover) {
+    #{$trigger} {
+      transform: translate(calc(var(--lift) * -1), calc(var(--lift) * -1));
+      border-radius: $shape;
+      box-shadow: calc(#{$offset} + var(--lift)) calc(#{$offset} + var(--lift)) 0
+        var(--color-shadow-hover);
+    }
+  }
+
+  @include reduced-motion {
+    #{$trigger} {
+      transform: none;
+      box-shadow: $offset $offset 0 var(--color-shadow-hover);
+    }
+  }
+}
+
 // ---- type -----------------------------------------------------------------
 // Headings use TBC Contractica CAPS Black. Size comes from a type-role token.
 @mixin heading($size: var(--text-h2), $leading: var(--leading-heading)) {
@@ -80,15 +137,16 @@
   }
 }
 
-// Small CAPS Black label (table headers, field labels, footer titles).
-// Never uppercase Georgian: the browser would switch it to Mtavruli code
-// points, which the CAPS font does not contain.
+// Small bold label in the text face, as the first website set its eyebrows,
+// buttons and footer titles (CAPS Black stays for headings). Never uppercase
+// Georgian: the browser would switch it to Mtavruli code points, which the
+// fonts do not contain.
 @mixin label($size: var(--text-label)) {
-  font-family: var(--font-heading);
-  font-weight: 900;
+  font-family: var(--font-body);
+  font-weight: 700;
   font-size: $size;
-  line-height: 1.3;
-  letter-spacing: 0.02em;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
 
   &:not(:lang(ka)) {
     letter-spacing: 0.06em;
@@ -96,11 +154,50 @@
   }
 }
 
+// "—— label": the short green line and small bold label above a heading
+@mixin eyebrow($line: 1.875rem) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  @include label;
+  color: var(--color-fg-brand);
+
+  &::before {
+    content: '';
+    flex: none;
+    width: $line;
+    height: 3px;
+    border-radius: var(--radius-full);
+    background: var(--color-brand);
+  }
+}
+
+// The gold bar under titles
+@mixin gold-bar($width: 4.5rem, $height: 5px) {
+  display: block;
+  width: $width;
+  height: $height;
+  border-radius: var(--radius-full);
+  background: var(--color-rule);
+}
+
 // ---- surfaces ---------------------------------------------------------------
-@mixin card {
+@mixin card($offset: var(--offset-md)) {
   background: var(--card-bg);
   border: var(--border-width) solid var(--card-border);
-  border-radius: var(--card-radius);
+  @include hard-shadow($offset);
+}
+
+// small white capsule: rating, language, chips
+@mixin pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  padding: var(--space-1) var(--space-4);
+  background: var(--pill-bg);
+  border: var(--border-width) solid var(--pill-border);
+  border-radius: var(--radius-full);
 }
 
 // ---- form fields ------------------------------------------------------------
@@ -109,13 +206,13 @@
   min-height: var(--field-height);
   padding: var(--space-3) var(--space-4);
   font-family: var(--font-body);
-  font-size: var(--text-body);
+  font-size: var(--font-size-16);
   line-height: 1.4;
-  color: var(--color-fg);
+  color: var(--color-heading);
   background: var(--field-bg);
   border: var(--border-width) solid var(--field-border);
   border-radius: var(--field-radius);
-  @include transition(border-color);
+  @include transition(border-color, background-color);
 
   &::placeholder {
     color: var(--color-fg-muted);
@@ -129,7 +226,8 @@
   &:focus {
     outline: var(--focus-ring-width) solid var(--color-focus);
     outline-offset: 0;
-    border-color: var(--field-border-focus);
+    border-color: var(--color-brand);
+    background: var(--field-bg-focus);
   }
 
   &[aria-invalid='true'] {
@@ -139,66 +237,85 @@
 
 @mixin field-label {
   @include label;
-  color: var(--color-fg);
+  color: var(--color-heading);
 }
 
 // ---- section contexts ---------------------------------------------------------
-// Dark bands (footer, origin panel): re-map the semantic layer; components follow.
+// The deep green band: re-map the semantic layer; components follow.
 @mixin inverse-context {
   --color-heading: var(--color-white);
-  --color-fg: var(--color-mint-50);
+  --color-fg: var(--color-mint-200);
   --color-fg-muted: var(--color-mint-200);
+  --color-fg-brand: var(--color-gold-400);
+  --color-brand: var(--color-green-300);
   --color-link: var(--color-white);
-  --color-link-hover: var(--color-mint-200);
-  --color-star: var(--color-gold-400);
-  --color-border: var(--color-white-a18);
+  --color-link-hover: var(--color-gold-400);
+  --color-border: var(--color-white-a12);
   --color-focus: var(--color-gold-400);
   color: var(--color-fg);
   background-color: var(--color-bg-inverse);
 }
 
-// Mint bands: headings take the deep green of the brand.
-@mixin brand-context {
-  --color-heading: var(--color-forest-900);
-  --color-border: var(--color-forest-900-a16);
-  background-color: var(--color-bg-brand);
+// The deeper mint of the footer: small green text and grey text step darker
+@mixin mint-context {
+  --color-fg: var(--color-ink-700);
+  --color-fg-muted: var(--color-ink-700);
+  --color-fg-brand: var(--color-green-800);
+  --color-link: var(--color-ink-700);
+  --color-link-hover: var(--color-ink-900);
+  --color-focus: var(--color-green-800);
+  @include dots;
 }
 
-// ---- contents list beside long documents (legal pages, product leaflet) -----------------
+// ---- contents list beside long documents (legal pages) ----------------------------
+// A white card with a gold top edge; the current section is marked in gold.
 @mixin side-toc {
   display: grid;
   align-content: start;
-  padding: var(--space-5);
-  background: var(--color-bg-subtle);
+  gap: var(--space-1);
+  padding: var(--space-5) var(--space-3) var(--space-4);
+  background: var(--color-bg);
+  border: var(--border-width) solid var(--color-border);
+  border-top: 3px solid var(--color-accent);
   border-radius: var(--radius-sm);
 
   @include up($bp-lg) {
     position: sticky;
-    top: calc(var(--nav-offset, var(--header-height)) + var(--space-6));
-    max-height: calc(100vh - var(--nav-offset, var(--header-height)) - var(--space-12));
+    top: calc(var(--nav-offset, var(--header-height)) + var(--space-8));
+    max-height: calc(100vh - var(--nav-offset, var(--header-height)) - var(--space-16));
     overflow-y: auto;
-    padding: 0;
-    background: none;
   }
 
   a {
+    position: relative;
     @include tap-target(flex);
-    padding: var(--space-1) 0 var(--space-1) var(--space-4);
+    padding: var(--space-1) var(--space-3);
     font-size: var(--text-small);
     line-height: 1.4;
     color: var(--color-fg);
     text-decoration: none;
-    border-left: var(--border-width-strong) solid var(--color-mint-200);
-    @include transition(color, border-color);
+    border-radius: var(--radius-xs);
+    @include transition(color, background-color);
 
     &:hover {
-      color: var(--color-link);
-      border-left-color: var(--color-border-strong);
+      color: var(--color-heading);
+      background: var(--color-ink-a04);
     }
 
     &.active {
-      color: var(--color-primary);
-      border-left-color: var(--color-primary);
+      color: var(--color-heading);
+      background: var(--color-bg-highlight);
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 22%;
+        bottom: 22%;
+        width: 3px;
+        border-radius: var(--radius-full);
+        background: var(--color-accent);
+      }
     }
   }
 }

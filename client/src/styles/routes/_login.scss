@@ -1,26 +1,39 @@
 @use '../abstracts' as *;
 
+// Admin sign-in: centred title with the gold bar, the form on a white card.
 .admin-login {
   display: grid;
   place-items: center;
+  min-height: 60vh;
   padding: var(--space-section) var(--gutter);
+  @include ground;
 
   &__inner {
-    @include card;
     display: flex;
     flex-direction: column;
-    gap: var(--space-5);
+    gap: var(--space-8);
     width: min(100%, 26rem);
-    padding: var(--card-padding);
   }
 
   &__title {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-5);
+    // h2 size: "Admin-Anmeldung" has to fit the 26rem column
     @include heading(var(--text-h2));
+    text-align: center;
+
+    &::after {
+      content: '';
+      @include gold-bar;
+    }
   }
 
   &__form {
     display: flex;
     flex-direction: column;
+    padding: var(--card-padding);
+    @include card(var(--offset-lg));
 
     .admin-form__btn {
       width: 100%;

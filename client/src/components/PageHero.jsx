@@ -1,17 +1,19 @@
 import React from 'react';
 import clsx from 'clsx';
 
-// Title band of the inner pages, on the brand's mint: an optional kicker line,
-// the page title in CAPS and a short introduction.
-function PageHero({ kicker, title, lead, className, children }) {
+// Title of the inner pages, as on the first website: an optional eyebrow, the
+// title in CAPS, centred, with the gold bar under it. Sits on the page's own
+// ground; anything passed as children follows the bar (a date, an intro).
+function PageHero({ kicker, title, className, children }) {
   return (
-    <header className={clsx('page-hero is-brand', className)}>
-      <div className="page-hero__inner container">
-        {kicker && <p className="page-hero__kicker">{kicker}</p>}
-        <h1 className="page-hero__title title-xl">{title}</h1>
-        {lead && <p className="page-hero__lead lead">{lead}</p>}
-        {children}
-      </div>
+    <header className={clsx('page-head', className)}>
+      {kicker && <p className="eyebrow eyebrow--center">{kicker}</p>}
+      <h1 className="page-head__title title-xl">{title}</h1>
+      <span
+        className="gold-bar gold-bar--center"
+        aria-hidden="true"
+      />
+      {children}
     </header>
   );
 }
