@@ -5,8 +5,6 @@ import ProductLabel from './ProductLabel';
 import Disclaimer from './Disclaimer';
 import RatingBadge from './RatingBadge';
 import RatingsPanel from './RatingsPanel';
-import useDocumentTitle from '../hooks/useDocumentTitle';
-import useMetaDescription from '../hooks/useMetaDescription';
 import useProductSchema from '../hooks/useProductSchema';
 import useProductRatingSummary from '../hooks/useProductRatingSummary';
 import { SPEC_ROWS, getPurchase, localized, resolveLang } from '../data/products';
@@ -19,11 +17,6 @@ function ProductView({ product }) {
   const { t, i18n } = useTranslation();
   const lang = resolveLang(i18n.language);
   const handle = product?.handle;
-
-  useDocumentTitle(
-    product?.title?.[lang] ? `${product.title[lang]} — ${t('seo.productSingle')}` : undefined
-  );
-  useMetaDescription(product?.shortDescription?.[lang]);
 
   const [ratingSummary, refreshRatingSummary] = useProductRatingSummary(handle);
   useProductSchema(product, lang, ratingSummary);

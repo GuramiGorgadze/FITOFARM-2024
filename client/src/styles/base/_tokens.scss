@@ -51,11 +51,12 @@
   --color-gold-a16: rgb(251 188 5 / 0.16);
   --color-white-a12: rgb(255 255 255 / 0.12);
 
-  // Typefaces: TBC Contractica Regular for reading, CAPS Black for display
+  // Typefaces: TBC Contractica Regular for reading, CAPS Black for display;
+  // Onest Cyrillic sets the Russian letters TBC does not have (_fonts.scss)
   --font-family-text:
-    'TBC Contractica', 'Onest Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    'TBC Contractica', 'Onest Cyrillic', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-family-caps:
-    'TBC Contractica Caps', 'Onest Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    'TBC Contractica Caps', 'Onest Cyrillic', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   // Type sizes (16px root)
   --font-size-12: 0.75rem;

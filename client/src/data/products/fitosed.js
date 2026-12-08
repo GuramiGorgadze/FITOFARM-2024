@@ -18,7 +18,7 @@ const fitosed = {
     pharmacologicalGroup: {
       ka: 'მცენარეული წარმოშობის სედატიური და სპაზმოლიდური საშუალება.',
       en: 'Sedative and antispasmodic agent of plant origin.',
-      ru: 'седативное и спазмолитическое средство растительного происхождения.',
+      ru: 'Седативное и спазмолитическое средство растительного происхождения.',
       de: 'Sedatives und krampflösendes Mittel pflanzlichen Ursprungs.',
     },
     manufacturerCountry: {

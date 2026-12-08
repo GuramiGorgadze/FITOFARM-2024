@@ -3,6 +3,7 @@ dotenv.config();
 
 import express from "express";
 import cors from "cors";
+import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import compression from "compression";
@@ -60,11 +61,47 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const frontendPath = path.join(__dirname, "../client/dist");
 
-app.use(express.static(frontendPath));
+// Hashed build files never change: let browsers keep them.
+app.use(
+  "/assets",
+  express.static(path.join(frontendPath, "assets"), {
+    immutable: true,
+    maxAge: "1y",
+  }),
+);
+// Fonts, icons, robots.txt, sitemap.xml… Pages are handled below.
+app.use(express.static(frontendPath, { index: false, redirect: false }));
 
-// React Router fallback
+// Pages. The build writes one HTML file per page and language
+// (dist/about/index.html, dist/en/about/index.html, …) with that page's
+// title, description and hreflang links already in the <head>
+// (client/scripts/prerender.js); the app takes over in the browser.
 app.get("/{*splat}", (req, res) => {
-  res.sendFile(path.join(frontendPath, "index.html"));
+  const urlPath = req.path;
+  const queryStart = req.originalUrl.indexOf("?");
+  const query = queryStart === -1 ? "" : req.originalUrl.slice(queryStart);
+
+  // one address per page: no trailing or doubled slashes, and Georgian lives
+  // at the root (/ka/about -> /about)
+  let canonical = `/${urlPath.split("/").filter(Boolean).join("/")}`;
+  if (canonical === "/ka" || canonical.startsWith("/ka/")) {
+    canonical = canonical.slice(3) || "/";
+  }
+  if (canonical !== urlPath) {
+    return res.redirect(301, canonical + query);
+  }
+
+  const page = path.join(frontendPath, urlPath, "index.html");
+  if (page.startsWith(frontendPath + path.sep) && fs.existsSync(page)) {
+    return res.sendFile(page);
+  }
+
+  // unknown address: a real 404, the app shows its "page not found" view
+  const notFound = path.join(frontendPath, "404.html");
+  if (fs.existsSync(notFound)) {
+    return res.status(404).sendFile(notFound);
+  }
+  return res.sendFile(path.join(frontendPath, "index.html"));
 });
 
 // Error handler

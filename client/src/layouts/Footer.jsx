@@ -1,8 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
 import Logo from '../assets/logo.webp';
-import { RatingBadge } from '../components';
+import { RatingBadge, LangLink } from '../components';
 import { useRatings } from '../context/RatingsContext';
 import { OFFICES, telHref } from '../data/contact';
 
@@ -51,20 +50,20 @@ function Footer() {
           </h2>
           <ul>
             <li>
-              <Link
+              <LangLink
                 className="site-footer__link"
                 to="/privacy-policy"
               >
                 {t('footer.privacyPolicy')}
-              </Link>
+              </LangLink>
             </li>
             <li>
-              <Link
+              <LangLink
                 className="site-footer__link"
                 to="/terms"
               >
                 {t('footer.terms')}
-              </Link>
+              </LangLink>
             </li>
           </ul>
         </nav>
@@ -96,12 +95,12 @@ function Footer() {
           <h2 className="site-footer__title">{t('footer.contactTitle')}</h2>
           <ul>
             <li>
-              <Link
+              <LangLink
                 className="site-footer__link"
                 to="/contact"
               >
                 {t('footer.contact')}
-              </Link>
+              </LangLink>
             </li>
             {phoneLinks}
           </ul>
@@ -144,7 +143,7 @@ function Footer() {
         </div>
 
         <div className="site-footer__brand">
-          <Link
+          <LangLink
             to="/"
             className="site-footer__wordmark"
           >
@@ -159,7 +158,7 @@ function Footer() {
               {t('nav.title')}
               <span className="site-footer__year">-2024</span>
             </span>
-          </Link>
+          </LangLink>
           <RatingBadge
             summary={siteSummary}
             to="/ratings"

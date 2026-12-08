@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { LangLink } from '../components';
 import { useTranslation } from 'react-i18next';
 import { useLoader } from '../context/LoaderContext';
 
@@ -20,7 +20,7 @@ function NotFound() {
             aria-hidden="true"
           />
           <p>{t('notFound.text')}</p>
-          <Link
+          <LangLink
             to="/"
             className="btn"
           >
@@ -29,7 +29,7 @@ function NotFound() {
               aria-hidden="true"
             />
             {t('notFound.button')}
-          </Link>
+          </LangLink>
         </div>
 
         <div

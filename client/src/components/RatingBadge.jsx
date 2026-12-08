@@ -1,11 +1,11 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import LangLink from './LangLink';
 import { useTranslation } from 'react-i18next';
 import StarRating from './StarRating';
 
 // Compact "stars + average + count" pill.
 //   summary: { average, count }
-//   to:      router path (renders <Link>)   |   href: in-page anchor (renders <a>)
+//   to:      site path (renders a link in the page's language)   |   href: in-page anchor (renders <a>)
 //   variant: 'hero' | 'footer' | 'card' | 'product'  (styling only)
 function RatingBadge({ summary, to, href, variant = 'hero', emptyLabel }) {
   const { t } = useTranslation();
@@ -39,13 +39,13 @@ function RatingBadge({ summary, to, href, variant = 'hero', emptyLabel }) {
 
   if (to) {
     return (
-      <Link
+      <LangLink
         className={className}
         to={to}
         aria-label={ariaLabel}
       >
         {content}
-      </Link>
+      </LangLink>
     );
   }
 

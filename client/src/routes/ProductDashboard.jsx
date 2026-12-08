@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import { useLocalize } from '../hooks/useLang';
 import { createProduct, uploadImage } from '../api/api';
 import { useAuth } from '../context/AuthContext';
 import { useLoader } from '../context/LoaderContext';
@@ -112,6 +113,7 @@ function ProductDashboard() {
   const { t } = useTranslation();
   const { logout } = useAuth();
   const navigate = useNavigate();
+  const localize = useLocalize();
   const { useFakeLoader } = useLoader();
 
   useEffect(() => useFakeLoader(), []);
@@ -131,7 +133,7 @@ function ProductDashboard() {
 
   const handleLogout = async () => {
     await logout();
-    navigate('/login');
+    navigate(localize('/login'));
   };
 
   // ---- simple field updates ----

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { SITE_URL, absoluteUrl, localizePath } from '../seo/site';
 
 const SCHEMA_ID = 'schema-product';
 
@@ -17,25 +18,29 @@ function removeJsonLd() {
   document.getElementById(SCHEMA_ID)?.remove();
 }
 
+// schema.org Product for a product page, with its rating once there is one.
 function useProductSchema(product, lang, rating) {
   useEffect(() => {
     const name = product?.title?.[lang];
-    if (!name) return;
+    if (!name) return undefined;
+
+    const brand = product.brandName?.[lang]?.primary;
 
     setJsonLd({
       '@context': 'https://schema.org',
       '@type': 'Product',
       name,
       description: product.shortDescription?.[lang],
-      image: product.images,
-      brand: product.brandName?.[lang]?.primary
-        ? { '@type': 'Brand', name: product.brandName[lang].primary }
-        : undefined,
+      url: absoluteUrl(localizePath(`/products/${product.handle}`, lang)),
+      image: product.images?.length ? product.images : undefined,
+      brand: brand ? { '@type': 'Brand', name: brand } : undefined,
+      manufacturer: { '@id': `${SITE_URL}/#organization` },
+      countryOfOrigin: 'GE',
       aggregateRating:
         rating?.count > 0
           ? {
               '@type': 'AggregateRating',
-              ratingValue: rating.average,
+              ratingValue: Number(rating.average.toFixed(1)),
               reviewCount: rating.count,
               bestRating: 5,
               worstRating: 1,

@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useLayoutEffect } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
 import flagEN from '../assets/flags/flag-en.webp';
@@ -9,6 +9,9 @@ import flagKA from '../assets/flags/flag-ka.webp';
 import Logo from '../assets/logo.webp';
 import useFitText from '../hooks/useFitText';
 import { telHref } from '../data/contact';
+import { LangLink, LangNavLink } from '../components';
+import useLang from '../hooks/useLang';
+import { localizePath, splitLang } from '../seo/site';
 
 const languages = [
   { code: 'ka', label: 'ქართული', flag: flagKA },
@@ -28,11 +31,12 @@ const NAV_LINKS = [
 ];
 
 function Navbar() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
+  const { pathname, search, hash } = useLocation();
+  const currentLangCode = useLang();
 
   const [isLangOpen, setIsLangOpen] = useState(false);
   const [isCallOpen, setIsCallOpen] = useState(false);
-  const [currentLangCode, setCurrentLangCode] = useState(i18n.resolvedLanguage || i18n.language);
   const langRef = useRef(null);
   const callRef = useRef(null);
   const headerRef = useRef(null);
@@ -41,19 +45,11 @@ function Navbar() {
 
   const phones = [t('info.phone1'), t('info.phone2')];
 
-  useEffect(() => {
-    const handleLanguageChanged = (lng) => setCurrentLangCode(lng);
-    i18n.on('languageChanged', handleLanguageChanged);
-    return () => i18n.off('languageChanged', handleLanguageChanged);
-  }, [i18n]);
+  const currentLanguage = languages.find((lang) => lang.code === currentLangCode) || languages[0];
 
-  // keep <html lang> in sync so fonts, hyphenation and screen readers follow
-  useEffect(() => {
-    document.documentElement.lang = currentLangCode?.split('-')[0] || 'ka';
-  }, [currentLangCode]);
-
-  const currentLanguage =
-    languages.find((lang) => lang.code === currentLangCode?.split('-')[0]) || languages[0];
+  // the same page in another language: /about -> /en/about, #anchors kept
+  const { path: pagePath } = splitLang(pathname);
+  const hrefIn = (code) => `${localizePath(pagePath, code)}${search}${hash}`;
 
   // the tagline runs exactly as wide as the name above it
   useFitText(taglineRef, { widthRef: nameRef, min: 7, max: 12, watch: [currentLangCode] });
@@ -82,12 +78,6 @@ function Navbar() {
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, []);
-
-  const handleLanguageChange = (code) => {
-    i18n.changeLanguage(code);
-    localStorage.setItem('lang', code);
-    setIsLangOpen(false);
-  };
 
   // Publish the header's real height (it grows to two rows on small screens)
   // so in-page anchors (#full-anotation, #ratings) can scroll to just below it.
@@ -122,7 +112,7 @@ function Navbar() {
       </a>
 
       <div className="site-header__bar">
-        <Link
+        <LangLink
           to="/"
           className="brand"
         >
@@ -149,19 +139,19 @@ function Navbar() {
               {t('nav.slogan')}
             </span>
           </span>
-        </Link>
+        </LangLink>
 
         <nav
           className="site-nav"
           aria-label={t('nav.menu')}
         >
           {NAV_LINKS.map((link) => (
-            <NavLink
+            <LangNavLink
               key={link.to}
               to={link.to}
             >
               {t(link.key)}
-            </NavLink>
+            </LangNavLink>
           ))}
         </nav>
 
@@ -200,14 +190,15 @@ function Navbar() {
             >
               {languages.map((lang) => (
                 <li key={lang.code}>
-                  <button
-                    type="button"
+                  <Link
+                    to={hrefIn(lang.code)}
                     lang={lang.code}
+                    hrefLang={lang.code}
                     className={clsx('dropdown__option', {
                       'is-active': currentLanguage.code === lang.code,
                     })}
                     aria-current={currentLanguage.code === lang.code ? 'true' : undefined}
-                    onClick={() => handleLanguageChange(lang.code)}
+                    onClick={() => setIsLangOpen(false)}
                   >
                     <img
                       src={lang.flag}
@@ -215,7 +206,7 @@ function Navbar() {
                       className="lang__flag"
                     />
                     <span>{lang.label}</span>
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>

@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { useLocalize } from '../hooks/useLang';
 import { useAuth } from '../context/AuthContext';
 import { useLoader } from '../context/LoaderContext';
 
@@ -22,6 +23,7 @@ function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const localize = useLocalize();
   const { useFakeLoader } = useLoader();
 
   useEffect(() => useFakeLoader(), []);
@@ -38,7 +40,8 @@ function Login() {
     defaultValues: { email: '', password: '' },
   });
 
-  const redirectTo = location.state?.from?.pathname || '/admin';
+  // back to the page that asked for a login (its address already has the language)
+  const redirectTo = location.state?.from?.pathname || localize('/admin');
 
   const onSubmit = async (data) => {
     setServerError('');

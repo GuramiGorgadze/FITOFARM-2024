@@ -1,8 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
 import { useLoader } from '../context/LoaderContext';
-import { PageHero } from '../components';
+import { PageHero, LangLink } from '../components';
 
 const SECTIONS = [
   { key: 'purpose', domId: 'purpose' },
@@ -106,7 +105,7 @@ function Terms() {
             <h2>{t('terms.sections.noAccounts.title')}</h2>
             <p>
               {noAccountsBefore}
-              <Link to="/privacy-policy">{t('terms.sections.noAccounts.linkText')}</Link>
+              <LangLink to="/privacy-policy">{t('terms.sections.noAccounts.linkText')}</LangLink>
               {noAccountsAfter}
             </p>
           </section>

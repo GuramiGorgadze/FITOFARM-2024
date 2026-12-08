@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import LangLink from './LangLink';
 import { useTranslation } from 'react-i18next';
 import RatingBadge from './RatingBadge';
 import ProductLabel from './ProductLabel';
@@ -43,12 +43,12 @@ function ProductCard({ product, rating, headingLevel = 3 }) {
 
       <div className="product-card__body">
         <Heading className="product-card__title">
-          <Link
+          <LangLink
             className="product-card__link"
             to={`/products/${product.handle}`}
           >
             {title}
-          </Link>
+          </LangLink>
         </Heading>
         {volume && <p className="product-card__volume tabular">{volume}</p>}
         <RatingBadge

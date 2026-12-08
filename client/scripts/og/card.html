@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- The link-preview card (1200×630), drawn like the home page hero. -->
+<!-- make-og-images.mjs fills in the strings and renders one per language. -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: 'TBC Contractica';
+        src: url('../../public/fonts/TBCContractica-Regular.woff2') format('woff2');
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: 'TBC Contractica Caps';
+        src: url('../../public/fonts/TBCContracticaCAPS-Black.woff2') format('woff2');
+        font-weight: 900;
+      }
+      @font-face {
+        font-family: 'Onest Cyrillic';
+        src: url('../../public/fonts/OnestCyrillic-Text.woff2') format('woff2');
+        font-weight: 400;
+        size-adjust: 96%;
+        unicode-range: U+0400-045F, U+2116;
+      }
+      @font-face {
+        font-family: 'Onest Cyrillic';
+        src: url('../../public/fonts/OnestCyrillic-Bold.woff2') format('woff2');
+        font-weight: 700;
+        size-adjust: 97%;
+        unicode-range: U+0400-045F, U+2116;
+      }
+      @font-face {
+        font-family: 'Onest Cyrillic';
+        src: url('../../public/fonts/OnestCyrillic-Black.woff2') format('woff2');
+        font-weight: 900;
+        size-adjust: 102%;
+        unicode-range: U+0400-045F, U+2116;
+      }
+      * { box-sizing: border-box; margin: 0; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        font-family: 'TBC Contractica', 'Onest Cyrillic', sans-serif;
+        font-synthesis: weight;
+        color: #131418;
+        background-color: #f0f9f4;
+        background-image:
+          linear-gradient(to right, #dceae2 1px, transparent 1px),
+          linear-gradient(to bottom, #dceae2 1px, transparent 1px);
+        background-size: 47px 47px;
+        background-position: -10px -24px;
+        position: relative;
+      }
+      .copy { position: absolute; left: 72px; top: 0; bottom: 0; width: 618px;
+        display: flex; flex-direction: column; justify-content: center; }
+      .eyebrow { display: flex; align-items: center; gap: 14px; color: #00803c;
+        font-weight: 700; font-size: 22px; letter-spacing: 0.01em; }
+      .eyebrow::before { content: ''; width: 36px; height: 3px; background: #009444; flex: none; }
+      :lang(en) .eyebrow, :lang(ru) .eyebrow, :lang(de) .eyebrow { text-transform: uppercase; letter-spacing: 0.06em; font-size: 19px; }
+      .mark { font-family: 'TBC Contractica Caps', 'Onest Cyrillic', sans-serif; font-weight: 900;
+        font-size: 92px; line-height: 1.02; margin: 26px 0 0; white-space: nowrap; letter-spacing: -0.005em; }
+      .mark span { color: #009444; }
+      .bar { height: 9px; background: #fbbc05; border-radius: 999px; margin: 26px 0 30px; }
+      .products { font-weight: 700; font-size: 28px; color: #006630; }
+      .site { position: absolute; left: 72px; bottom: 44px; display: flex; align-items: center; gap: 14px;
+        font-weight: 700; font-size: 21px; color: #44474d; letter-spacing: 0.02em; }
+      .site img { width: 44px; height: 44px; }
+      .photo { position: absolute; right: 78px; top: 56px; width: 372px; height: 514px; border-radius: 14px;
+        background: url('../../src/assets/home.webp') center / cover; box-shadow: 12px 12px 0 #2d2f32; }
+    </style>
+  </head>
+  <body>
+    <div class="copy">
+      <p class="eyebrow" id="slogan"></p>
+      <p class="mark"><b id="name"></b><span>-2024</span></p>
+      <div class="bar" id="bar"></div>
+      <p class="products" id="products"></p>
+    </div>
+    <p class="site"><img src="../../src/assets/logo.webp" alt="" />fitofarm2024.ge</p>
+    <div class="photo"></div>
+  </body>
+</html>

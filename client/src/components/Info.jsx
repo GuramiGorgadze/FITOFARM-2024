@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import LangLink from './LangLink';
 import Logo from '../assets/logo.webp';
 import { OFFICES, telHref } from '../data/contact';
 
@@ -77,7 +77,7 @@ function Info() {
           </ul>
         </div>
 
-        <Link
+        <LangLink
           to="/"
           className="contact-band__brand"
         >
@@ -92,7 +92,7 @@ function Info() {
             {t('nav.title')}
             <span className="contact-band__year">-2024</span>
           </span>
-        </Link>
+        </LangLink>
       </div>
     </section>
   );

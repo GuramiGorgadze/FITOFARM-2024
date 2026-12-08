@@ -25,14 +25,14 @@
     "title": "Über uns",
     "whoTitle": "Wer wir sind",
     "whoText1": "FITOFARM-2024 ist ein in Georgien gegründetes Pharmaunternehmen, das sich auf die Herstellung biologisch aktiver Nahrungsergänzungsmittel spezialisiert hat.",
-    "whoText2": "Wir glauben, dass Gesundheit kein Privileg ist - sie ist das Recht eines jeden Menschen. Deshalb entwickeln wir Produkte, die wirksam, sicher und zugänglich sind.",
+    "whoText2": "Wir glauben, dass Gesundheit kein Privileg ist – sie ist das Recht eines jeden Menschen. Deshalb entwickeln wir Produkte, die wirksam, sicher und zugänglich sind.",
     "productsTitle": "Unsere Produkte",
     "productsText": "Die Produktionsstätte von FITOFARM-2024 befindet sich in einer Hochgebirgsregion Georgiens, in der Gemeinde Tkibuli, wo wir in einer ökologisch sauberen Umgebung Produkte mit 100% natürlicher pflanzlicher Zusammensetzung herstellen. Jedes Produkt durchläuft strenge Qualitätskontrollverfahren, um unseren Kunden die besten Erzeugnisse zu liefern.",
     "whyTitle": "Warum man sich für uns entscheidet",
     "reason1Title": "Hohe georgische Qualität – 100 % natürliche pflanzliche Formel.",
-    "reason1Text": "Wir vereinen den Reichtum der georgischen Natur mit modernen pharmazeutischen Herstellungsmethoden nach internationalen Standards, um ein Produkt von Weltklasse zu schaffen, das keine künstlichen Farbstoffe, Konservierungsstoffe oder synthetischen Zusatzstoffe enthält - nur eine natürliche, ökologische und reine Zusammensetzung.",
+    "reason1Text": "Wir vereinen den Reichtum der georgischen Natur mit modernen pharmazeutischen Herstellungsmethoden nach internationalen Standards, um ein Produkt von Weltklasse zu schaffen, das keine künstlichen Farbstoffe, Konservierungsstoffe oder synthetischen Zusatzstoffe enthält – nur eine natürliche, ökologische und reine Zusammensetzung.",
     "reason2Title": "Transparenz und Vertrauenswürdigkeit.",
-    "reason2Text": "Alle Inhaltsstoffe des Produkts sind auf dem Etikett angegeben. Wir verbergen die Zusammensetzung nicht - unsere Kunden sind immer darüber informiert, was sie ihrem Körper zuführen.",
+    "reason2Text": "Alle Inhaltsstoffe des Produkts sind auf dem Etikett angegeben. Wir verbergen die Zusammensetzung nicht – unsere Kunden sind immer darüber informiert, was sie ihrem Körper zuführen.",
     "reason3Title": "Ein registriertes und zertifiziertes Unternehmen.",
     "reason3Text": "FITOFARM-2024 verfügt über alle von den zuständigen georgischen Behörden ausgestellten Genehmigungen. Unsere Produkte entsprechen allen geltenden Normen und Standards. Die Fitosedi-Tropfen sind seit 30 Jahren auf dem internationalen Markt gefragt.",
     "mountainAlt": "Braunglasflaschen auf einer Produktionslinie",
@@ -295,6 +295,14 @@
     "ratings": {
       "title": "Bewertungen — FITOFARM-2024",
       "description": "Lesen Sie Kundenbewertungen zu FITOFARM-2024 und geben Sie Ihre eigene ab."
+    },
+    "login": {
+      "title": "Admin-Anmeldung — FITOFARM-2024",
+      "description": "Anmeldung für Administratoren."
+    },
+    "admin": {
+      "title": "Produktkatalog — FITOFARM-2024",
+      "description": "Verwaltung des Produktkatalogs."
     },
     "productSingle": "FITOFARM-2024"
   },

@@ -25,14 +25,14 @@
     "title": "About Us",
     "whoTitle": "Who We Are",
     "whoText1": "FITOFARM-2024 is a pharmaceutical company established in Georgia, specializing in the production of biologically active dietary supplements (BAS).",
-    "whoText2": "We believe that health is not a privilege - it is the right of every person. That is why we create products that are effective, safe, and accessible.",
+    "whoText2": "We believe that health is not a privilege — it is the right of every person. That is why we create products that are effective, safe, and accessible.",
     "productsTitle": "Our Products",
     "productsText": "The FITOFARM-2024 manufacturing facility is located in a high-mountain region of Georgia, in the Tkibuli municipality, where we produce products with 100% natural plant-based composition in an ecologically clean environment. Each product undergoes strict quality control procedures to ensure we provide our customers with the finest goods.",
     "whyTitle": "Why Choose Us",
-    "reason1Title": "High Georgian quality - 100% natural plant-based formula.",
-    "reason1Text": "We combine the richness of Georgian nature with modern pharmaceutical manufacturing methods to international standards, creating a world-class product that contains no artificial colorants, preservatives, or synthetic additives - only a natural, ecological, and pure composition.",
+    "reason1Title": "High Georgian quality — 100% natural plant-based formula.",
+    "reason1Text": "We combine the richness of Georgian nature with modern pharmaceutical manufacturing methods to international standards, creating a world-class product that contains no artificial colorants, preservatives, or synthetic additives — only a natural, ecological, and pure composition.",
     "reason2Title": "Transparency and Trustworthiness.",
-    "reason2Text": "Every ingredient in the product is listed on the label. We do not hide the composition - our customers are always informed about what they are giving their body.",
+    "reason2Text": "Every ingredient in the product is listed on the label. We do not hide the composition — our customers are always informed about what they are giving their body.",
     "reason3Title": "Registered and certified company.",
     "reason3Text": "FITOFARM-2024 holds all permits issued by the relevant authorities of Georgia. Our products meet all applicable norms and standards. Fitosedi drops have been in demand on the international market for 30 years.",
     "mountainAlt": "Amber glass bottles on a production line",
@@ -292,6 +292,14 @@
     "ratings": {
       "title": "Ratings — FITOFARM-2024",
       "description": "Read customer ratings of FITOFARM-2024 and leave your own."
+    },
+    "login": {
+      "title": "Admin Login — FITOFARM-2024",
+      "description": "Administrator sign-in."
+    },
+    "admin": {
+      "title": "Product Catalog — FITOFARM-2024",
+      "description": "Manage the product catalog."
     },
     "productSingle": "FITOFARM-2024"
   },

@@ -1,8 +1,7 @@
 import React, { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import HomePic from '../assets/home.webp';
-import { Info, RatingBadge, RatingsSection } from '../components';
+import { Info, RatingBadge, RatingsSection, LangLink } from '../components';
 import { useLoader } from '../context/LoaderContext';
 import { useRatings } from '../context/RatingsContext';
 import useFitText from '../hooks/useFitText';
@@ -50,7 +49,7 @@ function Home() {
             <p className="home-hero__lead">{t('home.text1')}</p>
             <p className="home-hero__body">{t('home.text2')}</p>
 
-            <Link
+            <LangLink
               to="/products"
               className="btn home-hero__cta"
             >
@@ -59,7 +58,7 @@ function Home() {
                 className="bi bi-arrow-right"
                 aria-hidden="true"
               />
-            </Link>
+            </LangLink>
           </div>
 
           <div className="home-hero__media media-frame">

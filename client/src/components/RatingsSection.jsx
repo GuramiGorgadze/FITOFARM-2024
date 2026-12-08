@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import LangLink from './LangLink';
 import { useTranslation } from 'react-i18next';
 import { useRatings } from '../context/RatingsContext';
 import RatingBadge from './RatingBadge';
@@ -38,7 +38,7 @@ function RatingsSection() {
         />
 
         <div className="reviews__actions">
-          <Link
+          <LangLink
             to="/ratings"
             className="btn"
           >
@@ -47,14 +47,14 @@ function RatingsSection() {
               className="bi bi-arrow-right"
               aria-hidden="true"
             />
-          </Link>
+          </LangLink>
           {count > 3 && (
-            <Link
+            <LangLink
               to="/ratings"
               className="link-arrow"
             >
               {t('ratings.seeAll')}
-            </Link>
+            </LangLink>
           )}
         </div>
       </div>
