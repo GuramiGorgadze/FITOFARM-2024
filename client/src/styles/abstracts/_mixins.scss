@@ -154,10 +154,12 @@
   }
 }
 
-// "—— label": the short green line and small bold label above a heading
+// "—— label": the short green line and small bold label above a heading.
+// The line keeps to the middle of the first line of text (line height 1.35),
+// so a label that wraps in a narrow column does not pull it down.
 @mixin eyebrow($line: 1.875rem) {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-3);
   @include label;
   color: var(--color-fg-brand);
@@ -167,6 +169,7 @@
     flex: none;
     width: $line;
     height: 3px;
+    margin-top: calc(0.675em - 1.5px);
     border-radius: var(--radius-full);
     background: var(--color-brand);
   }

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useRatings } from '../context/RatingsContext';
 import RatingBadge from './RatingBadge';
 import RatingList from './RatingList';
+import Accent from './Accent';
 
 // Homepage reviews: centred heading with the overall score, the three latest
 // reviews, then "rate us" and a link to all of them.
@@ -19,16 +20,24 @@ function RatingsSection() {
     >
       <div className="container">
         <div className="section-head">
-          <p className="eyebrow">{t('ratings.eyebrow')}</p>
+          {/* the logo's four colours ahead of the line, once on the page */}
+          <p
+            className="eyebrow eyebrow--dots"
+            data-reveal
+          >
+            {t('ratings.eyebrow')}
+          </p>
           <h2
             id="reviews-title"
             className="title-lg"
+            data-reveal
           >
-            {t('ratings.sectionTitle')}
+            <Accent>{t('ratings.sectionTitle')}</Accent>
           </h2>
           <RatingBadge
             summary={siteSummary}
             variant="product"
+            data-reveal
           />
         </div>
 
@@ -37,7 +46,10 @@ function RatingsSection() {
           paginate={false}
         />
 
-        <div className="reviews__actions">
+        <div
+          className="reviews__actions"
+          data-reveal
+        >
           <LangLink
             to="/ratings"
             className="btn"

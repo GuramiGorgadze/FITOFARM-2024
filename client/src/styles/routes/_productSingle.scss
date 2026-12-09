@@ -247,6 +247,7 @@
 // ---- leaflet ------------------------------------------------------------------------------
 .product-annotation {
   background: var(--color-bg);
+  counter-reset: leaflet;
 
   &__header {
     display: grid;
@@ -286,8 +287,43 @@
     border-top: var(--border-width) solid var(--color-border);
   }
 
+  // the section's number on a small tile in place of the eyebrow's line;
+  // the tiles take the logo's colours in turn, as seo.ge numbers its answers
   &__section-title {
     margin: 0;
+    counter-increment: leaflet;
+
+    &::before {
+      content: counter(leaflet, decimal-leading-zero);
+      content: counter(leaflet, decimal-leading-zero) / '';
+      display: grid;
+      place-items: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      // centred on the first line of the title, like the eyebrow's line
+      margin-top: calc(0.675em - 0.875rem);
+      font-size: var(--font-size-12);
+      font-weight: 700;
+      letter-spacing: 0;
+      font-variant-numeric: tabular-nums;
+      color: var(--color-white);
+      background: var(--color-green-700);
+      border-radius: var(--radius-xs);
+    }
+  }
+
+  &__section:nth-of-type(4n + 2) &__section-title::before {
+    background: var(--color-red-700);
+  }
+
+  &__section:nth-of-type(4n + 3) &__section-title::before {
+    color: var(--color-ink-900);
+    background: var(--color-gold-400);
+  }
+
+  &__section:nth-of-type(4n) &__section-title::before {
+    color: var(--color-ink-900);
+    background: var(--color-green-300);
   }
 
   &__section-text {

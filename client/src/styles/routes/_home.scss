@@ -3,13 +3,66 @@
 // =============================================================================
 // Homepage hero on the graph paper: slogan, rating, the name set to the full
 // width of the column over a gold rule, two paragraphs and the call to action;
-// the product photo on a hard shadow beside it.
+// the product photo on a hard shadow beside it. Light falls on the paper in
+// two soft pools, green behind the photo and gold under the words, and drifts
+// slowly; on wide screens the motto runs up the left edge.
 // =============================================================================
 
 .home-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   padding-block: clamp(var(--space-12), 1.5rem + 5vw, var(--space-20))
     clamp(var(--space-16), 2rem + 6vw, var(--space-24));
   border-bottom: var(--border-width) solid var(--color-border);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -10%;
+    z-index: -1;
+    background:
+      radial-gradient(closest-side, rgb(0 148 68 / 0.11), transparent) 88% 22% / 46rem 40rem
+        no-repeat,
+      radial-gradient(closest-side, rgb(251 188 5 / 0.12), transparent) 6% 92% / 38rem 30rem
+        no-repeat;
+    animation: hero-light 22s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  &__motto {
+    display: none;
+
+    @include up($bp-xl) {
+      position: absolute;
+      top: 50%;
+      left: max(var(--space-4), (100% - var(--container)) / 2 - var(--space-16));
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      font-size: var(--font-size-12);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.24em;
+      white-space: nowrap;
+      color: var(--color-fg-muted);
+      writing-mode: vertical-rl;
+      transform: translateY(-50%) rotate(180deg);
+
+      &:not(:lang(ka)) {
+        text-transform: uppercase;
+      }
+
+      // a short green line ahead of the words, like the eyebrows
+      &::before {
+        content: '';
+        width: 2px;
+        height: 1.875rem;
+        border-radius: var(--radius-full);
+        background: var(--color-brand);
+      }
+    }
+  }
 
   // as on the first website, the opening fills the first screen with the
   // words and the photo centred in it
@@ -90,5 +143,17 @@
     @include up($bp-lg) {
       justify-self: end;
     }
+  }
+}
+
+@keyframes hero-light {
+  to {
+    transform: translate3d(-4%, 3%, 0) scale(1.06);
+  }
+}
+
+@include reduced-motion {
+  .home-hero::before {
+    animation: none;
   }
 }

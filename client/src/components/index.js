@@ -16,5 +16,6 @@ export { default as RatingsPanel } from './RatingsPanel';
 export { default as RatingsSection } from './RatingsSection';
 
 export { default as PageHero } from './PageHero';
+export { default as Accent } from './Accent';
 export { default as ProductView } from './ProductView';
 export { default as ProductLabel } from './ProductLabel';

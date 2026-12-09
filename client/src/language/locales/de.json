@@ -15,6 +15,7 @@
   },
   "home": {
     "slogan": "Der natürliche Weg zur Ruhe",
+    "motto": "Natur • Qualität • Fürsorge",
     "title": "FITOFARM",
     "text1": "FITOFARM-2024 ist ein in Georgien gegründetes Pharmaunternehmen, das biologisch aktive Nahrungsergänzungsmittel herstellt.",
     "text2": "Die vom Unternehmen hergestellten Produkte bestehen aus natürlichen pflanzlichen Rohstoffen, die sichere und wirksame Heilmittel ergeben.",
@@ -22,7 +23,7 @@
     "fitoAlt": "Phyto-Produktfoto"
   },
   "about": {
-    "title": "Über uns",
+    "title": "Über *uns*",
     "whoTitle": "Wer wir sind",
     "whoText1": "FITOFARM-2024 ist ein in Georgien gegründetes Pharmaunternehmen, das sich auf die Herstellung biologisch aktiver Nahrungsergänzungsmittel spezialisiert hat.",
     "whoText2": "Wir glauben, dass Gesundheit kein Privileg ist – sie ist das Recht eines jeden Menschen. Deshalb entwickeln wir Produkte, die wirksam, sicher und zugänglich sind.",
@@ -72,9 +73,9 @@
   },
   "ratings": {
     "eyebrow": "Bewertungen",
-    "title": "Kunden\u00ADbewertungen",
+    "title": "Kunden\u00AD*bewertungen*",
     "intro": "Teilen Sie uns Ihre Meinung zu FITOFARM-2024 mit. Ihre Bewertung hilft uns, besser zu werden, und anderen bei der Entscheidung.",
-    "sectionTitle": "Das sagen unsere Kunden",
+    "sectionTitle": "Das sagen unsere *Kunden*",
     "productSectionTitle": "Kunden\u00ADbewertungen",
     "leaveRating": "Jetzt bewerten",
     "seeAll": "Alle Bewertungen ansehen",
@@ -237,7 +238,7 @@
     "composition": "Zusammensetzung"
   },
   "products": {
-    "title": "Produkte"
+    "title": "Unsere *Produkte*"
   },
   "productSingle": {
     "characteristics": "Merkmale",

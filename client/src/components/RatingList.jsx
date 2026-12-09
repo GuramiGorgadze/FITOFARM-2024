@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getRatings } from '../api/api';
 import StarRating from './StarRating';
+import formatDate from '../utils/formatDate';
 
 // List of rating cards, newest first.
 //   productHandle: omit for company-wide ratings
@@ -54,13 +55,6 @@ function RatingList({ productHandle, pageSize = 6, paginate = true, refreshKey =
     load(1, true);
   }, [load, refreshKey]);
 
-  const formatDate = (iso) =>
-    new Date(iso).toLocaleDateString(i18n.language, {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    });
-
   if (error && !items.length) {
     return <p className="rating-list__message">{t('ratings.list.error')}</p>;
   }
@@ -76,6 +70,7 @@ function RatingList({ productHandle, pageSize = 6, paginate = true, refreshKey =
           <li
             className="rating-card"
             key={rating._id}
+            data-reveal
           >
             <div className="rating-card__header">
               <span
@@ -90,7 +85,7 @@ function RatingList({ productHandle, pageSize = 6, paginate = true, refreshKey =
                   className="rating-card__date"
                   dateTime={rating.createdAt}
                 >
-                  {formatDate(rating.createdAt)}
+                  {formatDate(rating.createdAt, i18n.language)}
                 </time>
               </div>
               <StarRating

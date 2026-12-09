@@ -52,7 +52,7 @@ function Navbar() {
   const hrefIn = (code) => `${localizePath(pagePath, code)}${search}${hash}`;
 
   // the tagline runs exactly as wide as the name above it
-  useFitText(taglineRef, { widthRef: nameRef, min: 7, max: 12, watch: [currentLangCode] });
+  useFitText(taglineRef, { widthRef: nameRef, min: 7, max: 13, watch: [currentLangCode] });
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -159,6 +159,31 @@ function Navbar() {
           className="lang"
           ref={langRef}
         >
+          {/* wide screens: the four languages side by side, the current one
+              on a green pill that slides across when the language changes */}
+          <nav
+            className="lang-switch"
+            aria-label={t('nav.language')}
+            style={{ '--lang-index': languages.indexOf(currentLanguage) }}
+          >
+            {languages.map((lang) => (
+              <Link
+                key={lang.code}
+                to={hrefIn(lang.code)}
+                lang={lang.code}
+                hrefLang={lang.code}
+                className={clsx('lang-switch__option', {
+                  'is-active': currentLanguage.code === lang.code,
+                })}
+                aria-current={currentLanguage.code === lang.code ? 'true' : undefined}
+              >
+                <span aria-hidden="true">{lang.code.toUpperCase()}</span>
+                <span className="sr-only">{lang.label}</span>
+              </Link>
+            ))}
+          </nav>
+
+          {/* phones and tablets: the flag pill opens the list */}
           <button
             className="lang__trigger"
             type="button"

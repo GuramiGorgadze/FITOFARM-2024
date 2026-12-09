@@ -23,7 +23,10 @@ function RatingsPanel({ productHandle, summary, onCreated }) {
   return (
     <section className="ratings-panel">
       <div className="ratings-panel__side">
-        <div className="score">
+        <div
+          className="score"
+          data-reveal
+        >
           <p className="score__value tabular">{count ? average.toFixed(1) : '–'}</p>
           <div className="score__meta">
             <StarRating
@@ -39,7 +42,10 @@ function RatingsPanel({ productHandle, summary, onCreated }) {
           </div>
         </div>
 
-        <div className="ratings-panel__card">
+        <div
+          className="ratings-panel__card"
+          data-reveal="card"
+        >
           <h3 className="ratings-panel__form-title">
             {productHandle ? t('ratings.form.productTitle') : t('ratings.form.title')}
           </h3>

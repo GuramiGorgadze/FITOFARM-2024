@@ -16,7 +16,8 @@
     max-width: 22ch;
   }
 
-  > p {
+  // an intro under the bar (the eyebrow keeps its green)
+  > p:not(.eyebrow) {
     max-width: 40em;
     color: var(--color-fg);
   }

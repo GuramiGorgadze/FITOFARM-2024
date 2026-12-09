@@ -21,26 +21,44 @@
 
   &__media {
     padding: var(--card-inset) var(--card-inset) 0;
+  }
 
-    // the photo and the typeset label share the photo's portrait format
+  // the photo and the typeset label share the photo's portrait format and
+  // rounded corners; on hover the photo leans in a little within them
+  &__frame {
+    aspect-ratio: 528 / 730;
+    overflow: hidden;
+    border-radius: calc(var(--radius-lg) / 2);
+
     > img,
     > .product-label {
       display: block;
       width: 100%;
-      aspect-ratio: 528 / 730;
-      border-radius: calc(var(--radius-lg) / 2);
+      height: 100%;
     }
 
     > img {
-      height: auto;
       object-fit: cover;
       background: var(--color-bg-ground);
+      transition: transform 700ms var(--ease-out);
     }
 
     // the label fills the frame like the face of the box
     > .product-label {
       display: flex;
       flex-direction: column;
+    }
+  }
+
+  @media (hover: hover) {
+    &:hover &__frame > img {
+      transform: scale(1.05);
+    }
+  }
+
+  @include reduced-motion {
+    &:hover &__frame > img {
+      transform: none;
     }
   }
 

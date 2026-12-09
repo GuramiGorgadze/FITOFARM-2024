@@ -21,17 +21,34 @@ function Home() {
   return (
     <>
       <section className="home-hero is-ground">
+        {/* runs up the left edge on wide screens, as on seo.ge */}
+        <p
+          className="home-hero__motto"
+          aria-hidden="true"
+        >
+          {t('home.motto')}
+        </p>
+
         <div className="home-hero__grid container">
           <div className="home-hero__text">
-            <p className="eyebrow">{t('home.slogan')}</p>
+            <p
+              className="eyebrow"
+              data-reveal
+            >
+              {t('home.slogan')}
+            </p>
 
             <RatingBadge
               summary={siteSummary}
               to="/ratings"
               variant="hero"
+              data-reveal
             />
 
-            <h1 className="home-hero__title">
+            <h1
+              className="home-hero__title"
+              data-reveal
+            >
               <span
                 className="home-hero__name"
                 ref={titleRef}
@@ -44,14 +61,26 @@ function Home() {
             <span
               className="home-hero__rule"
               aria-hidden="true"
+              data-reveal="line"
             />
 
-            <p className="home-hero__lead">{t('home.text1')}</p>
-            <p className="home-hero__body">{t('home.text2')}</p>
+            <p
+              className="home-hero__lead"
+              data-reveal
+            >
+              {t('home.text1')}
+            </p>
+            <p
+              className="home-hero__body"
+              data-reveal
+            >
+              {t('home.text2')}
+            </p>
 
             <LangLink
               to="/products"
               className="btn home-hero__cta"
+              data-reveal
             >
               {t('home.button')}
               <i
@@ -61,7 +90,10 @@ function Home() {
             </LangLink>
           </div>
 
-          <div className="home-hero__media media-frame">
+          <div
+            className="home-hero__media media-frame"
+            data-reveal="photo"
+          >
             <img
               src={HomePic}
               alt={t('home.fitoAlt')}

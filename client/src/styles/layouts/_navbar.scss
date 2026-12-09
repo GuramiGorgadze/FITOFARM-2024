@@ -17,6 +17,54 @@
   @supports not (backdrop-filter: blur(1px)) {
     background: var(--color-bg);
   }
+
+  // how far down the page the reader is: a green line along the bottom edge
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--border-width) * -1);
+    height: 2px;
+    background: var(--color-brand);
+    transform: scaleX(0);
+    transform-origin: left center;
+    pointer-events: none;
+  }
+
+  // Where the browser can tie an animation to scrolling, the header lifts off
+  // the page with a soft shadow over the first few lines, and the line grows
+  // with the page. No script runs; elsewhere the header simply keeps its edge.
+  @supports (animation-timeline: scroll()) {
+    animation: header-raise linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 6rem;
+
+    &::after {
+      animation: header-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    // it moves only as the reader scrolls, so it stays with reduced motion
+    @include reduced-motion {
+      &::after {
+        animation-duration: auto !important;
+      }
+    }
+  }
+}
+
+@keyframes header-raise {
+  to {
+    border-bottom-color: transparent;
+    box-shadow: 0 0.375rem 1.5rem rgb(19 20 24 / 0.08);
+  }
+}
+
+@keyframes header-progress {
+  to {
+    transform: scaleX(1);
+  }
 }
 
 .site-header__bar {
@@ -127,7 +175,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(var(--space-5), 2.5vw, var(--space-10));
+  // 17px at 1024px, where the brand, four links and four languages only
+  // just share the row; 36px by 1440px
+  gap: clamp(var(--space-4), 4.4vw - 1.75rem, var(--space-10));
 
   a {
     position: relative;
@@ -200,10 +250,18 @@
 }
 
 // ---- language -----------------------------------------------------------------
+// Wide screens list the four languages side by side (KA EN RU DE), the current
+// one on a green pill; below $bp-lg the flag pill opens a list.
 .lang {
   grid-area: lang;
   position: relative;
   justify-self: end;
+
+  @include up($bp-lg) {
+    > .dropdown {
+      display: none;
+    }
+  }
 
   &__trigger {
     @include pill;
@@ -218,6 +276,10 @@
     &[aria-expanded='true'] {
       background: var(--color-bg-highlight);
       border-color: var(--color-accent);
+    }
+
+    @include up($bp-lg) {
+      display: none;
     }
   }
 
@@ -246,6 +308,69 @@
 
     &.is-open {
       transform: rotate(180deg);
+    }
+  }
+}
+
+// the green pill sits behind the links and slides to the current language
+.lang-switch {
+  // 38px where the header is fullest (1024px, Georgian), 44px from ~1230px
+  --lang-segment: clamp(2.375rem, 3.75vw - 0.125rem, 2.75rem);
+  position: relative;
+  display: none;
+  padding: 3px;
+  background: var(--pill-bg);
+  border: var(--border-width) solid var(--pill-border);
+  border-radius: var(--radius-full);
+
+  @include up($bp-lg) {
+    display: flex;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: var(--lang-segment);
+    border-radius: var(--radius-full);
+    background: var(--color-primary);
+    box-shadow: 2px 2px 0 var(--color-shadow);
+    transform: translateX(calc(var(--lang-index, 0) * 100%));
+    transition: transform 450ms var(--ease-out);
+  }
+
+  &__option {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--lang-segment);
+    height: 2.25rem;
+    // the codes are Latin in every language, so one tracking for all four
+    font-family: var(--font-body);
+    font-size: var(--font-size-12);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--color-fg-muted);
+    text-decoration: none;
+    border-radius: var(--radius-full);
+    @include transition(color);
+
+    // a 44px tall hit area around the 36px pill
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -4px 0;
+    }
+
+    &:hover {
+      color: var(--color-heading);
+    }
+
+    &.is-active,
+    &.is-active:hover {
+      color: var(--color-on-primary);
     }
   }
 }

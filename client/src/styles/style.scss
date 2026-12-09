@@ -20,3 +20,6 @@
 
 // pages
 @use 'routes';
+
+// entrances, last so they sit over every block's own styles
+@use 'base/motion';

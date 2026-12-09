@@ -75,9 +75,15 @@ function ProductView({ product }) {
     <article className="product-page">
       <section className="product-hero is-ground">
         <div className="product-hero__grid container">
-          <div className="product-hero__media">
+          <div
+            className="product-hero__media"
+            {...(!image && { 'data-reveal': 'card' })}
+          >
             {image ? (
-              <div className="media-frame">
+              <div
+                className="media-frame"
+                data-reveal="photo"
+              >
                 <img
                   src={image}
                   alt={title}
@@ -95,23 +101,36 @@ function ProductView({ product }) {
           </div>
 
           <div className="product-hero__info">
-            <h1 className="product-hero__title title-xl">{title}</h1>
+            <h1
+              className="product-hero__title title-xl"
+              data-reveal
+            >
+              {title}
+            </h1>
             <span
               className="gold-bar"
               aria-hidden="true"
+              data-reveal="line"
             />
             <RatingBadge
               summary={ratingSummary}
               href="#ratings"
               variant="product"
+              data-reveal
             />
 
             {specs.length > 0 && (
               <>
-                <h2 className="eyebrow product-hero__label">
+                <h2
+                  className="eyebrow product-hero__label"
+                  data-reveal
+                >
                   {t('productSingle.characteristics')}
                 </h2>
-                <table className="spec-table">
+                <table
+                  className="spec-table"
+                  data-reveal
+                >
                   <tbody>
                     {specs.map(({ key, label, value }) => (
                       <tr
@@ -129,19 +148,33 @@ function ProductView({ product }) {
 
             {description && (
               <>
-                <h2 className="eyebrow product-hero__label">{t('productSingle.shortDesc')}</h2>
-                <p className="product-hero__desc">{description}</p>
+                <h2
+                  className="eyebrow product-hero__label"
+                  data-reveal
+                >
+                  {t('productSingle.shortDesc')}
+                </h2>
+                <p
+                  className="product-hero__desc"
+                  data-reveal
+                >
+                  {description}
+                </p>
               </>
             )}
 
             <h2
               className="eyebrow product-hero__label"
               id="buy"
+              data-reveal
             >
               {buyHere}
             </h2>
             {purchase.type === 'pharmacies' ? (
-              <ul className="pharmacies">
+              <ul
+                className="pharmacies"
+                data-reveal
+              >
                 {purchase.pharmacies.map(({ id, name, logo, url }) => (
                   <li key={id}>
                     <a
@@ -170,7 +203,10 @@ function ProductView({ product }) {
                 ))}
               </ul>
             ) : (
-              <div className="office">
+              <div
+                className="office"
+                data-reveal
+              >
                 <a
                   className="office__card"
                   href={purchase.office.mapUrl}
@@ -200,6 +236,7 @@ function ProductView({ product }) {
               <a
                 className="link-arrow product-hero__more"
                 href="#full-anotation"
+                data-reveal
               >
                 {t('productSingle.fullAnnotation')}
                 <i
@@ -228,12 +265,14 @@ function ProductView({ product }) {
               <h2
                 id="product-ratings-title"
                 className="title-lg"
+                data-reveal
               >
                 {t('ratings.productSectionTitle')}
               </h2>
               <span
                 className="gold-bar"
                 aria-hidden="true"
+                data-reveal="line"
               />
             </div>
             <RatingsPanel

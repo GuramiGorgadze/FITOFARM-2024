@@ -50,7 +50,10 @@ function Info() {
       aria-label={t('footer.infoTitle')}
     >
       <div className="contact-band__inner container">
-        <div className="contact-band__details">
+        <div
+          className="contact-band__details"
+          data-reveal
+        >
           <AddressList />
 
           <ul className="contact-band__links">
@@ -80,6 +83,7 @@ function Info() {
         <LangLink
           to="/"
           className="contact-band__brand"
+          data-reveal
         >
           <img
             src={Logo}

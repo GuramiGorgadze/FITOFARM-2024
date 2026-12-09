@@ -32,6 +32,29 @@
   }
 }
 
+// what the company believes: larger, in the heading colour, a green opening
+// quote hanging in the margin
+.about-quote {
+  position: relative;
+  margin-top: var(--space-2);
+  padding-left: var(--space-12);
+  font-size: var(--font-size-20);
+  line-height: 1.55;
+  color: var(--color-heading);
+
+  &::before {
+    content: '\201C' / '';
+    position: absolute;
+    left: 0;
+    top: -0.125rem;
+    font-family: var(--font-heading);
+    font-size: 4.5rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--color-brand);
+  }
+}
+
 // the farm on the map, with a white pill to open Google Maps
 .about-map {
   aspect-ratio: 4 / 3;
@@ -89,6 +112,40 @@
   padding: var(--card-padding);
   @include card(var(--offset-md));
   @include lift(var(--offset-md));
+
+  // the coloured tile and, across from it, the number
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-3);
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 1.25rem;
+    border-radius: var(--radius-sm);
+    box-shadow: 3px 3px 0 var(--color-shadow);
+  }
+
+  // the logo's colours in turn: its green, the gold of the bars, the heart
+  &:nth-child(3n + 1) &__icon {
+    color: var(--color-white);
+    background: var(--color-green-700);
+  }
+
+  &:nth-child(3n + 2) &__icon {
+    color: var(--color-ink-900);
+    background: var(--color-gold-400);
+  }
+
+  &:nth-child(3n) &__icon {
+    color: var(--color-white);
+    background: var(--color-red-700);
+  }
 
   &__index {
     font-family: var(--font-heading);

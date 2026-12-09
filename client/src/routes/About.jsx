@@ -5,7 +5,12 @@ import { PageHero } from '../components';
 import ProductionImage from '../assets/pharmacy-image.webp';
 import { FARM_MAP } from '../data/contact';
 
-const REASONS = [1, 2, 3];
+// each reason on a coloured tile, in the logo's colours (see _about.scss)
+const REASONS = [
+  { n: 1, icon: 'bi-leaf' },
+  { n: 2, icon: 'bi-card-checklist' },
+  { n: 3, icon: 'bi-patch-check' },
+];
 
 function About() {
   const { t } = useTranslation();
@@ -26,7 +31,10 @@ function About() {
           className="about-row"
           aria-labelledby="about-who"
         >
-          <div className="about-row__media about-map media-frame">
+          <div
+            className="about-row__media about-map media-frame"
+            data-reveal="photo"
+          >
             <iframe
               title={t('about.farmAlt')}
               src={farmMapSrc}
@@ -53,11 +61,18 @@ function About() {
             <h2
               id="about-who"
               className="eyebrow"
+              data-reveal
             >
               {t('about.whoTitle')}
             </h2>
-            <p>{t('about.whoText1')}</p>
-            <p>{t('about.whoText2')}</p>
+            <p data-reveal>{t('about.whoText1')}</p>
+            {/* what the company believes, set as a pull quote */}
+            <p
+              className="about-quote"
+              data-reveal
+            >
+              {t('about.whoText2')}
+            </p>
           </div>
         </section>
 
@@ -70,13 +85,17 @@ function About() {
             <h2
               id="about-products"
               className="eyebrow"
+              data-reveal
             >
               {t('about.productsTitle')}
             </h2>
-            <p>{t('about.productsText')}</p>
+            <p data-reveal>{t('about.productsText')}</p>
           </div>
 
-          <div className="about-row__media about-photo media-frame">
+          <div
+            className="about-row__media about-photo media-frame media-frame--drift"
+            data-reveal="photo"
+          >
             <img
               src={ProductionImage}
               alt={t('about.mountainAlt')}
@@ -95,20 +114,25 @@ function About() {
           <h2
             id="about-why"
             className="eyebrow"
+            data-reveal
           >
             {t('about.whyTitle')}
           </h2>
           <ul className="reasons">
-            {REASONS.map((n) => (
+            {REASONS.map(({ n, icon }) => (
               <li
                 className="reason"
                 key={n}
+                data-reveal="card"
               >
                 <span
-                  className="reason__index tabular"
+                  className="reason__top"
                   aria-hidden="true"
                 >
-                  0{n}
+                  <span className="reason__icon">
+                    <i className={`bi ${icon}`} />
+                  </span>
+                  <span className="reason__index tabular">0{n}</span>
                 </span>
                 <h3 className="reason__title">{t(`about.reason${n}Title`)}</h3>
                 <p className="reason__text">{t(`about.reason${n}Text`)}</p>

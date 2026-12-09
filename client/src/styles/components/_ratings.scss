@@ -140,15 +140,36 @@
 }
 
 // ---- review card -------------------------------------------------------------------
+// A large closing quote in faint green sits in the lower corner, behind the words.
 .rating-card {
+  position: relative;
+  isolation: isolate;
   display: grid;
   align-content: start;
   gap: var(--space-4);
   padding: var(--space-6);
+  overflow: hidden;
   background: var(--card-bg);
   border: var(--border-width) solid var(--card-border);
   border-radius: var(--shape-leaf);
   box-shadow: var(--shadow-soft);
+
+  // The quote's ink sits high in its line box (0.07em above it to 0.3em
+  // below its top), so the box hangs below the card and the card's edge cuts
+  // the mark's foot. Its right edge lines up with the stars above it.
+  &::after {
+    content: '\201D' / '';
+    position: absolute;
+    right: 1.25rem;
+    bottom: -6.25rem;
+    z-index: -1;
+    font-family: var(--font-heading);
+    font-size: 8rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--color-green-a10);
+    pointer-events: none;
+  }
 
   &__header {
     display: flex;

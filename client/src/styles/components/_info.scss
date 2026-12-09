@@ -51,13 +51,19 @@
     a {
       display: inline-flex;
       align-items: center;
-      gap: var(--space-3);
+      gap: var(--space-4);
       min-height: var(--tap-target);
       font-size: var(--font-size-16);
       color: var(--color-link);
       text-decoration: none;
 
+      // the same icon column as the addresses above, so the text lines up
       .bi {
+        flex: none;
+        width: var(--address-icon);
+        font-size: 1.1rem;
+        line-height: 1;
+        text-align: center;
         color: var(--color-brand);
       }
 
@@ -133,9 +139,11 @@
 
   &__icon {
     flex: none;
+    width: var(--address-icon);
     margin-top: 0.1rem;
     font-size: 1.2rem;
     line-height: 1;
+    text-align: center;
     color: var(--color-fg-brand);
   }
 

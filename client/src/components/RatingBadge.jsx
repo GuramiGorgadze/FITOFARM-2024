@@ -7,7 +7,8 @@ import StarRating from './StarRating';
 //   summary: { average, count }
 //   to:      site path (renders a link in the page's language)   |   href: in-page anchor (renders <a>)
 //   variant: 'hero' | 'footer' | 'card' | 'product'  (styling only)
-function RatingBadge({ summary, to, href, variant = 'hero', emptyLabel }) {
+//   any other prop (data-reveal) goes to the pill itself
+function RatingBadge({ summary, to, href, variant = 'hero', emptyLabel, ...rest }) {
   const { t } = useTranslation();
   const average = summary?.average || 0;
   const count = summary?.count || 0;
@@ -40,6 +41,7 @@ function RatingBadge({ summary, to, href, variant = 'hero', emptyLabel }) {
   if (to) {
     return (
       <LangLink
+        {...rest}
         className={className}
         to={to}
         aria-label={ariaLabel}
@@ -52,6 +54,7 @@ function RatingBadge({ summary, to, href, variant = 'hero', emptyLabel }) {
   if (href) {
     return (
       <a
+        {...rest}
         className={className}
         href={href}
         aria-label={ariaLabel}
@@ -63,6 +66,7 @@ function RatingBadge({ summary, to, href, variant = 'hero', emptyLabel }) {
 
   return (
     <div
+      {...rest}
       className={className}
       role="img"
       aria-label={ariaLabel}

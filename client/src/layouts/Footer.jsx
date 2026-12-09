@@ -74,7 +74,7 @@ function Footer() {
             {SOCIALS.map((social) => (
               <li key={social.label}>
                 <a
-                  className="site-footer__link"
+                  className="site-footer__link site-footer__link--social"
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"

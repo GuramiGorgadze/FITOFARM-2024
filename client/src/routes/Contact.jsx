@@ -64,11 +64,24 @@ function Contact() {
     <div className="page contact is-ground">
       <div className="contact__grid container">
         <div className="contact__intro">
-          <p className="eyebrow">{t('nav.contact')}</p>
-          <h1 className="contact__title title-lg">{t('contact.title2')}</h1>
-          <p>{t('contact.text2')}</p>
+          <p
+            className="eyebrow"
+            data-reveal
+          >
+            {t('nav.contact')}
+          </p>
+          <h1
+            className="contact__title title-lg"
+            data-reveal
+          >
+            {t('contact.title2')}
+          </h1>
+          <p data-reveal>{t('contact.text2')}</p>
 
-          <ul className="contact__phones">
+          <ul
+            className="contact__phones"
+            data-reveal
+          >
             {phones.map((phone) => (
               <li key={phone}>
                 <a
@@ -87,11 +100,19 @@ function Contact() {
             ))}
           </ul>
 
-          <h2 className="contact__title contact__title--second title-lg">{t('contact.title1')}</h2>
-          <p>{t('contact.text1')}</p>
+          <h2
+            className="contact__title contact__title--second title-lg"
+            data-reveal
+          >
+            {t('contact.title1')}
+          </h2>
+          <p data-reveal>{t('contact.text1')}</p>
         </div>
 
-        <div className="contact__card">
+        <div
+          className="contact__card"
+          data-reveal="card"
+        >
           <form
             className="contact-form"
             onSubmit={handleSubmit}

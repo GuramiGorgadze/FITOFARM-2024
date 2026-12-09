@@ -107,6 +107,13 @@
   --ease-standard: ease;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
+  // Entrances as blocks scroll into view (base/_motion.scss)
+  --duration-reveal: 700ms;
+  --duration-reveal-slow: 1000ms; // photos uncovered
+  --duration-settle: 1400ms; // the picture inside settling
+  --reveal-distance: 1.25rem;
+  --reveal-stagger: 90ms; // between blocks that arrive together
+
   /* === SEMANTIC =========================================================== */
 
   // Surfaces
@@ -243,6 +250,10 @@
   --header-border: var(--color-border);
   --call-tab-bg: var(--color-green-700);
   --call-tab-bg-hover: var(--color-green-800);
+
+  // The pin of an address sits in a fixed column, shared with the phone and
+  // e-mail rows of the contact band, so their text lines up
+  --address-icon: 1.25rem;
 }
 
 // Section contexts (mixins in abstracts/_mixins.scss re-map the semantic layer)

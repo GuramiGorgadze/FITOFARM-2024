@@ -1,6 +1,6 @@
-# FITOFARM-2024 Brand Guidelines v3.0
+# FITOFARM-2024 Brand Guidelines v4.0
 
-> Last updated: 2026-12-08
+> Last updated: 2026-12-09
 > Status: Active. Source of truth for the website (`client/src/styles/base/_tokens.scss` implements it).
 
 ## Quick Reference
@@ -12,9 +12,11 @@
 | Deep green | #005226 (the contact band) |
 | Ground | #F0F9F4 graph paper, #CEE9D9 footer |
 | Accent | #FBBC05 (the gold bar under titles, stars) |
-| Fonts | TBC Contractica Regular + TBC Contractica CAPS Black |
+| Fonts | TBC Contractica Regular + TBC Contractica CAPS Black; Onest Cyrillic for Russian |
 | Voice | Calm, Precise, Caring, Georgian |
 | Style | The first website's look, made with more care: graph paper, hard offset shadows, rounded pills |
+| Motion | Quiet: blocks rise into place as they scroll in; none of it with reduced motion |
+| Addresses | Georgian at `/`, the other languages under `/en`, `/ru`, `/de` |
 
 ---
 
@@ -46,8 +48,8 @@ darker shades of the same hue exist only where text needs more contrast.
 | Name | Hex | Usage |
 |------|-----|-------|
 | Green 600 (logo) | #009444 | Lines (eyebrow, nav underline, bullets), icons, the "-2024", large green text, focus ring |
-| Green 300 (logo leaf) | #84B887 | Lines and icons on the deep band only |
-| Red 500 (logo heart) | #ED1C24 | Inside the mark only, never in the interface |
+| Green 300 (logo leaf) | #84B887 | Lines and icons on the deep band; one of the eyebrow dots; every fourth leaflet number |
+| Red 500 (logo heart) | #ED1C24 | The mark; outside it only as one small dot among the eyebrow dots |
 
 ### Shades of the logo green
 
@@ -71,7 +73,7 @@ darker shades of the same hue exist only where text needs more contrast.
 
 | Name | Hex | Usage |
 |------|-----|-------|
-| Gold 400 | #FBBC05 | The bar under titles, stars, the "-2024" and labels on the deep band |
+| Gold 400 | #FBBC05 | The bar under titles, stars, the "-2024" and labels on the deep band, icon and number tiles (Ink 900 sign) |
 | Gold 700 | #A87800 | Large numerals on white (01, 02, 03), empty-star outlines in the rating input |
 
 ### Neutrals
@@ -95,6 +97,7 @@ text starts with the word "Warning").
 |-------|-------|
 | Success | Green 700 |
 | Error | Red 700 #C4161C (from the heart red) |
+| Decorative | Red 700 also fills every third icon or number tile, with a white sign |
 | Highlight (active menu row, contents entry) | Gold 400 at 16% |
 
 ### Proportion
@@ -120,10 +123,14 @@ text starts with the word "Warning").
 | Logo green on White / Mint 50 / Mint 200 | 3.95 / 3.68 / 3.06:1 | Large text and UI only |
 | Gold 700 on White / Mint 50 | 3.92 / 3.66:1 | Large text and UI only |
 | Umber 800 on Cream 50 (notice) | 10.66:1 | AAA |
-| Red 700 on White (errors) | 6.04:1 | AA |
+| Red 700 on White (errors), White on Red 700 (tiles) | 6.04:1 | AA |
+| Ink 900 on Gold 400 / Green 300 (tiles) | 10.78 / 8.05:1 | AAA |
 
 Never: the logo green for small text (use Green 700 or 800), Gold 400 for text on light grounds
-(1.71:1), the heart red anywhere outside the mark.
+(1.71:1), the heart red for text, buttons or states (errors use Red 700).
+
+The logo's four colours (green, leaf, heart, gold) may meet only in small decorative marks: the
+four eyebrow dots, and icon or number tiles that take them in turn. They never carry meaning.
 
 ---
 
@@ -132,8 +139,8 @@ Never: the logo green for small text (use Green 700 or 800), Gold 400 for text o
 ### Font stack
 
 ```css
---font-family-caps: 'TBC Contractica Caps', 'Onest Variable', system-ui, sans-serif; /* 900 */
---font-family-text: 'TBC Contractica', 'Onest Variable', system-ui, sans-serif;      /* 400 */
+--font-family-caps: 'TBC Contractica Caps', 'Onest Cyrillic', system-ui, sans-serif; /* 900 */
+--font-family-text: 'TBC Contractica', 'Onest Cyrillic', system-ui, sans-serif;      /* 400 */
 ```
 
 - **CAPS Black** — page and section titles, the wordmark, product names, card titles, big
@@ -141,8 +148,12 @@ Never: the logo green for small text (use Green 700 or 800), Gold 400 for text o
 - **Regular** — everything else. As on the first website, small bold text (eyebrows, buttons,
   footer titles, field labels, `strong`) is the Regular emboldened at weight 700
   (`font-synthesis: weight`); italics are never faked.
-- **Onest** — TBC Contractica has no Cyrillic. Onest comes second in both stacks, so it only
-  fills the glyphs TBC lacks (Russian, №, arrows) and is split by `unicode-range`.
+- **Onest Cyrillic** — TBC Contractica has no Cyrillic. Onest (OFL) comes second in both
+  stacks and is limited by `unicode-range` to Russian letters, № and a few signs, so Latin and
+  digits stay TBC. It is self-hosted as three static cuts matched to the TBC style each one
+  stands in for: Text (weight 330, TBC Regular's stroke; Onest 400 is ~15% darker), Bold (540,
+  the emboldened Regular) and Black (900, CAPS Black), with `size-adjust` 96 / 97 / 102% so
+  Russian sits at TBC's x-height and "ФИТОФАРМ-2024" keeps one line.
 - Never apply `text-transform: uppercase` to Georgian: the browser would switch to Mtavruli
   code points the fonts lack. Latin and Cyrillic labels are uppercased with 0.06em tracking.
 
@@ -152,6 +163,7 @@ Never: the logo green for small text (use Green 700 or 800), Gold 400 for text o
 |------|------|------|-------------|
 | H1 (page title) | 26px at 320px → 56px | CAPS Black | 1.1 |
 | Home name ("ფიტოფარმ-2024") | fitted to the column, 32–112px | CAPS Black | 1 |
+| Header tagline | fitted to the wordmark, 7–13px | Regular | 1.2 |
 | H2 | 26 → 40px | CAPS Black | 1.1 |
 | H3, card titles | 18 → 22px | CAPS Black | 1.2 |
 | Lead | 18 → 24px | Regular | 1.45–1.55 |
@@ -163,6 +175,8 @@ Never: the logo green for small text (use Green 700 or 800), Gold 400 for text o
 
 - Body text measure: about 65 characters.
 - Long compound words in page titles carry a soft hyphen in the locale files (`­`).
+- Two-tone titles: in the locale files the words between asterisks (`"About *Us*"`) are set
+  in the logo green by `<Accent>`; one accent per title, at its end, on large text only.
 - Numbers that line up (phones, volumes, ratings): `font-variant-numeric: tabular-nums`.
 
 ---
@@ -176,7 +190,8 @@ Never: the logo green for small text (use Green 700 or 800), Gold 400 for text o
 
 The wordmark is typeset: the name in CAPS Black, "-2024" in the logo green on light grounds
 and in Gold 400 on the deep band. In the header the tagline under it is fitted to the name's
-width.
+width; on the narrowest phones, where it would fall under 7px, it closes up its letter-spacing
+instead.
 
 - Clear space: a quarter of the mark's height on every side. Minimum: 24px (mark), 140px
   (mark + wordmark).
@@ -217,8 +232,9 @@ Avoid "cure", "miracle", "guaranteed", "revolutionary", "detox", "superfood", "1
   the mark). It fills the same portrait frame as a photo.
 - **Icons:** Bootstrap Icons, `currentColor`, functional only; decorative icons are
   `aria-hidden`, icon-only buttons have an accessible name.
-- No drawn bottles, herb clip-art, mountains or waves. The one ornament is the faint sprig
-  pattern on the contact band.
+- No drawn bottles, herb clip-art, mountains or waves. The few ornaments are typographic or
+  flat: the faint sprig pattern on the contact band, the quote marks, the eyebrow dots and the
+  hero's light (section 6).
 
 ---
 
@@ -238,6 +254,15 @@ The motifs of the first website, each with one job:
 | Call tab | A Green 700 tab hanging from the header's lower edge, right | Every page |
 | Contact band | Green 900 with a faint sprig pattern, addresses and phones, gold labels | Home |
 | Mint footer | Mint 200 with a 24px dot grid, five columns, gold bar over the credits | Every page |
+| Two-tone title | The closing word of a title in the logo green (`*…*` in the locale files) | Home reviews, About, Products, Ratings |
+| Eyebrow dots | Four 6px dots ahead of the line, 4px apart: Green 600, Green 300, Red 500, Gold 400 | The reviews eyebrow |
+| Quote mark | A 128px "”" in CAPS Black, logo green at 10%, lower right, its foot cut by the card | Review cards |
+| Pull quote | 20px text in the title colour after a hanging 72px logo-green "“" | About, the second paragraph of "Who we are" |
+| Icon tiles | 44px, 8px radius, 3px hard shadow; Green 700, Gold 400, Red 700 in turn | About, the three reasons |
+| Number tiles | 28px, the leaflet's 01, 02 …; Green 700, Red 700, Gold 400, Green 300 in turn | The product leaflet |
+| Motto | "Nature • Quality • Care", 12px bold, running up the hero's left edge after a green line | Home, from 1280px |
+| Light | Two faint pools on the hero's paper: logo green at 11% by the photo, gold at 12% under the words | Home hero only |
+| Social circles | 36px outlined circles, filled Green 700 on hover | Footer |
 
 Soft shadows (`0 8px 24px` at 6%) are kept for small repeated items only: review cards, the
 rating pill, the score.
@@ -260,8 +285,22 @@ and nudges its arrow; press moves it 2px down-right.
 
 Anything tapped on its own is at least 44 × 44px: buttons, navigation, footer links, phone
 numbers, language options. Where a link must stay visually small (the call tab, one-line
-addresses on the band) an invisible `::after` extends its hit area. Links inside sentences are
-exempt.
+addresses on the band, the 36px pills of the language switch) an invisible `::after` extends its
+hit area. The switch's options are 44px wide from about 1230px and 38px at 1024px, where the
+header is full. Links inside sentences are exempt.
+
+### Language switch
+
+From 1024px the header shows the four languages as a pill: KA · EN · RU · DE, 12px bold, a Green
+700 marker with a 2px hard shadow that slides to the current one (450ms). Each option is a link to
+the same page in that language, with its full name for screen readers. Below 1024px the flag
+menu stays.
+
+### Contact lines
+
+In the contact band and the address lists every icon sits in one 20px column
+(`--address-icon`), so phones, e-mail and addresses start at the same x. Labels before wrapped
+text (eyebrows, numbers, icons) align with its first line.
 
 ### Fields
 
@@ -297,16 +336,36 @@ highlight and a gold left mark.
 | `.is-mint` | Mint 200 + dots | Text in Ink 700, small green text in Green 800 |
 | `.is-inverse` | Green 900 | Text white / Mint 200, labels and focus ring Gold 400, lines Green 300 |
 
-### Spacing, radius, layout, motion
+### Spacing, radius, layout
 
 - Spacing: a 4px base (4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96px).
 - Radius: 4px (small marks), 8px (fields, notice, label panel), 24px (the large leaf corner), full
   (pills).
 - Layout: content up to 1200px, gutters 20px on phones growing to 56px; text is left-aligned,
   section titles are centred under an eyebrow with the gold bar.
-- Motion: 150–250ms with an ease-out curve; underlines grow from the left; menus drop in;
-  the loader's two rings turn. `prefers-reduced-motion` keeps colour changes and drops all
-  movement.
+
+### Motion
+
+The page settles into place; nothing performs. All of it is CSS on a few attributes and one
+small hook (`useReveal`), and none of it holds content back.
+
+| Kind | What moves | Timing |
+|------|------------|--------|
+| Interface | Underlines grow from the left, menus drop in, buttons lift, the language marker slides, the loader's rings turn | 150–450ms, ease-out |
+| Entrances | Blocks rise 20px and fade in as they scroll into view; cards land as their shadow grows; photos are uncovered from the bottom while the picture settles from 108%; gold bars and eyebrow lines draw out (centred bars from the middle) | 700ms (photos 1s, picture 1.4s); blocks that arrive together follow in reading order, 90ms apart |
+| Scroll-linked | The header takes a soft shadow over the first 96px and a 2px logo-green line that grows with the page; the About production photo drifts inside its frame | Tied to scrolling (`animation-timeline`) where the browser supports it; elsewhere the header keeps its plain edge |
+| Ambient | The hero's light pools drift | 22s, back and forth |
+| Hover | Product photos zoom 5% inside their frame | 700ms |
+
+- Mark a block with `data-reveal`: empty for text, `card`, `photo` or `line`. `useReveal`
+  reveals it when it enters the viewport; what is in the first screen appears as the loader
+  lifts. Print and reduced motion show everything at once.
+- Tokens: `--duration-fast` 150ms, `--duration-base` 250ms, `--duration-reveal` 700ms,
+  `--duration-reveal-slow` 1s, `--duration-settle` 1.4s, `--reveal-distance` 20px,
+  `--reveal-stagger` 90ms, `--ease-out` cubic-bezier(0.22, 1, 0.36, 1).
+- `prefers-reduced-motion`: no entrances and no drift (the hero's light stays still);
+  transitions are off, so states change at once. The header's line stays, because it moves
+  only as the reader scrolls.
 
 ---
 
@@ -325,6 +384,15 @@ Each page has the sections of the first website, in this order. Don't add sectio
 | Terms, Privacy | Title, last updated · contents list beside the text |
 | 404, Login | Title with the gold bar and one action |
 
+### Addresses
+
+Georgian is at the root and the other languages have a prefix, as on seo.ge: `/about`,
+`/en/about`, `/ru/about`, `/de/about`; `/ka/…` redirects to the root. Links keep the reader's
+language and the switch leads to the same page in another one. Each page has its own title,
+description (the `seo` keys in the locale files), canonical address and hreflang links; the
+build writes them into a prerendered copy of every page in every language, with `sitemap.xml`,
+`robots.txt` and a 1200 × 630 share card per language.
+
 ---
 
 ## 9. Don'ts
@@ -336,9 +404,10 @@ Each page has the sections of the first website, in this order. Don't add sectio
 | Greens that are not the logo's hue | The palette is the logo's |
 | CAPS Black for small labels and buttons | The first website set them in bold Regular; CAPS is for titles |
 | Uppercased Georgian | Turns into Mtavruli the fonts lack |
-| The heart red in the interface | It belongs to the mark |
-| Gradients, glass, grain, decorative waves | Not part of the identity |
-| Scroll-triggered fades | Slow reading, add nothing |
+| The heart red for text, buttons or states | It belongs to the mark; outside it, it is only one of the decorative dots and tiles |
+| Gradient fills, glass, grain, decorative waves | Not part of the identity; the hero's two faint pools of light are the one exception |
+| Bounces, spins, parallax on text, long entrances | The page settles; it doesn't perform |
+| Content that waits to be scrolled to before it shows in the first screen | The first screen arrives with the page |
 
 ---
 
@@ -346,6 +415,7 @@ Each page has the sections of the first website, in this order. Don't add sectio
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 4.0 | 2026-12-09 | seo.ge-style details inside the existing sections (two-tone titles, eyebrow dots, quote marks, pull quote, icon and number tiles, motto, hero light, social circles, KA/EN/RU/DE switch); quiet scroll entrances and a scroll-linked header; the language in the address; Onest Cyrillic cut to TBC's stroke and x-height; alignment fixes |
 | 3.0 | 2026-12-08 | Back to the first website's look and sections (graph paper, hard shadows, pills, eyebrows, gold bar, call tab, contact band, mint footer), made with more care; all greens from the logo; small labels in bold Regular |
 | 2.0 | 2026-12-06 | Flat redesign on the original identity: TBC Contractica, original greens, mint and gold |
 | 1.0 | 2024 | Original website identity |

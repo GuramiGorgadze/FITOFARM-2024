@@ -21,6 +21,7 @@ import useSeo from './hooks/useSeo';
 import useUrlLanguage from './hooks/useUrlLanguage';
 import useScrollTop from './hooks/useScrollTop';
 import useAppScale from './hooks/useAppScale';
+import useReveal from './hooks/useReveal';
 import { DEFAULT_LANG, LANGS } from './seo/site';
 
 // Every page exists once per language: Georgian at the root, the others under
@@ -101,6 +102,7 @@ function App() {
   useSeo();
   useScrollTop();
   useAppScale();
+  useReveal();
 
   return (
     <>

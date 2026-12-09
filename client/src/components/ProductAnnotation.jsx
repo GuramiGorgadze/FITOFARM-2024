@@ -100,7 +100,8 @@ function AnnotationTable({ table }) {
 
 // The package leaflet on white, as on the first website: a centred title with
 // the gold bar, the product's name and form, then each section under a small
-// green heading, divided by hairlines.
+// green heading with its number on a tile in the logo's colours, divided by
+// hairlines.
 function ProductAnnotation({ data }) {
   const { t } = useTranslation();
 
@@ -121,16 +122,21 @@ function ProductAnnotation({ data }) {
           <h2
             id="full-anotation-title"
             className="title-lg"
+            data-reveal
           >
             {t('productAnnotation')}
           </h2>
           <span
             className="gold-bar gold-bar--center"
             aria-hidden="true"
+            data-reveal="line"
           />
         </header>
 
-        <div className="product-annotation__intro">
+        <div
+          className="product-annotation__intro"
+          data-reveal
+        >
           {category && <p className="product-annotation__category">{category}</p>}
           {name && (
             <p className="product-annotation__name">
@@ -145,6 +151,7 @@ function ProductAnnotation({ data }) {
           <section
             className="product-annotation__section"
             key={section.id ?? i}
+            data-reveal
           >
             <h3 className="product-annotation__section-title eyebrow">{section.title}</h3>
 

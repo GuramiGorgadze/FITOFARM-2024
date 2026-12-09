@@ -15,6 +15,7 @@
   },
   "home": {
     "slogan": "A Natural Path to Peacefulness",
+    "motto": "Nature • Quality • Care",
     "title": "FITOFARM",
     "text1": "FITOFARM-2024 is a pharmaceutical company founded in Georgia, producing biologically active dietary supplements (BAS).",
     "text2": "The products manufactured by the company are made from natural plant-based materials, creating safe and effective remedies.",
@@ -22,7 +23,7 @@
     "fitoAlt": "Fito Product Picture"
   },
   "about": {
-    "title": "About Us",
+    "title": "About *Us*",
     "whoTitle": "Who We Are",
     "whoText1": "FITOFARM-2024 is a pharmaceutical company established in Georgia, specializing in the production of biologically active dietary supplements (BAS).",
     "whoText2": "We believe that health is not a privilege — it is the right of every person. That is why we create products that are effective, safe, and accessible.",
@@ -72,9 +73,9 @@
   },
   "ratings": {
     "eyebrow": "Reviews",
-    "title": "Customer Ratings",
+    "title": "Customer *Ratings*",
     "intro": "Tell us what you think about FITOFARM-2024. Your rating helps us improve and helps others make the right choice.",
-    "sectionTitle": "What Our Customers Say",
+    "sectionTitle": "What Our *Customers* Say",
     "productSectionTitle": "Customer Ratings",
     "leaveRating": "Rate Us",
     "seeAll": "See all ratings",
@@ -234,7 +235,7 @@
     "composition": "Composition"
   },
   "products": {
-    "title": "Products"
+    "title": "Our *Products*"
   },
   "productSingle": {
     "characteristics": "Characteristics",

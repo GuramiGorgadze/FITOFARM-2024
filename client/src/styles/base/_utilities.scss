@@ -33,9 +33,13 @@
   text-decoration: none;
   background: var(--color-primary);
   border-radius: var(--radius-full);
+  // out of sight above the header, and transparent too, so an overscroll
+  // bounce at the top of the page cannot show it
+  opacity: 0;
   transform: translateY(calc(-100% - var(--space-4)));
 
   &:focus-visible {
+    opacity: 1;
     transform: none;
   }
 }
@@ -69,6 +73,11 @@
   color: var(--color-fg-muted);
 }
 
+// the second colour of a two-tone title (see Accent.jsx)
+.accent {
+  color: var(--color-brand);
+}
+
 // "—— LABEL" above a heading
 .eyebrow {
   @include eyebrow;
@@ -76,6 +85,24 @@
 
   &--center {
     justify-content: center;
+  }
+
+  // "● ● ● ● —— LABEL": the logo's colours (its green, the leaf, the heart
+  // and the gold of the bars) ahead of the line, at most once on a page
+  &--dots::after {
+    content: '';
+    order: -1;
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-top: calc(0.675em - 3px);
+    margin-right: 30px; // the three shadow dots take no room of their own
+    border-radius: 50%;
+    background: var(--color-green-600);
+    box-shadow:
+      10px 0 0 var(--color-green-300),
+      20px 0 0 var(--color-red-500),
+      30px 0 0 var(--color-gold-400);
   }
 }
 
@@ -101,7 +128,8 @@
     margin: 0;
   }
 
-  p {
+  // an intro under the title (the eyebrow keeps its green)
+  > p:not(.eyebrow) {
     max-width: 40em;
     color: var(--color-fg);
   }

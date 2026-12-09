@@ -23,22 +23,27 @@ function ProductCard({ product, rating, headingLevel = 3 }) {
   const image = product.images?.[0];
 
   return (
-    <article className="product-card">
+    <article
+      className="product-card"
+      data-reveal="card"
+    >
       <div className="product-card__media">
-        {image ? (
-          <img
-            src={image}
-            alt=""
-            loading="lazy"
-            width="528"
-            height="730"
-          />
-        ) : (
-          <ProductLabel
-            product={product}
-            decorative
-          />
-        )}
+        <div className="product-card__frame">
+          {image ? (
+            <img
+              src={image}
+              alt=""
+              loading="lazy"
+              width="528"
+              height="730"
+            />
+          ) : (
+            <ProductLabel
+              product={product}
+              decorative
+            />
+          )}
+        </div>
       </div>
 
       <div className="product-card__body">

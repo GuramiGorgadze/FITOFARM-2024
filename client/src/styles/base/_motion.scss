@@ -1,0 +1,148 @@
+@use '../abstracts' as *;
+
+// =============================================================================
+// Motion. Blocks marked data-reveal wait, hidden, until they first come into
+// view, then rise into place; blocks that arrive together follow one another
+// in reading order (hooks/useReveal.jsx writes their place in the queue to
+// data-revealed). The hook sets html.has-reveal only when the reader allows
+// motion, so without it nothing is ever hidden.
+//
+// Each keyframe gives the starting state only: a block ends on its own
+// styles, so hover lifts, shadows and transitions take over untouched once
+// the entrance is done.
+//
+//   data-reveal          rises and fades in
+//   data-reveal="card"   rises, its hard shadow sliding out from under it
+//   data-reveal="photo"  uncovered from the bottom up, the picture settling
+//   data-reveal="line"   a gold bar drawn from its start (centred: from the
+//                        middle, with --reveal-origin: center)
+// An eyebrow that reveals draws its green line as it comes in.
+// =============================================================================
+
+.has-reveal {
+  [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+  }
+
+  [data-revealed] {
+    animation: reveal-rise var(--duration-reveal) var(--ease-out) backwards;
+    animation-delay: calc(var(--reveal-i, 0) * var(--reveal-stagger));
+  }
+
+  [data-reveal='card'][data-revealed] {
+    animation-name: reveal-card;
+  }
+
+  [data-reveal='photo'][data-revealed] {
+    overflow: hidden; // the picture settles inside the frame
+    animation-name: reveal-photo;
+    animation-duration: var(--duration-reveal-slow);
+
+    > img {
+      animation: reveal-settle var(--duration-settle) var(--ease-out) backwards;
+      animation-delay: inherit;
+    }
+  }
+
+  [data-reveal='line'][data-revealed] {
+    animation-name: reveal-line;
+    transform-origin: var(--reveal-origin, left center);
+  }
+
+  .eyebrow[data-revealed]::before {
+    transform-origin: left center;
+    animation: reveal-line var(--duration-reveal) var(--ease-out) backwards;
+    animation-delay: calc(var(--reveal-i, 0) * var(--reveal-stagger) + 120ms);
+  }
+}
+
+// A photo that drifts: as the page scrolls past, the picture moves a little
+// more slowly than its frame (about/production line). Only where the browser
+// ties animations to scrolling, and never with reduced motion; it replaces
+// the settle of the entrance, which would fight it for the same transform.
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .media-frame--drift {
+      overflow: hidden;
+
+      > img,
+      .has-reveal &[data-revealed] > img {
+        animation: photo-drift linear both;
+        animation-delay: 0s;
+        animation-timeline: view();
+        animation-range: cover;
+      }
+    }
+  }
+}
+
+@keyframes photo-drift {
+  from {
+    transform: scale(1.12) translateY(-4%);
+  }
+
+  to {
+    transform: scale(1.12) translateY(4%);
+  }
+}
+
+// the place in the queue; written as a selector, not read with attr(),
+// which few browsers can type as a number yet
+@for $i from 0 through 8 {
+  [data-revealed='#{$i}'] {
+    --reveal-i: #{$i};
+  }
+}
+
+.gold-bar--center,
+.page-head .gold-bar,
+.section-head .gold-bar {
+  --reveal-origin: center;
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+  }
+}
+
+@keyframes reveal-card {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+    box-shadow: 0 0 0 var(--color-shadow);
+  }
+}
+
+// the bottom edge opens past the frame so the hard shadow shows as it goes;
+// when the animation ends, clip-path returns to none with nothing to cut
+@keyframes reveal-photo {
+  from {
+    clip-path: inset(100% -2rem 0 -2rem);
+  }
+
+  to {
+    clip-path: inset(0 -2rem -2rem -2rem);
+  }
+}
+
+@keyframes reveal-settle {
+  from {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes reveal-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+// printing shows everything, wherever the reader had scrolled to
+@media print {
+  .has-reveal [data-reveal] {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+}

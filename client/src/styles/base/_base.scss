@@ -119,11 +119,16 @@ html::-webkit-scrollbar-thumb {
   box-shadow: var(--offset-sm) var(--offset-sm) 0 var(--color-shadow) !important;
 }
 
+// With reduced motion nothing slides or fades: transitions are off and
+// animations jump to their end. (A tiny transition-duration alone would give
+// every property of every element a transition, since transition-property
+// defaults to all, and scripts that measure an element mid-change would read
+// its old size.)
 @include reduced-motion {
   *,
   *::before,
   *::after {
-    transition-duration: 0.01ms !important;
+    transition: none !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }

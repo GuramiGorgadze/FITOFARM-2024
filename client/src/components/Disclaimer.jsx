@@ -10,7 +10,10 @@ function Disclaimer({ ground = true }) {
   return (
     <aside className={clsx('disclaimer', { 'is-ground': ground })}>
       <div className="container">
-        <p className="disclaimer__box">
+        <p
+          className="disclaimer__box"
+          data-reveal
+        >
           <i
             className="bi bi-exclamation-circle-fill disclaimer__icon"
             aria-hidden="true"

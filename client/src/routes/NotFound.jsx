@@ -13,16 +13,28 @@ function NotFound() {
     <div className="page notfound is-ground">
       <div className="notfound__grid container">
         <div className="notfound__text">
-          <p className="eyebrow">{t('notFound.eyebrow')}</p>
-          <h1 className="title-xl">{t('notFound.title')}</h1>
+          <p
+            className="eyebrow"
+            data-reveal
+          >
+            {t('notFound.eyebrow')}
+          </p>
+          <h1
+            className="title-xl"
+            data-reveal
+          >
+            {t('notFound.title')}
+          </h1>
           <span
             className="gold-bar"
             aria-hidden="true"
+            data-reveal="line"
           />
-          <p>{t('notFound.text')}</p>
+          <p data-reveal>{t('notFound.text')}</p>
           <LangLink
             to="/"
             className="btn"
+            data-reveal
           >
             <i
               className="bi bi-arrow-left"
@@ -35,6 +47,7 @@ function NotFound() {
         <div
           className="notfound__badge"
           aria-hidden="true"
+          data-reveal="card"
         >
           <span className="tabular">404</span>
         </div>

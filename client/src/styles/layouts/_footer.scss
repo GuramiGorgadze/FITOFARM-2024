@@ -29,9 +29,13 @@
     }
   }
 
+  // Each column takes two rows of the footer's grid, its title and its
+  // list, so when one title wraps every list in the row still starts level.
   &__col {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    align-content: start;
     gap: var(--space-3);
     min-width: 0;
 
@@ -44,7 +48,7 @@
     }
 
     @include down($bp-sm) {
-      align-items: center;
+      justify-items: center;
       text-align: center;
 
       ul {
@@ -61,13 +65,15 @@
     }
   }
 
+  // The icon sits on the first line of the text (an address can run to two
+  // lines); a single line is padded to the 44px tap height.
   &__link {
     position: relative;
     display: inline-flex;
-    align-items: center;
+    align-items: baseline;
     gap: var(--space-3);
     min-height: var(--tap-target);
-    padding-block: var(--space-1);
+    padding-block: calc((var(--tap-target) - 1.45em) / 2);
     font-size: var(--text-small);
     line-height: 1.45;
     color: var(--color-link);
@@ -106,6 +112,31 @@
     @include down($bp-sm) {
       justify-content: center;
     }
+
+    // the networks' marks in outlined circles, as on seo.ge; on hover the
+    // circle fills with the action green
+    &--social {
+      align-items: center;
+      padding-block: var(--space-1);
+    }
+
+    &--social .bi {
+      display: grid;
+      place-items: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      font-size: var(--font-size-15);
+      color: var(--color-fg-brand);
+      border: var(--border-width) solid var(--color-ink-a16);
+      border-radius: 50%;
+      @include transition(color, background-color, border-color);
+    }
+
+    &--social:hover .bi {
+      color: var(--color-on-primary);
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+    }
   }
 
   // the brand block spans the full width below the columns on tablets
@@ -114,6 +145,10 @@
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-4);
+
+    @include up($bp-xl) {
+      grid-row: span 2;
+    }
 
     @include down($bp-xl) {
       grid-column: 1 / -1;
